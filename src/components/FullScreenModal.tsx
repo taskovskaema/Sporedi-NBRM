@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GlossaryContext } from '@/glossary/glossaryContext';
 import { colors, minTouchSize, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
@@ -36,7 +37,7 @@ export function FullScreenModal({ visible, title, onClose, children }: FullScree
             <AppIcon name="close" />
           </Pressable>
         </View>
-        {children}
+        <GlossaryContext value={null}>{children}</GlossaryContext>
       </View>
     </Modal>
   );

@@ -102,7 +102,7 @@ export default function CompareScreen() {
         suffix={hasMixedCurrencies(offers) ? undefined : (offers[0]?.currency ?? undefined)}
       />
       <NumberField
-        label="Рок во месеци"
+        label={comparesLoans ? 'Рок на отплата во месеци' : 'Рок на орочување во месеци'}
         value={monthsText}
         onChange={setMonthsText}
         isValid={input.months !== null}

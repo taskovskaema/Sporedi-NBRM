@@ -76,7 +76,7 @@ export default function ReverseSearchScreen() {
         onSelect={(value) => setLoanType(toggle(loanType, value))}
       />
       <ChoiceGroup
-        title="Рок"
+        title="Рок на отплата"
         hint="Понуди со максимален рок еднаков или подолг од избраниот"
         choices={deadlines.map((value) => ({ label: formatMonths(value), value }))}
         isSelected={(value) => value === months}

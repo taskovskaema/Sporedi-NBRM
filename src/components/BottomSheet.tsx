@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GlossaryContext } from '@/glossary/glossaryContext';
 import { colors, minTouchSize, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
@@ -46,7 +47,7 @@ export function BottomSheet({ visible, title, onClose, children, footer }: Botto
             </Pressable>
           </View>
           <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-            {children}
+            <GlossaryContext value={null}>{children}</GlossaryContext>
           </ScrollView>
           {footer ? <View style={styles.footer}>{footer}</View> : null}
         </View>

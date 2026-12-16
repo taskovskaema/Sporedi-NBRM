@@ -16,6 +16,7 @@ import {
   NO_DATA,
   NO_INFORMATION,
 } from '@/format/format';
+import { Term } from '@/glossary/Term';
 import { openLink } from '@/navigation/openLink';
 import { colors, radius, spacing } from '@/theme';
 
@@ -63,15 +64,15 @@ export function OfferDetail({ offer }: { offer: Offer }) {
         <AppText variant="label" color="white">
           {offer.bankName ?? NO_DATA}
         </AppText>
-        <AppText variant="heading" color="white">
+        <Term variant="heading" color="white">
           {offerTitle(offer)}
-        </AppText>
+        </Term>
         <AppText variant="display" color="gold">
           {formatRate(offer.nominalRate)}
         </AppText>
-        <AppText variant="label" color="white">
+        <Term variant="label" color="white">
           Номинална каматна стапка
-        </AppText>
+        </Term>
       </View>
 
       {canCalculate ? (

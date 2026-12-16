@@ -4,6 +4,7 @@ import type { Offer } from '@/api/types';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { NO_DATA } from '@/format/format';
+import { Term } from '@/glossary/Term';
 import { colors, minTouchSize, radius, spacing } from '@/theme';
 
 import type { CompareRow } from './compareRows';
@@ -54,15 +55,14 @@ export function CompareTable(props: CompareTableProps) {
           ))}
         </View>
         {rows.map(({ label, cells }) => (
-          <View
-            key={label}
-            accessible
-            accessibilityLabel={`${label}. ${cells.map(({ text }, index) => `${names[index]}: ${text}`).join('. ')}`}
-            style={styles.row}>
-            <AppText variant="caption" muted style={styles.label}>
+          <View key={label} style={styles.row}>
+            <Term variant="caption" muted style={styles.label}>
               {label}
-            </AppText>
-            <View style={styles.cells}>
+            </Term>
+            <View
+              accessible
+              accessibilityLabel={`${label}. ${cells.map(({ text }, index) => `${names[index]}: ${text}`).join('. ')}`}
+              style={styles.cells}>
               {cells.map(({ text, isLowest }, index) => (
                 <AppText
                   key={offers[index]?.id}

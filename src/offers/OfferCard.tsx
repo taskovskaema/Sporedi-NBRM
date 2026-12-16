@@ -11,6 +11,7 @@ import {
   formatRate,
   NO_DATA,
 } from '@/format/format';
+import { Term } from '@/glossary/Term';
 import { colors, radius, spacing, useLargeText } from '@/theme';
 
 import { depositTerm, loanBadges, offerTitle } from './labels';
@@ -66,17 +67,17 @@ export function OfferCard({ offer, shortName, onPress, action }: OfferCardProps)
             <AppText variant="title" color="navy">
               {formatRate(offer.nominalRate)}
             </AppText>
-            <AppText variant="caption" muted>
+            <Term variant="caption" muted>
               номинална стапка
-            </AppText>
+            </Term>
           </View>
         </View>
         <View style={styles.facts}>
           {offerFacts(offer).map(({ label, value }) => (
             <View key={label} style={styles.fact}>
-              <AppText variant="caption" muted>
+              <Term variant="caption" muted>
                 {label}
-              </AppText>
+              </Term>
               <AppText variant="bodyStrong">{value}</AppText>
             </View>
           ))}

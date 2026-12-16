@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { Term } from '@/glossary/Term';
 import { spacing } from '@/theme';
 
 import { AppText } from './AppText';
@@ -24,7 +25,7 @@ export function ChoiceGroup<Value>({
 }: ChoiceGroupProps<Value>) {
   return (
     <View style={styles.group}>
-      <AppText variant="bodyStrong">{title}</AppText>
+      <Term variant="bodyStrong">{title}</Term>
       {hint ? (
         <AppText variant="caption" muted>
           {hint}

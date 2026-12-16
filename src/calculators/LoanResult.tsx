@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { DetailRow } from '@/components/DetailRow';
 import { amortizationSchedule, summarizeLoan, type LoanTerms } from '@/finance/loan';
 import { formatMoney } from '@/format/format';
+import { Term } from '@/glossary/Term';
 import { colors, radius, spacing } from '@/theme';
 
 import { AmortizationTable } from './AmortizationTable';
@@ -22,9 +23,9 @@ export function LoanResult({ terms, currency }: LoanResultProps) {
   return (
     <View style={styles.container}>
       <View style={styles.hero}>
-        <AppText variant="label" color="white">
+        <Term variant="label" color="white">
           Месечна рата
-        </AppText>
+        </Term>
         <AppText variant="title" color="gold">
           {formatMoney(summary.monthlyPayment, currency)}
         </AppText>

@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { NO_INFORMATION } from '@/format/format';
+import { Term } from '@/glossary/Term';
 import { colors, spacing } from '@/theme';
 
 import type { AnalysisItem } from './analyzeOffer';
@@ -16,9 +17,7 @@ export function AnalysisRow({ item }: { item: AnalysisItem }) {
     <View style={styles.row}>
       <AppIcon name={icon} size={22} />
       <View style={styles.body}>
-        <AppText variant="bodyStrong" accessibilityRole="header">
-          {title}
-        </AppText>
+        <Term variant="bodyStrong">{title}</Term>
         {isEmpty ? <AppText muted>{NO_INFORMATION}</AppText> : null}
         {field ? (
           <View>

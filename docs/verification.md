@@ -93,3 +93,10 @@ Input 5.000 ден. per month, 84 months, МКД: 81 offers, sorted by the possi
 | 347.946,08 ден. back in the loan calculator | 5.000,00 ден. per month |
 | First result АЛТА 1,00 %: 405.474,00 ден. opened in the calculator | 5.000,00 ден. per month |
 | Loan 61866 with maximum 300.000 ден. | capped at 300.000, total 362.125,07 ден. |
+
+## Step 8 – Glossary (16.12.2026)
+
+The four source PDFs were downloaded from www.nbrm.mk and answer with HTTP 200. Each explanation was checked
+word by word against the cited page; the few words not on the page are connecting or inflected forms of the
+same text. Tapping a term opens the explanation and the source opens in the browser.
+Terms without an NBRM definition are listed in `docs/glossary-missing.md`.

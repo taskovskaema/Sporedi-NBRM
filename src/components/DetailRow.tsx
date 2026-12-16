@@ -1,22 +1,20 @@
-import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { Term } from '@/glossary/Term';
 import { colors, spacing, useLargeText } from '@/theme';
 
-import { AppText } from './AppText';
-
-type DetailRowProps = { label: ReactNode; value: string; strong?: boolean };
+type DetailRowProps = { label: string; value: string; strong?: boolean };
 
 export function DetailRow({ label, value, strong = false }: DetailRowProps) {
   const largeText = useLargeText();
   return (
     <View style={[styles.row, largeText && styles.stacked]}>
-      <AppText variant="label" muted style={largeText ? null : styles.label}>
+      <Term variant="label" muted style={largeText ? null : styles.label}>
         {label}
-      </AppText>
-      <AppText variant={strong ? 'bodyStrong' : 'body'} style={largeText ? null : styles.value}>
+      </Term>
+      <Term variant={strong ? 'bodyStrong' : 'body'} style={largeText ? null : styles.value}>
         {value}
-      </AppText>
+      </Term>
     </View>
   );
 }

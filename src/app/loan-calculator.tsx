@@ -106,7 +106,7 @@ export default function LoanCalculatorScreen() {
         suffix={currency ?? undefined}
       />
       <NumberField
-        label="Рок во месеци"
+        label="Рок на отплата во месеци"
         value={monthsText}
         onChange={setMonthsText}
         isValid={months !== null}

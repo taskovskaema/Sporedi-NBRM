@@ -1,0 +1,21 @@
+import { brochures, findTerm, glossary } from '@/glossary/terms';
+
+describe('glossary', () => {
+  it('gives every entry an explanation and an NBRM source page', () => {
+    for (const { explanation, sources } of glossary) {
+      expect(explanation.length).toBeGreaterThan(40);
+      expect(sources.length).toBeGreaterThan(0);
+      for (const { brochure, page } of sources) {
+        expect(brochures[brochure].url).toMatch(/^https:\/\/www\.nbrm\.mk\/content\/.+\.pdf$/);
+        expect(page).toBeGreaterThanOrEqual(1);
+      }
+    }
+  });
+
+  it('assigns each label to one term', () => {
+    const labels = glossary.flatMap((entry) => entry.labels);
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(findTerm('ГСТ')?.id).toBe('totalCostRate');
+    expect(findTerm('Банка')).toBeUndefined();
+  });
+});

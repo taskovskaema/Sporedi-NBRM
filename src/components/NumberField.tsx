@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
+import { Term } from '@/glossary/Term';
 import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
 
 import { AppText } from './AppText';
@@ -23,9 +24,9 @@ export function NumberField(props: NumberFieldProps) {
 
   return (
     <View style={styles.field}>
-      <AppText variant="label" nativeID={labelId}>
+      <Term variant="label" nativeID={labelId}>
         {label}
-      </AppText>
+      </Term>
       <View style={[styles.inputRow, (focused || showError) && styles.active]}>
         <TextInput
           value={value}
