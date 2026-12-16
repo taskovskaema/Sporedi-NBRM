@@ -1,0 +1,98 @@
+import type { Deposit, Loan, Offer } from '@/api/types';
+
+export type SortDirection = 'asc' | 'desc';
+export type SortKey = 'nominalRate' | 'totalCostRate' | 'amount' | 'term' | 'bank';
+export type SortState = { key: SortKey; direction: SortDirection };
+export type SortOption = { key: SortKey; label: string };
+
+export const loanSortOptions: readonly SortOption[] = [
+  { key: 'nominalRate', label: 'Номинална стапка' },
+  { key: 'totalCostRate', label: 'Вкупни трошоци (ГСТ)' },
+  { key: 'amount', label: 'Најголем износ' },
+  { key: 'term', label: 'Максимален рок' },
+  { key: 'bank', label: 'Банка' },
+];
+
+export const depositSortOptions: readonly SortOption[] = [
+  { key: 'nominalRate', label: 'Номинална стапка' },
+  { key: 'amount', label: 'Минимален износ' },
+  { key: 'term', label: 'Рок' },
+  { key: 'bank', label: 'Банка' },
+];
+
+export const defaultLoanSort: SortState = { key: 'totalCostRate', direction: 'asc' };
+export const defaultDepositSort: SortState = { key: 'nominalRate', direction: 'desc' };
+
+type SortValue = number | string | null;
+
+function loanValue(loan: Loan, key: SortKey): SortValue {
+  switch (key) {
+    case 'nominalRate':
+      return loan.nominalRate;
+    case 'totalCostRate':
+      return loan.totalCostRate;
+    case 'amount':
+      return loan.maxAmount;
+    case 'term':
+      return loan.maxTermMonths;
+    case 'bank':
+      return loan.bankName;
+  }
+}
+
+function depositValue(deposit: Deposit, key: SortKey): SortValue {
+  switch (key) {
+    case 'nominalRate':
+      return deposit.nominalRate;
+    case 'totalCostRate':
+      return null;
+    case 'amount':
+      return deposit.minAmount;
+    case 'term':
+      return deposit.isSightDeposit ? 0 : deposit.termMonths;
+    case 'bank':
+      return deposit.bankName;
+  }
+}
+
+const sortValue = (offer: Offer, key: SortKey) =>
+  offer.kind === 'loan' ? loanValue(offer, key) : depositValue(offer, key);
+
+const alphabet = 'абвгдѓежзѕијклљмнњопрстќуфхцчџш';
+const latinOffset = 0x10000;
+
+function letterRank(letter: string): number {
+  const index = alphabet.indexOf(letter);
+  return index === -1 ? letter.charCodeAt(0) - latinOffset : index;
+}
+
+export function compareMacedonian(first: string, second: string): number {
+  const left = first.toLowerCase();
+  const right = second.toLowerCase();
+  const shared = Math.min(left.length, right.length);
+  for (let index = 0; index < shared; index += 1) {
+    const difference = letterRank(left.charAt(index)) - letterRank(right.charAt(index));
+    if (difference !== 0) {
+      return difference;
+    }
+  }
+  return left.length - right.length;
+}
+
+function compareValues(first: number | string, second: number | string): number {
+  return typeof first === 'number' && typeof second === 'number'
+    ? first - second
+    : compareMacedonian(String(first), String(second));
+}
+
+export function sortOffers<Item extends Offer>(offers: readonly Item[], sort: SortState): Item[] {
+  const sign = sort.direction === 'asc' ? 1 : -1;
+  return [...offers].sort((first, second) => {
+    const left = sortValue(first, sort.key);
+    const right = sortValue(second, sort.key);
+    if (left === null || right === null) {
+      return Number(left === null) - Number(right === null);
+    }
+    return sign * compareValues(left, right);
+  });
+}

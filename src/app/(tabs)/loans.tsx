@@ -1,32 +1,45 @@
-import { FlatList, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
 
 import { useLoans } from '@/api/hooks';
-import { AppText } from '@/components/AppText';
-import { DataStatus } from '@/components/DataStatus';
-import { formatRate } from '@/format/format';
-import { spacing } from '@/theme';
+import { countActiveFilters, emptyLoanFilters, filterLoans } from '@/offers/filters';
+import { LoanFilterSheet } from '@/offers/LoanFilterSheet';
+import { OfferList } from '@/offers/OfferList';
+import { defaultLoanSort, loanSortOptions, sortOffers } from '@/offers/sorting';
+import { SortSheet } from '@/offers/SortSheet';
 
 export default function LoansScreen() {
-  const { data = [], dataUpdatedAt, isError, isFetching, refetch } = useLoans();
+  const feed = useLoans();
+  const [filters, setFilters] = useState(emptyLoanFilters);
+  const [sort, setSort] = useState(defaultLoanSort);
+  const [openSheet, setOpenSheet] = useState<'filters' | 'sort' | null>(null);
+  const offers = sortOffers(filterLoans(feed.data ?? [], filters), sort);
 
   return (
-    <FlatList
-      data={data}
-      keyExtractor={(offer) => String(offer.id)}
-      contentContainerStyle={styles.content}
-      refreshing={isFetching}
-      onRefresh={refetch}
-      ListHeaderComponent={<DataStatus updatedAt={dataUpdatedAt} isOffline={isError} />}
-      renderItem={({ item }) => (
-        <View>
-          <AppText variant="bodyStrong">{item.bankName}</AppText>
-          <AppText>
-            {item.loanType} · {formatRate(item.nominalRate)}
-          </AppText>
-        </View>
-      )}
-    />
+    <>
+      <OfferList
+        feed={feed}
+        offers={offers}
+        sort={sort}
+        sortOptions={loanSortOptions}
+        activeFilterCount={countActiveFilters(filters)}
+        onOpenFilters={() => setOpenSheet('filters')}
+        onOpenSort={() => setOpenSheet('sort')}
+        onClearFilters={() => setFilters(emptyLoanFilters)}
+      />
+      <LoanFilterSheet
+        visible={openSheet === 'filters'}
+        filters={filters}
+        resultCount={offers.length}
+        onChange={setFilters}
+        onClose={() => setOpenSheet(null)}
+      />
+      <SortSheet
+        visible={openSheet === 'sort'}
+        options={loanSortOptions}
+        sort={sort}
+        onChange={setSort}
+        onClose={() => setOpenSheet(null)}
+      />
+    </>
   );
 }
-
-const styles = StyleSheet.create({ content: { padding: spacing.lg, gap: spacing.md } });

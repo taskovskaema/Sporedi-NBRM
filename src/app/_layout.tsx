@@ -47,6 +47,8 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.white },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Почетна' }} />
+        <Stack.Screen name="loan/[id]" options={{ title: 'Понуда за кредит' }} />
+        <Stack.Screen name="deposit/[id]" options={{ title: 'Понуда за депозит' }} />
         <Stack.Screen name="loan-calculator" options={{ title: 'Кредитен калкулатор' }} />
         <Stack.Screen name="savings-calculator" options={{ title: 'Штедење' }} />
         <Stack.Screen name="offer-analysis" options={{ title: 'Анализа на понуда' }} />

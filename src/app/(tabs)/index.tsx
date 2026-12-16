@@ -6,10 +6,11 @@ import { AppText } from '@/components/AppText';
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { educationTool, tools } from '@/navigation/tools';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, minTouchSize, radius, spacing, useLargeText } from '@/theme';
 
 export default function HomeScreen() {
   const router = useRouter();
+  const largeText = useLargeText();
 
   return (
     <Screen padTop>
@@ -87,7 +88,11 @@ export default function HomeScreen() {
             accessibilityRole="button"
             accessibilityLabel={tool.title}
             onPress={() => router.push(tool.href)}
-            style={({ pressed }) => [styles.toolCard, pressed && styles.pressed]}>
+            style={({ pressed }) => [
+              styles.toolCard,
+              largeText && styles.wideToolCard,
+              pressed && styles.pressed,
+            ]}>
             <View style={styles.toolIcon}>
               <AppIcon name={tool.icon} />
             </View>
@@ -155,6 +160,7 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     justifyContent: 'space-between',
   },
+  wideToolCard: { flexBasis: '100%' },
   toolIcon: {
     alignSelf: 'flex-start',
     padding: spacing.sm,

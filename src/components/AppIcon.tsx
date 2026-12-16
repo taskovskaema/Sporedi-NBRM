@@ -1,5 +1,5 @@
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import type { ColorValue } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View, type ColorValue } from 'react-native';
 
 import { colors } from '@/theme';
 
@@ -26,6 +26,10 @@ const symbols = {
   chevronRight: { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' },
   offline: { ios: 'wifi.slash', android: 'wifi_off', web: 'wifi_off' },
   updated: { ios: 'checkmark.circle', android: 'update', web: 'update' },
+  close: { ios: 'xmark', android: 'close', web: 'close' },
+  filter: { ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' },
+  ascending: { ios: 'arrow.up', android: 'arrow_upward', web: 'arrow_upward' },
+  descending: { ios: 'arrow.down', android: 'arrow_downward', web: 'arrow_downward' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof symbols;
@@ -37,5 +41,21 @@ type AppIconProps = {
 };
 
 export function AppIcon({ name, size = 24, color = colors.navy }: AppIconProps) {
-  return <SymbolView name={symbols[name]} size={size} tintColor={color} />;
+  const { fontScale } = useWindowDimensions();
+  const glyphSize = Platform.OS === 'android' ? size / fontScale : size;
+  return (
+    <View style={[styles.box, { width: size, height: size }]}>
+      <SymbolView
+        name={symbols[name]}
+        size={glyphSize}
+        tintColor={color}
+        style={styles.glyph}
+      />
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  box: { alignItems: 'center', justifyContent: 'center' },
+  glyph: { width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' },
+});

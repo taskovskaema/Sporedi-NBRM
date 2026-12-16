@@ -1,0 +1,51 @@
+import { StyleSheet, View } from 'react-native';
+
+import { spacing } from '@/theme';
+
+import { AppText } from './AppText';
+import { Chip } from './Chip';
+
+export type Choice<Value> = { label: string; value: Value };
+
+type ChoiceGroupProps<Value> = {
+  title: string;
+  hint?: string;
+  choices: readonly Choice<Value>[];
+  isSelected: (value: Value) => boolean;
+  onSelect: (value: Value) => void;
+};
+
+export function ChoiceGroup<Value>({
+  title,
+  hint,
+  choices,
+  isSelected,
+  onSelect,
+}: ChoiceGroupProps<Value>) {
+  return (
+    <View style={styles.group}>
+      <AppText variant="bodyStrong">{title}</AppText>
+      {hint ? (
+        <AppText variant="caption" muted>
+          {hint}
+        </AppText>
+      ) : null}
+      <View style={styles.chips}>
+        {choices.map(({ label, value }) => (
+          <Chip
+            key={label}
+            label={label}
+            accessibilityLabel={`${title}: ${label}`}
+            selected={isSelected(value)}
+            onPress={() => onSelect(value)}
+          />
+        ))}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  group: { gap: spacing.sm },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+});
