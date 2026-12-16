@@ -5,6 +5,7 @@ import { AppText } from '@/components/AppText';
 import { FullScreenModal } from '@/components/FullScreenModal';
 import type { AmortizationRow } from '@/finance/loan';
 import { formatNumber } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 import { colors, spacing, useLargeText } from '@/theme';
 
 type AmortizationTableProps = {
@@ -13,18 +14,18 @@ type AmortizationTableProps = {
   onClose: () => void;
 };
 
-const headings = ['Камата', 'Главница', 'Остаток'];
-
 export function AmortizationTable({ visible, rows, onClose }: AmortizationTableProps) {
+  const t = useTexts();
+  const headings = [t.interest, t.principal, t.balance];
   const insets = useSafeAreaInsets();
   const stacked = useLargeText();
 
   return (
-    <FullScreenModal visible={visible} title="План на отплата" onClose={onClose}>
+    <FullScreenModal visible={visible} title={t.repaymentPlan} onClose={onClose}>
       {stacked ? null : (
         <View style={[styles.row, styles.head]}>
           <AppText variant="label" style={styles.month}>
-            Рата
+            {t.paymentColumn}
           </AppText>
           {headings.map((heading) => (
             <AppText key={heading} variant="label" style={styles.cell}>
@@ -39,12 +40,12 @@ export function AmortizationTable({ visible, rows, onClose }: AmortizationTableP
         contentContainerStyle={{ paddingBottom: insets.bottom + spacing.lg }}
         renderItem={({ item }) => {
           const values = [item.interest, item.principal, item.balance].map((value) =>
-            formatNumber(value),
+            formatNumber(value, t),
           );
           return (
             <View
               accessible
-              accessibilityLabel={`Рата ${item.month}. ${headings.map((heading, index) => `${heading} ${values[index]}`).join('. ')}`}
+              accessibilityLabel={`${t.payment} ${item.month}. ${headings.map((heading, index) => `${heading} ${values[index]}`).join('. ')}`}
               style={stacked ? styles.stackedRow : styles.row}>
               <AppText variant={stacked ? 'bodyStrong' : 'caption'} style={stacked ? null : styles.month}>
                 {item.month}

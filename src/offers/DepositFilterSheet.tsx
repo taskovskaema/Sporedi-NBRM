@@ -1,6 +1,7 @@
 import { useCurrencies, useDepositDeadlines, useInterestRateTypes } from '@/api/hooks';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { formatMonths } from '@/format/format';
+import { useTexts, type Texts } from '@/i18n/language';
 
 import { BankChoices } from './BankChoices';
 import { nameChoices, toggle } from './filterChoices';
@@ -15,12 +16,13 @@ type DepositFilterSheetProps = {
   onClose: () => void;
 };
 
-const depositKinds = [
-  { label: 'Орочен', value: false },
-  { label: 'По видување', value: true },
+const depositKinds = (t: Texts) => [
+  { label: t.termDepositShort, value: false },
+  { label: t.sightDepositShort, value: true },
 ];
 
 export function DepositFilterSheet(props: DepositFilterSheetProps) {
+  const t = useTexts();
   const { visible, filters, resultCount, onChange, onClose } = props;
   const { data: currencies } = useCurrencies();
   const { data: rateTypes } = useInterestRateTypes();
@@ -34,14 +36,14 @@ export function DepositFilterSheet(props: DepositFilterSheetProps) {
       onClear={() => onChange(emptyDepositFilters)}
       onClose={onClose}>
       <ChoiceGroup
-        title="Валута"
+        title={t.currency}
         choices={nameChoices(currencies)}
         isSelected={(value) => filters.currency === value}
         onSelect={(value) => onChange({ ...filters, currency: toggle(filters.currency, value) })}
       />
       <ChoiceGroup
-        title="Вид на депозит"
-        choices={depositKinds}
+        title={t.depositKind}
+        choices={depositKinds(t)}
         isSelected={(value) => filters.isSightDeposit === value}
         onSelect={(value) =>
           onChange({
@@ -52,8 +54,8 @@ export function DepositFilterSheet(props: DepositFilterSheetProps) {
         }
       />
       <ChoiceGroup
-        title="Рок"
-        choices={terms.map((months) => ({ label: formatMonths(months), value: months }))}
+        title={t.term}
+        choices={terms.map((months) => ({ label: formatMonths(months, t), value: months }))}
         isSelected={(value) => filters.termMonths === value}
         onSelect={(value) =>
           onChange({
@@ -64,7 +66,7 @@ export function DepositFilterSheet(props: DepositFilterSheetProps) {
         }
       />
       <ChoiceGroup
-        title="Тип на каматна стапка"
+        title={t.rateType}
         choices={nameChoices(rateTypes)}
         isSelected={(value) => filters.rateType === value}
         onSelect={(value) => onChange({ ...filters, rateType: toggle(filters.rateType, value) })}

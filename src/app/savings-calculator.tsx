@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { useCurrencies, useDepositDeadlines, useDeposits } from '@/api/hooks';
-import { calculateSavings, GROSS_LABEL, rankSavings } from '@/calculators/savings';
+import { calculateSavings, rankSavings } from '@/calculators/savings';
 import { SavingsCard } from '@/calculators/SavingsCard';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -15,10 +15,12 @@ import { Screen } from '@/components/Screen';
 import { SourceNote } from '@/components/SourceNote';
 import { formatMonths } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
+import { useTexts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
 import { useBankDirectory } from '@/offers/useBankDirectory';
 
 export default function SavingsCalculatorScreen() {
+  const t = useTexts();
   const router = useRouter();
   const params = useLocalSearchParams<{ offerId?: string }>();
   const feed = useDeposits();
@@ -45,32 +47,32 @@ export default function SavingsCalculatorScreen() {
     <Screen>
       <OfflineNotice feed={feed} />
       <NumberField
-        label="Износ за штедење"
+        label={t.savingsAmount}
         value={amountText}
         onChange={setAmountText}
         isValid={amount !== null}
-        errorMessage="Внесете износ поголем од нула"
+        errorMessage={t.enterAmount}
         suffix={currency ?? undefined}
       />
       {offer ? (
         <Button
-          title="Прикажи ги сите понуди"
+          title={t.showAllOffers}
           variant="secondary"
           onPress={() => setOfferId(null)}
         />
       ) : (
         <>
           <ChoiceGroup
-            title="Валута"
+            title={t.currency}
             choices={nameChoices(currencies)}
             isSelected={(value) => value === currency}
             onSelect={setSelectedCurrency}
           />
           <ChoiceGroup
-            title="Рок на орочување"
+            title={t.depositTerm}
             choices={deadlines
               .filter((months) => months > 0)
-              .map((months) => ({ label: formatMonths(months), value: months }))}
+              .map((months) => ({ label: formatMonths(months, t), value: months }))}
             isSelected={(value) => value === termMonths}
             onSelect={setTermMonths}
           />
@@ -81,13 +83,13 @@ export default function SavingsCalculatorScreen() {
       {!isPending && !deposits ? <LoadError onRetry={refetch} /> : null}
       {deposits && !isReady ? (
         <AppText muted>
-          {offer ? 'Внесете износ за пресметка.' : 'Внесете износ и изберете рок за пресметка.'}
+          {offer ? t.enterSavingsAmount : t.enterSavingsAmountAndTerm}
         </AppText>
       ) : null}
       {isReady && results.length === 0 ? (
-        <MessageView icon="search" title="Нема понуди за избраната валута и рок" />
+        <MessageView icon="search" title={t.noOffersForCurrencyAndTerm} />
       ) : null}
-      {results.length > 0 ? <AppText variant="label">{GROSS_LABEL}</AppText> : null}
+      {results.length > 0 ? <AppText variant="label">{t.grossNotice}</AppText> : null}
       {results.map((result) => (
         <SavingsCard
           key={result.deposit.id}

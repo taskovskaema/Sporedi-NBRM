@@ -1,7 +1,8 @@
+import { publishedRateTypes } from '@/api/rateTypes';
 import type { Loan } from '@/api/types';
 
 export type RatePeriods =
-  | { kind: 'single'; fixedMonths: number; fixedRate: number | null; laterLabel: string }
+  | { kind: 'single'; fixedMonths: number; fixedRate: number | null; laterRate: 'fixed' | 'variable' }
   | { kind: 'several' }
   | { kind: 'none' };
 
@@ -50,8 +51,8 @@ function confirmedFixedRate({ nominalRate, details }: Loan): number | null {
 
 export function findRatePeriods(loan: Loan): RatePeriods {
   const details = loan.details ?? '';
-  const isCombined = loan.rateType === 'Комбинирана';
-  const changesToFixed = loan.rateType === 'Фиксна' && LATER_FIXED_RATE.test(details);
+  const isCombined = loan.rateType === publishedRateTypes.combined;
+  const changesToFixed = loan.rateType === publishedRateTypes.fixed && LATER_FIXED_RATE.test(details);
   if (!isCombined && !changesToFixed) {
     return { kind: 'none' };
   }
@@ -70,6 +71,6 @@ export function findRatePeriods(loan: Loan): RatePeriods {
     kind: 'single',
     fixedMonths,
     fixedRate: confirmedFixedRate(loan),
-    laterLabel: changesToFixed ? 'Друга фиксна стапка' : 'Променлива',
+    laterRate: changesToFixed ? 'fixed' : 'variable',
   };
 }

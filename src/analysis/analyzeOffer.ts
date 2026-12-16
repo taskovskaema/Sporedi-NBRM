@@ -1,5 +1,7 @@
+import { publishedRateTypes } from '@/api/rateTypes';
 import type { Deposit, Loan, Offer } from '@/api/types';
 import type { IconName } from '@/components/AppIcon';
+import type { Texts } from '@/i18n/language';
 import { yesNo } from '@/offers/labels';
 import { findSentences } from '@/text/sentences';
 
@@ -24,92 +26,92 @@ const INTEREST_PAYOUT = /исплата на камата|исплатата н�
 const EXTRA_PAYMENTS = /дополнител[а-ш]* уплат/i;
 
 const rateTypesByKind: Readonly<Record<RateKind, readonly string[]>> = {
-  fixed: ['Фиксна', 'Комбинирана'],
-  variable: ['Варијабилна', 'Комбинирана'],
+  fixed: [publishedRateTypes.fixed, publishedRateTypes.combined],
+  variable: [publishedRateTypes.variable, publishedRateTypes.combined],
 };
 
-function rateItem(offer: Offer, kind: RateKind): AnalysisItem {
+function rateItem(offer: Offer, kind: RateKind, t: Texts): AnalysisItem {
   const { rateType } = offer;
   const applies = rateType !== null && rateTypesByKind[kind].includes(rateType);
   return {
-    title: kind === 'fixed' ? 'Фиксна камата' : 'Променлива камата',
+    title: kind === 'fixed' ? t.fixedInterest : t.variableInterest,
     icon: kind === 'fixed' ? 'fixedRate' : 'savings',
-    field: applies ? { name: 'Тип на каматна стапка', value: rateType } : null,
+    field: applies ? { name: t.rateType, value: rateType } : null,
     quotes: findSentences(offer.details, kind === 'fixed' ? FIXED : VARIABLE),
   };
 }
 
-const booleanField = (name: string, value: boolean | null) =>
-  value === null ? null : { name, value: yesNo(value) };
+const booleanField = (name: string, value: boolean | null, t: Texts) =>
+  value === null ? null : { name, value: yesNo(value, t) };
 
-function analyzeLoan(loan: Loan): AnalysisItem[] {
+function analyzeLoan(loan: Loan, t: Texts): AnalysisItem[] {
   const { details } = loan;
   return [
-    rateItem(loan, 'fixed'),
-    rateItem(loan, 'variable'),
+    rateItem(loan, 'fixed', t),
+    rateItem(loan, 'variable', t),
     {
-      title: 'Осигурување',
+      title: t.insurance,
       icon: 'insurance',
       field: null,
       quotes: findSentences(details, INSURANCE),
     },
     {
-      title: 'Обезбедување / Хипотека',
+      title: t.security,
       icon: 'home',
-      field: booleanField('Обезбеден', loan.isSecured),
+      field: booleanField(t.secured, loan.isSecured, t),
       quotes: findSentences(details, SECURITY),
     },
     {
-      title: 'Предвремена отплата',
+      title: t.earlyRepayment,
       icon: 'calendar',
       field: null,
       quotes: findSentences(details, EARLY_REPAYMENT),
     },
-    { title: 'Провизии', icon: 'fees', field: null, quotes: findSentences(details, FEES) },
+    { title: t.fees, icon: 'fees', field: null, quotes: findSentences(details, FEES) },
     {
-      title: 'Валутна клаузула',
+      title: t.currencyClause,
       icon: 'exchange',
-      field: booleanField('Валутна клаузула', loan.hasCurrencyClause),
+      field: booleanField(t.currencyClause, loan.hasCurrencyClause, t),
       quotes: findSentences(details, CURRENCY_CLAUSE),
     },
     {
-      title: 'Плата во банката',
+      title: t.salaryInBank,
       icon: 'bank',
-      field: loan.incomeSource ? { name: 'Примања во', value: loan.incomeSource } : null,
+      field: loan.incomeSource ? { name: t.incomeSource, value: loan.incomeSource } : null,
       quotes: findSentences(details, SALARY),
     },
   ];
 }
 
-function analyzeDeposit(deposit: Deposit): AnalysisItem[] {
+function analyzeDeposit(deposit: Deposit, t: Texts): AnalysisItem[] {
   const { details } = deposit;
   return [
-    rateItem(deposit, 'fixed'),
-    rateItem(deposit, 'variable'),
+    rateItem(deposit, 'fixed', t),
+    rateItem(deposit, 'variable', t),
     {
-      title: 'Исплата на камата',
+      title: t.interestPayout,
       icon: 'deposits',
       field: null,
       quotes: findSentences(details, INTEREST_PAYOUT),
     },
     {
-      title: 'Предвремено повлекување',
+      title: t.earlyWithdrawal,
       icon: 'calendar',
       field: null,
       quotes: findSentences(details, EARLY_REPAYMENT),
     },
     {
-      title: 'Дополнителни уплати',
+      title: t.extraPayments,
       icon: 'coins',
       field: null,
       quotes: findSentences(details, EXTRA_PAYMENTS),
     },
-    { title: 'Провизии', icon: 'fees', field: null, quotes: findSentences(details, FEES) },
+    { title: t.fees, icon: 'fees', field: null, quotes: findSentences(details, FEES) },
   ];
 }
 
-export const analyzeOffer = (offer: Offer): AnalysisItem[] =>
-  offer.kind === 'loan' ? analyzeLoan(offer) : analyzeDeposit(offer);
+export const analyzeOffer = (offer: Offer, t: Texts): AnalysisItem[] =>
+  offer.kind === 'loan' ? analyzeLoan(offer, t) : analyzeDeposit(offer, t);
 
 export function costDifference({ nominalRate, totalCostRate }: Loan): number | null {
   return nominalRate === null || totalCostRate === null ? null : totalCostRate - nominalRate;

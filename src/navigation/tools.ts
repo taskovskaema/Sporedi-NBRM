@@ -1,20 +1,20 @@
 import type { Href } from 'expo-router';
 
 import type { IconName } from '@/components/AppIcon';
+import type { Texts } from '@/i18n/language';
 
 export type Tool = { title: string; icon: IconName; href: Href };
 
-export const tools: readonly Tool[] = [
-  { title: 'Кредитен калкулатор', icon: 'calculator', href: '/loan-calculator' },
-  { title: 'Штедење', icon: 'savings', href: '/savings-calculator' },
-  { title: 'Анализа на понуда', icon: 'analysis', href: '/offer-analysis' },
-  { title: 'Обратно пребарување', icon: 'reverse', href: '/reverse-search' },
-  { title: 'Курсна листа', icon: 'exchange', href: '/exchange-rates' },
-  { title: 'Мапа', icon: 'map', href: '/map' },
+export const toolList = (t: Texts): readonly Tool[] => [
+  { title: t.loanCalculator, icon: 'calculator', href: '/loan-calculator' },
+  { title: t.savings, icon: 'savings', href: '/savings-calculator' },
+  { title: t.offerAnalysis, icon: 'analysis', href: '/offer-analysis' },
+  { title: t.reverseSearch, icon: 'reverse', href: '/reverse-search' },
+  { title: t.exchangeRates, icon: 'exchange', href: '/exchange-rates' },
+  { title: t.map, icon: 'map', href: '/map' },
 ];
 
-export const educationTool: Tool = {
-  title: 'Финансиска едукација',
+export const educationTool: Omit<Tool, 'title'> = {
   icon: 'education',
   href: '/education',
 };

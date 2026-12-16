@@ -2,14 +2,15 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
-import { NO_INFORMATION } from '@/format/format';
 import { Term } from '@/glossary/Term';
+import { useTexts } from '@/i18n/language';
 import { colors, spacing } from '@/theme';
 
 import type { AnalysisItem } from './analyzeOffer';
 import { Quote } from './Quote';
 
 export function AnalysisRow({ item }: { item: AnalysisItem }) {
+  const t = useTexts();
   const { title, icon, field, quotes } = item;
   const isEmpty = field === null && quotes.length === 0;
 
@@ -18,12 +19,12 @@ export function AnalysisRow({ item }: { item: AnalysisItem }) {
       <AppIcon name={icon} size={22} />
       <View style={styles.body}>
         <Term variant="bodyStrong">{title}</Term>
-        {isEmpty ? <AppText muted>{NO_INFORMATION}</AppText> : null}
+        {isEmpty ? <AppText muted>{t.noInformation}</AppText> : null}
         {field ? (
           <View>
             <AppText>{field.value}</AppText>
             <AppText variant="caption" muted>
-              Извор: поле „{field.name}“
+              {t.sourceField(field.name)}
             </AppText>
           </View>
         ) : null}
@@ -33,7 +34,7 @@ export function AnalysisRow({ item }: { item: AnalysisItem }) {
               <Quote key={`${index}-${quote}`} text={quote} />
             ))}
             <AppText variant="caption" muted>
-              Извор: цитат од „Додатни информации“
+              {t.sourceQuote}
             </AppText>
           </View>
         ) : null}

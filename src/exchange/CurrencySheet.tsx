@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, spacing } from '@/theme';
 
 import type { ExchangeRate } from './types';
@@ -15,9 +16,10 @@ type CurrencySheetProps = {
 };
 
 export function CurrencySheet(props: CurrencySheetProps) {
+  const t = useTexts();
   const { visible, currencies, selected, onSelect, onClose } = props;
   return (
-    <BottomSheet visible={visible} title="Избери валута" onClose={onClose}>
+    <BottomSheet visible={visible} title={t.chooseCurrency} onClose={onClose}>
       <View>
         {currencies.map(({ code, name }) => (
           <Pressable

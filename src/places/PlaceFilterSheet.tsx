@@ -1,9 +1,10 @@
 import { BottomSheet } from '@/components/BottomSheet';
 import { Button } from '@/components/Button';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
+import { useTexts } from '@/i18n/language';
 import { toggle } from '@/offers/filterChoices';
 
-import { emptyPlaceFilters, type PlaceFilters } from './directory';
+import { emptyPlaceFilters, OTHER_BANK, type PlaceFilters } from './directory';
 import type { PlaceKind } from './types';
 
 type PlaceFilterSheetProps = {
@@ -15,12 +16,10 @@ type PlaceFilterSheetProps = {
   onClose: () => void;
 };
 
-const kindChoices: readonly { label: string; value: PlaceKind }[] = [
-  { label: 'Банкомати', value: 'atm' },
-  { label: 'Банки и филијали', value: 'bank' },
-];
+const kinds: readonly PlaceKind[] = ['atm', 'bank'];
 
 export function PlaceFilterSheet(props: PlaceFilterSheetProps) {
+  const t = useTexts();
   const { visible, filters, bankNames, resultCount, onChange, onClose } = props;
 
   const toggleBank = (name: string) =>
@@ -34,23 +33,26 @@ export function PlaceFilterSheet(props: PlaceFilterSheetProps) {
   return (
     <BottomSheet
       visible={visible}
-      title="Филтри"
+      title={t.filters}
       onClose={onClose}
       footer={
         <>
-          <Button title="Исчисти" variant="secondary" onPress={() => onChange(emptyPlaceFilters)} />
-          <Button title={`Прикажи (${resultCount})`} onPress={onClose} />
+          <Button title={t.clear} variant="secondary" onPress={() => onChange(emptyPlaceFilters)} />
+          <Button title={t.show(resultCount)} onPress={onClose} />
         </>
       }>
       <ChoiceGroup
-        title="Вид"
-        choices={kindChoices}
+        title={t.kind}
+        choices={kinds.map((kind) => ({ label: t.placeKindsPlural[kind], value: kind }))}
         isSelected={(kind) => kind === filters.kind}
         onSelect={(kind) => onChange({ ...filters, kind: toggle(filters.kind, kind) })}
       />
       <ChoiceGroup
-        title="Банка"
-        choices={bankNames.map((name) => ({ label: name, value: name }))}
+        title={t.bank}
+        choices={bankNames.map((name) => ({
+          label: name === OTHER_BANK ? t.otherBank : name,
+          value: name,
+        }))}
         isSelected={(name) => filters.banks.includes(name)}
         onSelect={toggleBank}
       />

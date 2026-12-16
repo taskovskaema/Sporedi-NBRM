@@ -7,6 +7,7 @@ import { DetailRow } from '@/components/DetailRow';
 import { amortizationSchedule, summarizeLoan, type LoanTerms } from '@/finance/loan';
 import { formatMoney } from '@/format/format';
 import { Term } from '@/glossary/Term';
+import { useTexts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
 import { AmortizationTable } from './AmortizationTable';
@@ -14,6 +15,7 @@ import { AmortizationTable } from './AmortizationTable';
 type LoanResultProps = { terms: LoanTerms; currency: string | null };
 
 export function LoanResult({ terms, currency }: LoanResultProps) {
+  const t = useTexts();
   const [tableVisible, setTableVisible] = useState(false);
   const summary = summarizeLoan(terms);
 
@@ -24,22 +26,21 @@ export function LoanResult({ terms, currency }: LoanResultProps) {
     <View style={styles.container}>
       <View style={styles.hero}>
         <Term variant="label" color="white">
-          Месечна рата
+          {t.monthlyPayment}
         </Term>
         <AppText variant="title" color="gold">
-          {formatMoney(summary.monthlyPayment, currency)}
+          {formatMoney(summary.monthlyPayment, currency, t)}
         </AppText>
       </View>
       <View>
-        <DetailRow label="Вкупно за враќање" value={formatMoney(summary.totalPaid, currency)} strong />
-        <DetailRow label="Вкупна камата" value={formatMoney(summary.totalInterest, currency)} strong />
+        <DetailRow label={t.totalPaid} value={formatMoney(summary.totalPaid, currency, t)} strong />
+        <DetailRow label={t.totalInterest} value={formatMoney(summary.totalInterest, currency, t)} strong />
       </View>
       <AppText variant="caption" muted>
-        Пресметка со еднакви месечни рати и објавената номинална стапка, без провизии и осигурување.
-        Точниот износ го пресметува банката.
+        {t.loanResultNotice}
       </AppText>
       <Button
-        title="Прикажи план на отплата"
+        title={t.showRepaymentPlan}
         variant="secondary"
         onPress={() => setTableVisible(true)}
       />

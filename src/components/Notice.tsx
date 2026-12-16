@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useTexts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
@@ -9,6 +10,7 @@ import { AppText } from './AppText';
 type NoticeProps = { message: string; quotes?: readonly string[]; children?: ReactNode };
 
 export function Notice({ message, quotes = [], children }: NoticeProps) {
+  const t = useTexts();
   return (
     <View style={styles.container} accessibilityLiveRegion="polite">
       <AppIcon name="warning" size={20} />
@@ -16,7 +18,7 @@ export function Notice({ message, quotes = [], children }: NoticeProps) {
         <AppText variant="label">{message}</AppText>
         {quotes.map((quote) => (
           <AppText key={quote} variant="caption">
-            „{quote}“
+            {t.quoted(quote)}
           </AppText>
         ))}
         {children}

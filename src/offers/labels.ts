@@ -1,28 +1,29 @@
 import type { Deposit, Loan, Offer } from '@/api/types';
-import { formatMonths, NO_DATA } from '@/format/format';
+import { formatMonths } from '@/format/format';
+import type { Texts } from '@/i18n/language';
 
-export function loanBadges(loan: Loan): string[] {
+export function loanBadges(loan: Loan, t: Texts): string[] {
   return [
-    loan.hasCurrencyClause ? 'Валутна клаузула' : null,
-    loan.isSecured ? 'Обезбеден' : null,
-    loan.incomeSource ? `Примања во: ${loan.incomeSource}` : null,
+    loan.hasCurrencyClause ? t.currencyClause : null,
+    loan.isSecured ? t.secured : null,
+    loan.incomeSource ? t.incomeSourceBadge(loan.incomeSource) : null,
   ].filter((label): label is string => label !== null);
 }
 
-export function depositTerm(deposit: Deposit): string {
-  return deposit.isSightDeposit ? 'По видување' : formatMonths(deposit.termMonths);
+export function depositTerm(deposit: Deposit, t: Texts): string {
+  return deposit.isSightDeposit ? t.sightDepositShort : formatMonths(deposit.termMonths, t);
 }
 
-export function offerTitle(offer: Offer): string {
+export function offerTitle(offer: Offer, t: Texts): string {
   if (offer.kind === 'loan') {
-    return offer.loanType ?? NO_DATA;
+    return offer.loanType ?? t.noData;
   }
-  return offer.isSightDeposit ? 'Депозит по видување' : 'Орочен депозит';
+  return offer.isSightDeposit ? t.sightDeposit : t.termDeposit;
 }
 
-export function yesNo(value: boolean | null): string {
+export function yesNo(value: boolean | null, t: Texts): string {
   if (value === null) {
-    return NO_DATA;
+    return t.noData;
   }
-  return value ? 'Да' : 'Не';
+  return value ? t.yes : t.no;
 }

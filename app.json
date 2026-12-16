@@ -57,6 +57,18 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "hasGoogleMaps": false,
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a1710b90-bc0b-4283-905c-882f13d8ea31"
+      }
+    },
+    "owner": "ematask"
   }
 }

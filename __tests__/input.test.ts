@@ -2,6 +2,7 @@ import { mapLoans } from '@/api/mappers';
 import { rateChangeNotice, singleRepaymentNotice } from '@/calculators/loanNotices';
 import { parseAmount, parseMonths, parseRate } from '@/format/parseInput';
 import { splitSentences } from '@/text/sentences';
+import { mk } from '@/i18n/mk';
 
 import loanFixture from './fixtures/loan.json';
 
@@ -61,7 +62,7 @@ describe('sentence splitting', () => {
 
 describe('loan notices', () => {
   it('quotes the later rate of a combined loan', () => {
-    expect(rateChangeNotice(loanById(61866))).toEqual({
+    expect(rateChangeNotice(loanById(61866), mk)).toEqual({
       message: 'Ратата ќе се промени по истекот на фиксниот период',
       quotes: ['Потоа променлива стапка 8.55%'],
     });
@@ -69,19 +70,19 @@ describe('loan notices', () => {
 
   it('warns every variable and combined loan even without a quote', () => {
     for (const loan of loans.filter(({ rateType }) => rateType !== 'Фиксна')) {
-      expect(rateChangeNotice(loan)).not.toBeNull();
+      expect(rateChangeNotice(loan, mk)).not.toBeNull();
     }
   });
 
   it('flags the only fixed loan that states a second rate', () => {
     const flagged = loans.filter(
-      (loan) => loan.rateType === 'Фиксна' && rateChangeNotice(loan) !== null,
+      (loan) => loan.rateType === 'Фиксна' && rateChangeNotice(loan, mk) !== null,
     );
     expect(flagged.map(({ id }) => id)).toEqual([61890]);
   });
 
   it('flags loans whose principal is repaid at once, not insurance premiums', () => {
-    const flagged = loans.filter((loan) => singleRepaymentNotice(loan) !== null);
+    const flagged = loans.filter((loan) => singleRepaymentNotice(loan, mk) !== null);
     expect(flagged.map(({ id }) => id)).toEqual([61901, 61902, 61903, 61919, 61920, 61921]);
   });
 });

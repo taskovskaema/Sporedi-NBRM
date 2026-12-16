@@ -3,9 +3,10 @@ import { StyleSheet, View } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 
 import { AppText } from '@/components/AppText';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, radius } from '@/theme';
 
-import { kindLabels, placeTitle, type BankPlace } from './directory';
+import { placeTitle, type BankPlace } from './directory';
 import { clusterPlaces, regionAround, type PlaceCluster, type Region } from './geo';
 import type { Coordinates } from './types';
 
@@ -22,6 +23,7 @@ type PlacesMapProps = {
 type PlaceMarkerProps = { cluster: PlaceCluster<BankPlace>; onPress: () => void };
 
 function PlaceMarker({ cluster, onPress }: PlaceMarkerProps) {
+  const t = useTexts();
   const { places, latitude, longitude } = cluster;
   const [first] = places;
   if (!first) {
@@ -34,8 +36,8 @@ function PlaceMarker({ cluster, onPress }: PlaceMarkerProps) {
       anchor={{ x: 0.5, y: 0.5 }}
       accessibilityLabel={
         isGroup
-          ? `${places.length} локации`
-          : `${placeTitle(first) ?? ''} ${kindLabels[first.kind]}`
+          ? t.placeCount(places.length)
+          : `${placeTitle(first) ?? ''} ${t.placeKinds[first.kind]}`
       }
       onPress={onPress}>
       <View style={styles.touchArea}>

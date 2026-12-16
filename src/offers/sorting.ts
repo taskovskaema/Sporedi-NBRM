@@ -1,23 +1,24 @@
 import type { Deposit, Loan, Offer } from '@/api/types';
+import type { Texts } from '@/i18n/language';
 
 export type SortDirection = 'asc' | 'desc';
 export type SortKey = 'nominalRate' | 'totalCostRate' | 'amount' | 'term' | 'bank';
 export type SortState = { key: SortKey; direction: SortDirection };
 export type SortOption = { key: SortKey; label: string };
 
-export const loanSortOptions: readonly SortOption[] = [
-  { key: 'nominalRate', label: 'Номинална стапка' },
-  { key: 'totalCostRate', label: 'Вкупни трошоци (ГСТ)' },
-  { key: 'amount', label: 'Најголем износ' },
-  { key: 'term', label: 'Максимален рок' },
-  { key: 'bank', label: 'Банка' },
+export const loanSortOptions = (t: Texts): readonly SortOption[] => [
+  { key: 'nominalRate', label: t.nominalRateShort },
+  { key: 'totalCostRate', label: t.totalCostRateSort },
+  { key: 'amount', label: t.maxAmount },
+  { key: 'term', label: t.maxTerm },
+  { key: 'bank', label: t.bank },
 ];
 
-export const depositSortOptions: readonly SortOption[] = [
-  { key: 'nominalRate', label: 'Номинална стапка' },
-  { key: 'amount', label: 'Минимален износ' },
-  { key: 'term', label: 'Рок' },
-  { key: 'bank', label: 'Банка' },
+export const depositSortOptions = (t: Texts): readonly SortOption[] => [
+  { key: 'nominalRate', label: t.nominalRateShort },
+  { key: 'amount', label: t.minAmount },
+  { key: 'term', label: t.term },
+  { key: 'bank', label: t.bank },
 ];
 
 export const defaultLoanSort: SortState = { key: 'totalCostRate', direction: 'asc' };

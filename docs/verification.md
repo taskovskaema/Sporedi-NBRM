@@ -155,3 +155,19 @@ Checked on the Android 16 emulator:
 - system font size 200 %: home, more, exchange rates, education, reverse search, map, analysis and comparison. Only the
   title "Обратно пребарување" is shortened with dots at that size;
 - buttons have labels for screen readers; unknown link and cold deep link with the back button.
+
+## Step 13 – Language switch (16.12.2026)
+
+A scan of the syntax tree of all files in `src` (JSX text, label and title props, every literal with Cyrillic letters)
+found no interface text outside `src/i18n/mk.ts` and `src/i18n/en.ts`. What is left: glossary definitions and brochure
+titles, patterns that read the published texts, published values used for logic and the alphabet used for sorting.
+
+Checked on the Android 16 emulator:
+- all screens in English: the only Cyrillic texts are data from the National Bank, the banks and the exchange rate
+  service, the glossary and the quotes; the glossary and the analysis say that these texts are in Macedonian;
+- offer 62031 in English against the live API: 5,50 % / 7,70 % / 84 / 300.000 in both; the calculator gives
+  4.311,01 / 362.125,07 / 62.125,07 as in Macedonian;
+- filters, sorting, alerts, comparison, repayment plan and map in English; large system font on the home screen;
+- the choice is kept after a cold restart, and switching back to Macedonian restores all screens.
+
+No English version of the educational brochures was found on www.nbrm.mk, so the definitions stay in Macedonian.

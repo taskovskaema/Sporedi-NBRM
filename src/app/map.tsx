@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { Screen } from '@/components/Screen';
+import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
 import { assignBanks, emptyPlaceFilters, filterPlaces, listBankNames } from '@/places/directory';
 import { regionAround, sortByDistance } from '@/places/geo';
@@ -25,6 +26,7 @@ const NEAREST_COUNT = 5;
 const ATTRIBUTION_URL = 'https://www.openstreetmap.org/copyright';
 
 export default function MapScreen() {
+  const t = useTexts();
   const insets = useSafeAreaInsets();
   const { data, isPending, refetch } = usePlaces();
   const { data: banks } = useBanks();
@@ -59,7 +61,7 @@ export default function MapScreen() {
       <Screen>
         {isPending ? (
           <>
-            <AppText>Се вчитуваат локациите. Првото вчитување може да трае до една минута.</AppText>
+            <AppText>{t.loadingPlaces}</AppText>
             <LoadingSkeleton />
           </>
         ) : (
@@ -73,14 +75,14 @@ export default function MapScreen() {
     <View style={styles.screen}>
       <View style={styles.controls}>
         <Button
-          title={filterCount > 0 ? `Филтри (${filterCount})` : 'Филтри'}
+          title={filterCount > 0 ? t.filtersCount(filterCount) : t.filters}
           icon="filter"
           variant="secondary"
           onPress={() => setFiltersVisible(true)}
         />
         {isMapAvailable ? (
           <Button
-            title={showsList ? 'Мапа' : 'Листа'}
+            title={showsList ? t.map : t.list}
             icon={showsList ? 'map' : 'list'}
             variant="secondary"
             onPress={() => setShowsList(!showsList)}
@@ -88,7 +90,7 @@ export default function MapScreen() {
         ) : null}
         <View style={styles.nearest}>
           <Button
-            title={status === 'searching' ? 'Се бара локацијата' : 'Најблиску до мене'}
+            title={status === 'searching' ? t.searchingLocation : t.nearestToMe}
             icon="myLocation"
             disabled={status === 'searching'}
             onPress={findNearest}
@@ -105,7 +107,7 @@ export default function MapScreen() {
           contentContainerStyle={styles.listContent}
           data={ordered}
           keyExtractor={({ id }) => id}
-          ListEmptyComponent={<MessageView icon="search" title="Нема локации за избраните филтри" />}
+          ListEmptyComponent={<MessageView icon="search" title={t.noPlacesForFilters} />}
           renderItem={({ item }) => <PlaceRow place={item} origin={position} />}
         />
       ) : (
@@ -125,7 +127,7 @@ export default function MapScreen() {
               keyExtractor={({ id }) => id}
               ListHeaderComponent={
                 <Button
-                  title="Затвори"
+                  title={t.close}
                   icon="close"
                   variant="secondary"
                   onPress={() => setSelectedIds([])}
@@ -139,13 +141,13 @@ export default function MapScreen() {
 
       <View style={[styles.attribution, { paddingBottom: insets.bottom + spacing.sm }]}>
         <AppText variant="caption">
-          Локации: {visiblePlaces.length}. Податоците може да се нецелосни.{' '}
+          {t.placesMayBeIncomplete(visiblePlaces.length)}{' '}
           <AppText
             variant="caption"
             color="link"
             accessibilityRole="link"
             onPress={() => openLink(ATTRIBUTION_URL)}>
-            © OpenStreetMap contributors
+            {t.mapAttribution}
           </AppText>
         </AppText>
       </View>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useDeposits } from '@/api/hooks';
+import { useTexts } from '@/i18n/language';
 import { countActiveFilters, emptyDepositFilters, filterDeposits } from '@/offers/filters';
 import { DepositFilterSheet } from '@/offers/DepositFilterSheet';
 import { OfferList } from '@/offers/OfferList';
@@ -8,6 +9,7 @@ import { defaultDepositSort, depositSortOptions, sortOffers } from '@/offers/sor
 import { SortSheet } from '@/offers/SortSheet';
 
 export default function DepositsScreen() {
+  const t = useTexts();
   const feed = useDeposits();
   const [filters, setFilters] = useState(emptyDepositFilters);
   const [sort, setSort] = useState(defaultDepositSort);
@@ -20,7 +22,7 @@ export default function DepositsScreen() {
         feed={feed}
         offers={offers}
         sort={sort}
-        sortOptions={depositSortOptions}
+        sortOptions={depositSortOptions(t)}
         activeFilterCount={countActiveFilters(filters)}
         onOpenFilters={() => setOpenSheet('filters')}
         onOpenSort={() => setOpenSheet('sort')}
@@ -35,7 +37,7 @@ export default function DepositsScreen() {
       />
       <SortSheet
         visible={openSheet === 'sort'}
-        options={depositSortOptions}
+        options={depositSortOptions(t)}
         sort={sort}
         onChange={setSort}
         onClose={() => setOpenSheet(null)}

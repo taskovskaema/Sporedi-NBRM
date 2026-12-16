@@ -13,6 +13,7 @@ import { OfflineNotice } from '@/components/OfflineNotice';
 import { SourceNote } from '@/components/SourceNote';
 import { formatMonths } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
+import { useTexts } from '@/i18n/language';
 import { nameChoices, toggle } from '@/offers/filterChoices';
 import { useBankDirectory } from '@/offers/useBankDirectory';
 import { ReverseCard } from '@/reverse/ReverseCard';
@@ -22,6 +23,7 @@ import { colors, spacing } from '@/theme';
 const toAmountParam = (value: number) => value.toFixed(2).replace('.', ',');
 
 export default function ReverseSearchScreen() {
+  const t = useTexts();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const feed = useLoans();
@@ -48,61 +50,59 @@ export default function ReverseSearchScreen() {
     <View style={styles.form}>
       <OfflineNotice feed={feed} />
       <AppText>
-        Внесете месечна рата што можете да ја плаќате и погледнете до кој износ на кредит води таа.
+        {t.reverseIntro}
       </AppText>
       <NumberField
-        label="Месечна рата"
+        label={t.monthlyPayment}
         value={paymentText}
         onChange={setPaymentText}
         isValid={payment !== null}
-        errorMessage="Внесете износ поголем од нула"
+        errorMessage={t.enterAmount}
         suffix={currency ?? undefined}
       />
       <NumberField
-        label="Потребен износ (незадолжително)"
+        label={t.neededAmount}
         value={neededText}
         onChange={setNeededText}
         isValid={neededAmount !== null}
-        errorMessage="Внесете износ поголем од нула"
+        errorMessage={t.enterAmount}
         suffix={currency ?? undefined}
       />
       <ChoiceGroup
-        title="Валута"
+        title={t.currency}
         choices={nameChoices(currencies)}
         isSelected={(value) => value === currency}
         onSelect={setSelectedCurrency}
       />
       <ChoiceGroup
-        title="Тип на кредит"
+        title={t.loanType}
         choices={nameChoices(loanTypes)}
         isSelected={(value) => value === loanType}
         onSelect={(value) => setLoanType(toggle(loanType, value))}
       />
       <ChoiceGroup
-        title="Рок на отплата"
-        hint="Понуди со максимален рок еднаков или подолг од избраниот"
-        choices={deadlines.map((value) => ({ label: formatMonths(value), value }))}
+        title={t.repaymentTerm}
+        hint={t.termHint}
+        choices={deadlines.map((value) => ({ label: formatMonths(value, t), value }))}
         isSelected={(value) => value === months}
         onSelect={setMonths}
       />
       <AppText variant="caption" muted>
-        Пресметката ја користи почетната номинална стапка; кај комбинирани и варијабилни кредити
-        ратата подоцна се менува.
+        {t.reverseRateNotice}
       </AppText>
       {isPending ? <LoadingSkeleton /> : null}
       {!isPending && !loans ? <LoadError onRetry={refetch} /> : null}
       {loans && !isReady ? (
-        <AppText muted>Внесете месечна рата и изберете рок за пресметка.</AppText>
+        <AppText muted>{t.enterPaymentAndTerm}</AppText>
       ) : null}
       {isReady ? (
         <AppText variant="label" accessibilityLiveRegion="polite">
-          Број на понуди: {matches.length}
+          {t.offerCount(matches.length)}
         </AppText>
       ) : null}
       {skipped > 0 ? (
         <AppText variant="caption" muted>
-          Понуди што не се пресметани, бидејќи главницата се враќа еднократно или нема стапка:{' '}
-          {skipped}
+          {t.skippedOffers(skipped)}
         </AppText>
       ) : null}
     </View>
@@ -118,7 +118,7 @@ export default function ReverseSearchScreen() {
       initialNumToRender={3}
       ListHeaderComponent={header}
       ListEmptyComponent={
-        isReady ? <MessageView icon="search" title="Нема понуди за избраните услови" /> : undefined
+        isReady ? <MessageView icon="search" title={t.noOffersForCriteria} /> : undefined
       }
       ListFooterComponent={matches.length > 0 ? <SourceNote /> : undefined}
       renderItem={({ item }) => (

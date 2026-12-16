@@ -5,6 +5,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { DetailRow } from '@/components/DetailRow';
 import { formatMoney } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 import { OfferCard } from '@/offers/OfferCard';
 import { spacing } from '@/theme';
 
@@ -18,6 +19,7 @@ type ReverseCardProps = {
 };
 
 export function ReverseCard({ match, shortName, onOpen, onCalculate }: ReverseCardProps) {
+  const t = useTexts();
   const { loan, principal, isCapped, summary } = match;
   return (
     <View style={{ gap: spacing.sm, paddingBottom: spacing.md }}>
@@ -28,22 +30,22 @@ export function ReverseCard({ match, shortName, onOpen, onCalculate }: ReverseCa
         action={<CompareToggle offer={loan} />}
       />
       <View>
-        <DetailRow label="Можен износ на кредит" value={formatMoney(principal, loan.currency)} strong />
+        <DetailRow label={t.possibleLoan} value={formatMoney(principal, loan.currency, t)} strong />
         <DetailRow
-          label="Месечна рата"
-          value={formatMoney(summary.monthlyPayment, loan.currency)}
+          label={t.monthlyPayment}
+          value={formatMoney(summary.monthlyPayment, loan.currency, t)}
         />
         <DetailRow
-          label="Вкупно за враќање"
-          value={formatMoney(summary.totalPaid, loan.currency)}
+          label={t.totalPaid}
+          value={formatMoney(summary.totalPaid, loan.currency, t)}
           strong
         />
       </View>
       {isCapped ? (
-        <AppText variant="caption">Износот е ограничен на најголемиот износ на понудата.</AppText>
+        <AppText variant="caption">{t.cappedAmount}</AppText>
       ) : null}
       <Button
-        title="Отвори во калкулатор"
+        title={t.openInCalculator}
         icon="calculator"
         variant="secondary"
         onPress={onCalculate}

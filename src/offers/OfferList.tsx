@@ -10,6 +10,7 @@ import { DataStatus } from '@/components/DataStatus';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { SourceNote } from '@/components/SourceNote';
+import { useTexts } from '@/i18n/language';
 import { colors, spacing } from '@/theme';
 
 import { OfferCard } from './OfferCard';
@@ -35,13 +36,14 @@ type OfferListProps = {
 };
 
 export function OfferList(props: OfferListProps) {
+  const t = useTexts();
   const { feed, offers, sort, sortOptions, activeFilterCount } = props;
   const router = useRouter();
   const { shortName } = useBankDirectory();
   const [refreshing, setRefreshing] = useState(false);
   const hasData = feed.dataUpdatedAt > 0;
   const sortLabel = sortOptions.find(({ key }) => key === sort.key)?.label ?? '';
-  const directionLabel = sort.direction === 'asc' ? 'растечки' : 'опаѓачки';
+  const directionLabel = sort.direction === 'asc' ? t.ascending : t.descending;
 
   const refresh = async () => {
     setRefreshing(true);
@@ -64,8 +66,8 @@ export function OfferList(props: OfferListProps) {
     }
     return (
       <View>
-        <MessageView icon="search" title="Нема понуди за избраните филтри" />
-        <Button title="Исчисти филтри" variant="secondary" onPress={props.onClearFilters} />
+        <MessageView icon="search" title={t.noOffersForFilters} />
+        <Button title={t.clearFilters} variant="secondary" onPress={props.onClearFilters} />
       </View>
     );
   };
@@ -86,7 +88,7 @@ export function OfferList(props: OfferListProps) {
           <DataStatus updatedAt={feed.dataUpdatedAt} isOffline={feed.isError} />
           <View style={styles.actions}>
             <Button
-              title={activeFilterCount > 0 ? `Филтри (${activeFilterCount})` : 'Филтри'}
+              title={activeFilterCount > 0 ? t.filtersCount(activeFilterCount) : t.filters}
               icon="filter"
               variant="secondary"
               onPress={props.onOpenFilters}
@@ -96,14 +98,14 @@ export function OfferList(props: OfferListProps) {
                 title={sortLabel}
                 icon={sort.direction === 'asc' ? 'ascending' : 'descending'}
                 variant="secondary"
-                accessibilityLabel={`Подредување: ${sortLabel}, ${directionLabel}`}
+                accessibilityLabel={t.sortingLabel(sortLabel, directionLabel.toLowerCase())}
                 onPress={props.onOpenSort}
               />
             </View>
           </View>
           {hasData ? (
             <AppText variant="label" accessibilityLiveRegion="polite">
-              Број на понуди: {offers.length}
+              {t.offerCount(offers.length)}
             </AppText>
           ) : null}
         </View>

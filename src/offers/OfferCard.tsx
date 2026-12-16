@@ -9,9 +9,9 @@ import {
   formatMonths,
   formatOfferAmount,
   formatRate,
-  NO_DATA,
 } from '@/format/format';
 import { Term } from '@/glossary/Term';
+import { useTexts, type Texts } from '@/i18n/language';
 import { colors, radius, spacing, useLargeText } from '@/theme';
 
 import { depositTerm, loanBadges, offerTitle } from './labels';
@@ -25,55 +25,56 @@ type OfferCardProps = {
 
 type Fact = { label: string; value: string };
 
-function offerFacts(offer: Offer): Fact[] {
+function offerFacts(offer: Offer, t: Texts): Fact[] {
   return offer.kind === 'loan'
     ? [
-        { label: 'ГСТ', value: formatRate(offer.totalCostRate) },
-        { label: 'Максимален рок', value: formatMonths(offer.maxTermMonths) },
-        { label: 'Најголем износ', value: formatOfferAmount(offer.maxAmount, offer.currency) },
+        { label: t.totalCostRateCard, value: formatRate(offer.totalCostRate, t) },
+        { label: t.maxTerm, value: formatMonths(offer.maxTermMonths, t) },
+        { label: t.maxAmount, value: formatOfferAmount(offer.maxAmount, offer.currency, t) },
       ]
     : [
-        { label: 'Рок', value: depositTerm(offer) },
-        { label: 'Минимален износ', value: formatOfferAmount(offer.minAmount, offer.currency) },
+        { label: t.term, value: depositTerm(offer, t) },
+        { label: t.minAmount, value: formatOfferAmount(offer.minAmount, offer.currency, t) },
       ];
 }
 
 export function OfferCard({ offer, shortName, onPress, action }: OfferCardProps) {
+  const t = useTexts();
   const largeText = useLargeText();
   const badges = [
-    offer.rateType ? `${offer.rateType} камата` : null,
+    offer.rateType ? t.rateBadge(offer.rateType) : null,
     offer.currency,
-    ...(offer.kind === 'loan' ? loanBadges(offer) : []),
+    ...(offer.kind === 'loan' ? loanBadges(offer, t) : []),
   ].filter((label): label is string => label !== null);
 
   return (
     <View style={styles.card}>
       <Pressable
         accessibilityRole="button"
-        accessibilityHint="Отвора детали за понудата"
+        accessibilityHint={t.openDetailsHint}
         onPress={onPress}
         style={({ pressed }) => [styles.body, pressed && styles.pressed]}>
         <View style={largeText ? styles.stackedHeader : styles.header}>
           <View style={largeText ? styles.stackedNames : styles.names}>
             <AppText variant="heading" color="navy">
-              {shortName ?? NO_DATA}
+              {shortName ?? t.noData}
             </AppText>
             <AppText variant="caption" muted>
-              {offer.bankName ?? NO_DATA}
+              {offer.bankName ?? t.noData}
             </AppText>
-            <AppText variant="label">{offerTitle(offer)}</AppText>
+            <AppText variant="label">{offerTitle(offer, t)}</AppText>
           </View>
           <View style={largeText ? null : styles.rate}>
             <AppText variant="title" color="navy">
-              {formatRate(offer.nominalRate)}
+              {formatRate(offer.nominalRate, t)}
             </AppText>
             <Term variant="caption" muted>
-              номинална стапка
+              {t.nominalRateCard}
             </Term>
           </View>
         </View>
         <View style={styles.facts}>
-          {offerFacts(offer).map(({ label, value }) => (
+          {offerFacts(offer, t).map(({ label, value }) => (
             <View key={label} style={styles.fact}>
               <Term variant="caption" muted>
                 {label}
@@ -88,7 +89,7 @@ export function OfferCard({ offer, shortName, onPress, action }: OfferCardProps)
           ))}
         </View>
         <AppText variant="caption" muted>
-          Податоци од {formatDataDate(offer.timestamp)}
+          {t.dataFrom(formatDataDate(offer.timestamp, t))}
         </AppText>
       </Pressable>
       {action}

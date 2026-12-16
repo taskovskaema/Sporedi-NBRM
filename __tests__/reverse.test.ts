@@ -3,6 +3,7 @@ import type { Loan } from '@/api/types';
 import { monthlyPayment } from '@/finance/loan';
 import { formatNumber } from '@/format/format';
 import { reverseSearch, type ReverseCriteria } from '@/reverse/reverseSearch';
+import { mk } from '@/i18n/mk';
 
 import loanFixture from './fixtures/loan.json';
 
@@ -20,20 +21,20 @@ describe('reverse search', () => {
 
   it('finds the reference amount on a real 5.5 % offer', () => {
     const match = matches.find(({ loan }) => loan.id === 61867);
-    expect(formatNumber(match?.principal ?? null)).toBe('347.946,08');
+    expect(formatNumber(match?.principal ?? null, mk)).toBe('347.946,08');
     const payment = monthlyPayment({
       principal: match?.principal ?? 0,
       annualRate: 5.5,
       months: 84,
     });
-    expect(formatNumber(payment)).toBe('5.000,00');
+    expect(formatNumber(payment, mk)).toBe('5.000,00');
   });
 
   it('caps the amount and recalculates the total', () => {
     const match = matches.find(({ loan }) => loan.id === 61866);
     expect(match?.principal).toBe(300000);
     expect(match?.isCapped).toBe(true);
-    expect(formatNumber(match?.summary.totalPaid ?? null)).toBe('362.125,07');
+    expect(formatNumber(match?.summary.totalPaid ?? null, mk)).toBe('362.125,07');
   });
 
   it('lists only matching offers from the highest amount', () => {

@@ -7,8 +7,8 @@ import {
   formatMonths,
   formatOfferAmount,
   formatRate,
-  NO_DATA,
 } from '@/format/format';
+import type { Texts } from '@/i18n/language';
 import { depositTerm, yesNo } from '@/offers/labels';
 
 export type CompareCell = { text: string; isLowest: boolean };
@@ -53,91 +53,91 @@ const moneyRow = (label: string, cells: readonly MoneyValue[], comparable: boole
 export const hasMixedCurrencies = (offers: readonly { currency: string | null }[]): boolean =>
   new Set(offers.map(({ currency }) => currency)).size > 1;
 
-export function loanFactRows(loans: readonly Loan[]): CompareRow[] {
+export function loanFactRows(loans: readonly Loan[], t: Texts): CompareRow[] {
   const sameCurrency = !hasMixedCurrencies(loans);
   return [
-    textRow('Вид на кредит', loans.map(({ loanType }) => loanType ?? NO_DATA)),
-    textRow('Тип на каматна стапка', loans.map(({ rateType }) => rateType ?? NO_DATA)),
+    textRow(t.loanKind, loans.map(({ loanType }) => loanType ?? t.noData)),
+    textRow(t.rateType, loans.map(({ rateType }) => rateType ?? t.noData)),
     numberRow(
-      'Номинална каматна стапка',
+      t.nominalRate,
       loans.map(({ nominalRate }) => nominalRate),
-      loans.map(({ nominalRate }) => formatRate(nominalRate)),
+      loans.map(({ nominalRate }) => formatRate(nominalRate, t)),
     ),
     numberRow(
-      'Стапка на вкупни трошоци (ГСТ)',
+      t.totalCostRate,
       loans.map(({ totalCostRate }) => totalCostRate),
-      loans.map(({ totalCostRate }) => formatRate(totalCostRate)),
+      loans.map(({ totalCostRate }) => formatRate(totalCostRate, t)),
     ),
     numberRow(
-      'Максимален рок',
+      t.maxTerm,
       loans.map(({ maxTermMonths }) => maxTermMonths),
-      loans.map(({ maxTermMonths }) => formatMonths(maxTermMonths)),
+      loans.map(({ maxTermMonths }) => formatMonths(maxTermMonths, t)),
     ),
     numberRow(
-      'Најголем износ',
+      t.maxAmount,
       loans.map(({ maxAmount }) => maxAmount),
-      loans.map(({ maxAmount, currency }) => formatOfferAmount(maxAmount, currency)),
+      loans.map(({ maxAmount, currency }) => formatOfferAmount(maxAmount, currency, t)),
       sameCurrency,
     ),
-    textRow('Валута', loans.map(({ currency }) => currency ?? NO_DATA)),
-    textRow('Валутна клаузула', loans.map(({ hasCurrencyClause }) => yesNo(hasCurrencyClause))),
-    textRow('Обезбеден', loans.map(({ isSecured }) => yesNo(isSecured))),
-    textRow('Примања во', loans.map(({ incomeSource }) => incomeSource ?? NO_DATA)),
-    textRow('Датум на податоците', loans.map(({ timestamp }) => formatDataDate(timestamp))),
+    textRow(t.currency, loans.map(({ currency }) => currency ?? t.noData)),
+    textRow(t.currencyClause, loans.map(({ hasCurrencyClause }) => yesNo(hasCurrencyClause, t))),
+    textRow(t.secured, loans.map(({ isSecured }) => yesNo(isSecured, t))),
+    textRow(t.incomeSource, loans.map(({ incomeSource }) => incomeSource ?? t.noData)),
+    textRow(t.dataDate, loans.map(({ timestamp }) => formatDataDate(timestamp, t))),
   ];
 }
 
-export function depositFactRows(deposits: readonly Deposit[]): CompareRow[] {
+export function depositFactRows(deposits: readonly Deposit[], t: Texts): CompareRow[] {
   const sameCurrency = !hasMixedCurrencies(deposits);
   return [
-    textRow('Тип на каматна стапка', deposits.map(({ rateType }) => rateType ?? NO_DATA)),
+    textRow(t.rateType, deposits.map(({ rateType }) => rateType ?? t.noData)),
     numberRow(
-      'Номинална каматна стапка',
+      t.nominalRate,
       deposits.map(({ nominalRate }) => nominalRate),
-      deposits.map(({ nominalRate }) => formatRate(nominalRate)),
+      deposits.map(({ nominalRate }) => formatRate(nominalRate, t)),
     ),
     numberRow(
-      'Рок',
+      t.term,
       deposits.map(({ isSightDeposit, termMonths }) => (isSightDeposit ? null : termMonths)),
-      deposits.map(depositTerm),
+      deposits.map((deposit) => depositTerm(deposit, t)),
     ),
     numberRow(
-      'Минимален износ на депозит',
+      t.minDeposit,
       deposits.map(({ minAmount }) => minAmount),
-      deposits.map(({ minAmount, currency }) => formatOfferAmount(minAmount, currency)),
+      deposits.map(({ minAmount, currency }) => formatOfferAmount(minAmount, currency, t)),
       sameCurrency,
     ),
-    textRow('Валута', deposits.map(({ currency }) => currency ?? NO_DATA)),
-    textRow('Датум на податоците', deposits.map(({ timestamp }) => formatDataDate(timestamp))),
+    textRow(t.currency, deposits.map(({ currency }) => currency ?? t.noData)),
+    textRow(t.dataDate, deposits.map(({ timestamp }) => formatDataDate(timestamp, t))),
   ];
 }
 
-function loanObstacle(loan: Loan, amount: number, months: number): string | null {
+function loanObstacle(loan: Loan, amount: number, months: number, t: Texts): string | null {
   if (loan.nominalRate === null) {
-    return NO_DATA;
+    return t.noData;
   }
   if (loan.maxAmount !== null && amount > loan.maxAmount) {
-    return 'Над најголемиот износ';
+    return t.aboveMaxAmount;
   }
-  return loan.maxTermMonths !== null && months > loan.maxTermMonths ? 'Над максималниот рок' : null;
+  return loan.maxTermMonths !== null && months > loan.maxTermMonths ? t.aboveMaxTerm : null;
 }
 
-export function loanResultRows(loans: readonly Loan[], input: CompareInput): CompareRow[] {
+export function loanResultRows(loans: readonly Loan[], input: CompareInput, t: Texts): CompareRow[] {
   const { amount, months } = input;
   if (amount === null || months === null) {
     return [];
   }
   const sameCurrency = !hasMixedCurrencies(loans);
   const results = loans.map((loan) => {
-    const obstacle = loanObstacle(loan, amount, months);
+    const obstacle = loanObstacle(loan, amount, months, t);
     const summary =
       obstacle === null && loan.nominalRate !== null
         ? summarizeLoan({ principal: amount, annualRate: loan.nominalRate, months })
         : null;
     const money = (value: number | undefined): MoneyValue =>
       value === undefined
-        ? { value: null, text: obstacle ?? NO_DATA }
-        : { value, text: formatMoney(value, loan.currency) };
+        ? { value: null, text: obstacle ?? t.noData }
+        : { value, text: formatMoney(value, loan.currency, t) };
     return {
       payment: money(summary?.monthlyPayment),
       total: money(summary?.totalPaid),
@@ -145,34 +145,35 @@ export function loanResultRows(loans: readonly Loan[], input: CompareInput): Com
     };
   });
   return [
-    moneyRow('Месечна рата', results.map(({ payment }) => payment), sameCurrency),
-    moneyRow('Вкупно за враќање', results.map(({ total }) => total), sameCurrency),
-    moneyRow('Вкупна камата', results.map(({ interest }) => interest), sameCurrency),
+    moneyRow(t.monthlyPayment, results.map(({ payment }) => payment), sameCurrency),
+    moneyRow(t.totalPaid, results.map(({ total }) => total), sameCurrency),
+    moneyRow(t.totalInterest, results.map(({ interest }) => interest), sameCurrency),
   ];
 }
 
-function grossInterest(deposit: Deposit, amount: number, months: number): MoneyValue {
+function grossInterest(deposit: Deposit, amount: number, months: number, t: Texts): MoneyValue {
   if (deposit.isSightDeposit) {
-    return { value: null, text: 'Нема рок на орочување' };
+    return { value: null, text: t.noDepositTerm };
   }
   if (deposit.termMonths === null) {
-    return { value: null, text: NO_DATA };
+    return { value: null, text: t.noData };
   }
   if (deposit.termMonths !== months) {
-    return { value: null, text: `Важи само за ${formatMonths(deposit.termMonths)}` };
+    return { value: null, text: t.onlyForTerm(formatMonths(deposit.termMonths, t)) };
   }
   const { summary, isBelowMinimum } = calculateSavings(deposit, amount);
   if (isBelowMinimum) {
-    return { value: null, text: 'Под минималниот износ' };
+    return { value: null, text: t.belowMinAmount };
   }
   return summary === null
-    ? { value: null, text: NO_DATA }
-    : { value: summary.interest, text: formatMoney(summary.interest, deposit.currency) };
+    ? { value: null, text: t.noData }
+    : { value: summary.interest, text: formatMoney(summary.interest, deposit.currency, t) };
 }
 
 export function depositResultRows(
   deposits: readonly Deposit[],
   input: CompareInput,
+  t: Texts,
 ): CompareRow[] {
   const { amount, months } = input;
   if (amount === null || months === null) {
@@ -180,8 +181,8 @@ export function depositResultRows(
   }
   return [
     moneyRow(
-      'Бруто камата',
-      deposits.map((deposit) => grossInterest(deposit, amount, months)),
+      t.grossInterest,
+      deposits.map((deposit) => grossInterest(deposit, amount, months, t)),
       !hasMixedCurrencies(deposits),
     ),
   ];

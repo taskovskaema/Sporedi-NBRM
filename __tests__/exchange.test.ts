@@ -3,6 +3,7 @@ import { fetchExchangeRates } from '@/exchange/exchangeApi';
 import { mapExchangeRates } from '@/exchange/mapExchangeRates';
 import type { ExchangeRate } from '@/exchange/types';
 import { formatNumber } from '@/format/format';
+import { mk } from '@/i18n/mk';
 
 import rateFixture from './fixtures/exchangeRate.json';
 import rangeFixture from './fixtures/exchangeRateRange.json';
@@ -39,9 +40,9 @@ describe('exchange rate mapper', () => {
 
 describe('conversion', () => {
   it('round-trips EUR to MKD and back', () => {
-    const denars = convert(100, rateOf('EUR'), denarRate);
-    expect(formatNumber(denars)).toBe('6.160,83');
-    expect(convert(denars, denarRate, rateOf('EUR'))).toBeCloseTo(100, 10);
+    const denars = convert(100, rateOf('EUR'), denarRate(mk));
+    expect(formatNumber(denars, mk)).toBe('6.160,83');
+    expect(convert(denars, denarRate(mk), rateOf('EUR'))).toBeCloseTo(100, 10);
   });
 
   it('crosses two currencies through the denar', () => {
@@ -51,7 +52,7 @@ describe('conversion', () => {
 
   it('respects the nominal units', () => {
     const perHundred = { ...rateOf('JPY'), units: 100, middleRate: 35.42 };
-    expect(convert(1000, perHundred, denarRate)).toBeCloseTo(354.2, 10);
+    expect(convert(1000, perHundred, denarRate(mk))).toBeCloseTo(354.2, 10);
   });
 });
 

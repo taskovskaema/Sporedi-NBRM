@@ -4,18 +4,13 @@ import { compareMacedonian } from '@/offers/sorting';
 import { createBankMatcher } from './matchBank';
 import type { Place, PlaceKind } from './types';
 
-export const OTHER_BANK = 'Друго';
+export const OTHER_BANK = 'other';
 
 export type BankPlace = Place & { bankName: string };
 
 export type PlaceFilters = { kind: PlaceKind | null; banks: readonly string[] };
 
 export const emptyPlaceFilters: PlaceFilters = { kind: null, banks: [] };
-
-export const kindLabels: Readonly<Record<PlaceKind, string>> = {
-  atm: 'Банкомат',
-  bank: 'Банка или филијала',
-};
 
 export function assignBanks(places: readonly Place[], banks: readonly Bank[]): BankPlace[] {
   const match = createBankMatcher(banks);

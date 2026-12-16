@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useDeposits, useLoans } from '@/api/hooks';
 import type { Deposit, Loan, Offer } from '@/api/types';
 import { rateChangeNotice, singleRepaymentNotice } from '@/calculators/loanNotices';
-import { GROSS_LABEL } from '@/calculators/savings';
 import { useCompare } from '@/compare/CompareProvider';
 import {
   depositFactRows,
@@ -25,12 +24,14 @@ import { NumberField } from '@/components/NumberField';
 import { Screen } from '@/components/Screen';
 import { SourceNote } from '@/components/SourceNote';
 import { parseAmount, parseMonths } from '@/format/parseInput';
+import { useTexts } from '@/i18n/language';
 import { useBankDirectory } from '@/offers/useBankDirectory';
 
 const isLoan = (offer: Offer): offer is Loan => offer.kind === 'loan';
 const isDeposit = (offer: Offer): offer is Deposit => offer.kind === 'deposit';
 
 export default function CompareScreen() {
+  const t = useTexts();
   const router = useRouter();
   const { selection, remove, clear } = useCompare();
   const loanFeed = useLoans();
@@ -44,11 +45,11 @@ export default function CompareScreen() {
       <Screen>
         <MessageView
           icon="compare"
-          title="Нема избрани понуди"
-          message={`Изберете 2 или ${MAX_COMPARED} понуди од ист вид со „Додај во споредба“.`}
+          title={t.nothingCompared}
+          message={t.nothingComparedHelp(MAX_COMPARED)}
         />
-        <Button title="Кредити" icon="loans" onPress={() => router.navigate('/loans')} />
-        <Button title="Депозити" icon="deposits" onPress={() => router.navigate('/deposits')} />
+        <Button title={t.loans} icon="loans" onPress={() => router.navigate('/loans')} />
+        <Button title={t.deposits} icon="deposits" onPress={() => router.navigate('/deposits')} />
       </Screen>
     );
   }
@@ -69,11 +70,11 @@ export default function CompareScreen() {
   const deposits = offers.filter(isDeposit);
   const input = { amount: parseAmount(amountText), months: parseMonths(monthsText) };
   const resultRows = comparesLoans
-    ? loanResultRows(loans, input)
-    : depositResultRows(deposits, input);
-  const rows = [...(comparesLoans ? loanFactRows(loans) : depositFactRows(deposits)), ...resultRows];
+    ? loanResultRows(loans, input, t)
+    : depositResultRows(deposits, input, t);
+  const rows = [...(comparesLoans ? loanFactRows(loans, t) : depositFactRows(deposits, t)), ...resultRows];
   const notices = loans.flatMap((loan) =>
-    [singleRepaymentNotice(loan), rateChangeNotice(loan)]
+    [singleRepaymentNotice(loan, t), rateChangeNotice(loan, t)]
       .filter((notice) => notice !== null)
       .map((notice) => ({ ...notice, loan })),
   );
@@ -89,29 +90,29 @@ export default function CompareScreen() {
     <Screen>
       <DataStatus updatedAt={feed.dataUpdatedAt} isOffline={feed.isError} />
       {missing.map((entry) => (
-        <Notice key={entry.id} message="Една избрана понуда повеќе не е објавена.">
-          <Button title="Отстрани ја" variant="secondary" onPress={() => remove(entry.id)} />
+        <Notice key={entry.id} message={t.comparedOfferGone}>
+          <Button title={t.removeIt} variant="secondary" onPress={() => remove(entry.id)} />
         </Notice>
       ))}
       <NumberField
-        label="Износ"
+        label={t.amount}
         value={amountText}
         onChange={setAmountText}
         isValid={input.amount !== null}
-        errorMessage="Внесете износ поголем од нула"
+        errorMessage={t.enterAmount}
         suffix={hasMixedCurrencies(offers) ? undefined : (offers[0]?.currency ?? undefined)}
       />
       <NumberField
-        label={comparesLoans ? 'Рок на отплата во месеци' : 'Рок на орочување во месеци'}
+        label={comparesLoans ? t.repaymentTermMonths : t.depositTermMonths}
         value={monthsText}
         onChange={setMonthsText}
         isValid={input.months !== null}
-        errorMessage="Внесете цел број месеци"
-        suffix="месеци"
+        errorMessage={t.enterMonths}
+        suffix={t.monthsUnit}
         integer
       />
       {hasMixedCurrencies(offers) ? (
-        <Notice message="Понудите се во различни валути. Износот се пресметува посебно во валутата на секоја понуда и износите не се споредуваат меѓу себе." />
+        <Notice message={t.mixedCurrencies} />
       ) : null}
       {offers.length > 0 ? (
         <CompareTable
@@ -128,10 +129,10 @@ export default function CompareScreen() {
         />
       ) : null}
       <AppText variant="caption" muted>
-        {resultRows.length === 0 ? 'Внесете износ и рок за да се прикаже пресметката. ' : ''}
-        Најниската вредност во ред со споредливи бројки е задебелена.
+        {resultRows.length === 0 ? `${t.enterForComparison} ` : ''}
+        {t.lowestIsBold}
       </AppText>
-      {!comparesLoans ? <AppText variant="label">{GROSS_LABEL}</AppText> : null}
+      {!comparesLoans ? <AppText variant="label">{t.grossNotice}</AppText> : null}
       {notices.map(({ loan, message, quotes }) => (
         <Notice
           key={`${loan.id}-${message}`}
@@ -141,12 +142,12 @@ export default function CompareScreen() {
       ))}
       {selection.length < MAX_COMPARED ? (
         <Button
-          title="Додај понуда"
+          title={t.addOffer}
           variant="secondary"
           onPress={() => router.navigate(comparesLoans ? '/loans' : '/deposits')}
         />
       ) : null}
-      <Button title="Исчисти споредба" variant="secondary" onPress={clear} />
+      <Button title={t.clearComparison} variant="secondary" onPress={clear} />
       <SourceNote />
     </Screen>
   );

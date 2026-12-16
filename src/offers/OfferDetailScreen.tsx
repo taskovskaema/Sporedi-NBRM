@@ -3,6 +3,7 @@ import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
+import { useTexts } from '@/i18n/language';
 
 import { OfferDetail } from './OfferDetail';
 
@@ -12,6 +13,7 @@ type OfferDetailScreenProps = {
 };
 
 export function OfferDetailScreen({ id, feed }: OfferDetailScreenProps) {
+  const t = useTexts();
   const offer = feed.data?.find((item) => String(item.id) === id);
 
   if (offer) {
@@ -24,8 +26,8 @@ export function OfferDetailScreen({ id, feed }: OfferDetailScreenProps) {
       {feed.data ? (
         <MessageView
           icon="search"
-          title="Понудата повеќе не е достапна"
-          message="Податоците се ажурирани. Вратете се на листата на понуди."
+          title={t.offerGone}
+          message={t.offerGoneHelp}
         />
       ) : null}
     </Screen>

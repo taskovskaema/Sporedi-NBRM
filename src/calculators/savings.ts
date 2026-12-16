@@ -1,9 +1,6 @@
 import type { Deposit } from '@/api/types';
 import { summarizeDeposit, type DepositSummary } from '@/finance/deposit';
 
-export const GROSS_LABEL =
-  'Бруто износ, пред евентуален данок и надоместоци; точниот износ го пресметува банката.';
-
 export type SavingsResult = {
   deposit: Deposit;
   summary: DepositSummary | null;

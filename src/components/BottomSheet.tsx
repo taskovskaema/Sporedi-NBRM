@@ -3,6 +3,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlossaryContext } from '@/glossary/glossaryContext';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
@@ -17,6 +18,7 @@ type BottomSheetProps = {
 };
 
 export function BottomSheet({ visible, title, onClose, children, footer }: BottomSheetProps) {
+  const t = useTexts();
   const insets = useSafeAreaInsets();
   return (
     <Modal
@@ -30,7 +32,7 @@ export function BottomSheet({ visible, title, onClose, children, footer }: Botto
         <Pressable
           style={styles.backdrop}
           accessibilityRole="button"
-          accessibilityLabel="Затвори"
+          accessibilityLabel={t.close}
           onPress={onClose}
         />
         <View style={[styles.sheet, { paddingBottom: insets.bottom + spacing.lg }]}>
@@ -40,7 +42,7 @@ export function BottomSheet({ visible, title, onClose, children, footer }: Botto
             </AppText>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel="Затвори прозорец"
+              accessibilityLabel={t.closeWindow}
               onPress={onClose}
               style={styles.close}>
               <AppIcon name="close" />

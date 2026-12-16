@@ -15,6 +15,7 @@ import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { SourceNote } from '@/components/SourceNote';
 import { parseAmount, parseMonths, parseRate } from '@/format/parseInput';
+import { useTexts, type Texts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
 import { OfferCard } from '@/offers/OfferCard';
 import { OfferPicker } from '@/offers/OfferPicker';
@@ -22,12 +23,13 @@ import { useBankDirectory } from '@/offers/useBankDirectory';
 
 type RateSource = 'offer' | 'manual';
 
-const rateSources: readonly { label: string; value: RateSource }[] = [
-  { label: 'Од понуда', value: 'offer' },
-  { label: 'Внеси рачно', value: 'manual' },
+const rateSources = (t: Texts): readonly { label: string; value: RateSource }[] => [
+  { label: t.fromOffer, value: 'offer' },
+  { label: t.enterManually, value: 'manual' },
 ];
 
 export default function LoanCalculatorScreen() {
+  const t = useTexts();
   const params = useLocalSearchParams<{ offerId?: string; amount?: string; months?: string }>();
   const feed = useLoans();
   const { data: loans = [] } = feed;
@@ -49,9 +51,9 @@ export default function LoanCalculatorScreen() {
   const currency = usesOffer
     ? (offer?.currency ?? null)
     : (manualCurrency ?? currencies[0]?.name ?? null);
-  const warnings = offer ? loanLimitWarnings(offer, amount, months) : [];
+  const warnings = offer ? loanLimitWarnings(offer, amount, months, t) : [];
   const notices = offer
-    ? [singleRepaymentNotice(offer), rateChangeNotice(offer)].filter((notice) => notice !== null)
+    ? [singleRepaymentNotice(offer, t), rateChangeNotice(offer, t)].filter((notice) => notice !== null)
     : [];
   const canCalculate =
     amount !== null && months !== null && rate !== null && warnings.length === 0;
@@ -59,8 +61,8 @@ export default function LoanCalculatorScreen() {
   return (
     <Screen>
       <ChoiceGroup
-        title="Каматна стапка"
-        choices={rateSources}
+        title={t.interestRate}
+        choices={rateSources(t)}
         isSelected={(value) => value === rateSource}
         onSelect={setRateSource}
       />
@@ -78,7 +80,7 @@ export default function LoanCalculatorScreen() {
             />
           ) : null}
           <Button
-            title={offer ? 'Смени понуда' : 'Избери понуда'}
+            title={offer ? t.changeOffer : t.chooseOffer}
             icon="search"
             variant="secondary"
             onPress={() => setPickerVisible(true)}
@@ -88,15 +90,15 @@ export default function LoanCalculatorScreen() {
       {usesOffer ? null : (
         <>
           <NumberField
-            label="Годишна номинална стапка"
+            label={t.annualNominalRate}
             value={rateText}
             onChange={setRateText}
             isValid={rate !== null}
-            errorMessage="Внесете стапка во проценти"
+            errorMessage={t.enterRate}
             suffix="%"
           />
           <ChoiceGroup
-            title="Валута"
+            title={t.currency}
             choices={nameChoices(currencies)}
             isSelected={(value) => value === currency}
             onSelect={setManualCurrency}
@@ -105,20 +107,20 @@ export default function LoanCalculatorScreen() {
       )}
 
       <NumberField
-        label="Износ на кредитот"
+        label={t.loanAmount}
         value={amountText}
         onChange={setAmountText}
         isValid={amount !== null}
-        errorMessage="Внесете износ поголем од нула"
+        errorMessage={t.enterAmount}
         suffix={currency ?? undefined}
       />
       <NumberField
-        label="Рок на отплата во месеци"
+        label={t.repaymentTermMonths}
         value={monthsText}
         onChange={setMonthsText}
         isValid={months !== null}
-        errorMessage="Внесете цел број месеци"
-        suffix="месеци"
+        errorMessage={t.enterMonths}
+        suffix={t.monthsUnit}
         integer
       />
 
@@ -131,8 +133,8 @@ export default function LoanCalculatorScreen() {
       {!canCalculate && warnings.length === 0 ? (
         <AppText muted>
           {rate === null
-            ? 'Изберете понуда или внесете стапка, па внесете износ и рок.'
-            : 'Внесете износ и рок за пресметка.'}
+            ? t.chooseOfferOrRate
+            : t.enterAmountAndTerm}
         </AppText>
       ) : null}
       {notices.map(({ message, quotes }) => (

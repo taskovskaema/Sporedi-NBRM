@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ApiProvider } from '@/api/ApiProvider';
 import { CompareProvider } from '@/compare/CompareProvider';
 import { GlossaryProvider } from '@/glossary/GlossaryProvider';
+import { restoreLanguage, useTexts } from '@/i18n/language';
 import { colors, fonts } from '@/theme';
 
 export { ErrorScreen as ErrorBoundary } from '@/components/ErrorScreen';
@@ -20,6 +21,7 @@ export const unstable_settings = { anchor: '(tabs)' };
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const t = useTexts();
   const [fontsLoaded, fontError] = useFonts({
     Montserrat_400Regular,
     Montserrat_500Medium,
@@ -27,16 +29,21 @@ export default function RootLayout() {
     Montserrat_700Bold,
   });
   const [cacheReady, setCacheReady] = useState(false);
+  const [languageReady, setLanguageReady] = useState(false);
   const handleCacheReady = useCallback(() => setCacheReady(true), []);
   const fontsReady = fontsLoaded || fontError !== null;
 
   useEffect(() => {
-    if (fontsReady && cacheReady) {
+    restoreLanguage().finally(() => setLanguageReady(true));
+  }, []);
+
+  useEffect(() => {
+    if (fontsReady && cacheReady && languageReady) {
       SplashScreen.hideAsync();
     }
-  }, [fontsReady, cacheReady]);
+  }, [fontsReady, cacheReady, languageReady]);
 
-  if (!fontsReady) {
+  if (!fontsReady || !languageReady) {
     return null;
   }
 
@@ -54,16 +61,16 @@ export default function RootLayout() {
               headerBackButtonDisplayMode: 'minimal',
               contentStyle: { backgroundColor: colors.white },
             }}>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Почетна' }} />
-            <Stack.Screen name="loan/[id]" options={{ title: 'Понуда за кредит' }} />
-            <Stack.Screen name="deposit/[id]" options={{ title: 'Понуда за депозит' }} />
-            <Stack.Screen name="loan-calculator" options={{ title: 'Кредитен калкулатор' }} />
-            <Stack.Screen name="savings-calculator" options={{ title: 'Штедење' }} />
-            <Stack.Screen name="offer-analysis" options={{ title: 'Анализа на понуда' }} />
-            <Stack.Screen name="reverse-search" options={{ title: 'Обратно пребарување' }} />
-            <Stack.Screen name="exchange-rates" options={{ title: 'Курсна листа' }} />
-            <Stack.Screen name="map" options={{ title: 'Мапа' }} />
-            <Stack.Screen name="education" options={{ title: 'Финансиска едукација' }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.home }} />
+            <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer }} />
+            <Stack.Screen name="deposit/[id]" options={{ title: t.depositOffer }} />
+            <Stack.Screen name="loan-calculator" options={{ title: t.loanCalculator }} />
+            <Stack.Screen name="savings-calculator" options={{ title: t.savings }} />
+            <Stack.Screen name="offer-analysis" options={{ title: t.offerAnalysis }} />
+            <Stack.Screen name="reverse-search" options={{ title: t.reverseSearch }} />
+            <Stack.Screen name="exchange-rates" options={{ title: t.exchangeRates }} />
+            <Stack.Screen name="map" options={{ title: t.map }} />
+            <Stack.Screen name="education" options={{ title: t.education }} />
           </Stack>
         </GlossaryProvider>
       </CompareProvider>

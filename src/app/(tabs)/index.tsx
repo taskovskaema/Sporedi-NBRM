@@ -5,10 +5,13 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
-import { educationTool, tools } from '@/navigation/tools';
+import { useTexts } from '@/i18n/language';
+import { LanguageSelector } from '@/i18n/LanguageSelector';
+import { educationTool, toolList } from '@/navigation/tools';
 import { colors, minTouchSize, radius, spacing, useLargeText } from '@/theme';
 
 export default function HomeScreen() {
+  const t = useTexts();
   const router = useRouter();
   const largeText = useLargeText();
 
@@ -16,23 +19,24 @@ export default function HomeScreen() {
     <Screen padTop>
       <View style={styles.header}>
         <AppText variant="heading" color="navy">
-          Народна банка
+          {t.bankHeader}
         </AppText>
+        <LanguageSelector />
       </View>
 
       <AppText variant="title" accessibilityRole="header">
-        Преглед
+        {t.overview}
       </AppText>
 
       <View style={styles.row}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Кредити"
+          accessibilityLabel={t.loans}
           onPress={() => router.navigate('/loans')}
           style={({ pressed }) => [styles.overviewCard, styles.loanCard, pressed && styles.pressed]}>
           <View style={styles.cardHeader}>
             <AppText variant="label" style={styles.cardTitle}>
-              Кредити
+              {t.loans}
             </AppText>
             <AppIcon name="openArrow" size={18} />
           </View>
@@ -42,12 +46,12 @@ export default function HomeScreen() {
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Депозити"
+          accessibilityLabel={t.deposits}
           onPress={() => router.navigate('/deposits')}
           style={({ pressed }) => [styles.overviewCard, styles.depositCard, pressed && styles.pressed]}>
           <View style={styles.cardHeader}>
             <AppText variant="label" style={styles.cardTitle}>
-              Депозити
+              {t.deposits}
             </AppText>
             <AppIcon name="openArrow" size={18} />
           </View>
@@ -59,30 +63,30 @@ export default function HomeScreen() {
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="Спореди банки"
+        accessibilityLabel={t.compareBanks}
         onPress={() => router.navigate('/compare')}
         style={({ pressed }) => [styles.featuredCard, pressed && styles.pressed]}>
         <View style={styles.cardHeader}>
           <AppText variant="bodyStrong" color="white" style={styles.cardTitle}>
-            Спореди банки
+            {t.compareBanks}
           </AppText>
           <AppIcon name="openArrow" size={20} color={colors.white} />
         </View>
         <View style={styles.versus}>
           <AppIcon name="bank" size={60} color={colors.bgLight} />
           <AppText variant="bodyStrong" color="gold">
-            VS
+            {t.versus}
           </AppText>
           <AppIcon name="bank" size={60} color={colors.bgLight} />
         </View>
       </Pressable>
 
       <AppText variant="heading" accessibilityRole="header">
-        Алатки
+        {t.tools}
       </AppText>
 
       <View style={styles.toolGrid}>
-        {tools.map((tool) => (
+        {toolList(t).map((tool) => (
           <Pressable
             key={tool.title}
             accessibilityRole="button"
@@ -107,7 +111,7 @@ export default function HomeScreen() {
       </View>
 
       <LinkRow
-        title={educationTool.title}
+        title={t.education}
         icon={educationTool.icon}
         onPress={() => router.push(educationTool.href)}
       />
@@ -118,7 +122,10 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   header: {
     minHeight: minTouchSize,
-    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.md,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.gold,
   },

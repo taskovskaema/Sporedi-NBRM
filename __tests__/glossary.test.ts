@@ -1,4 +1,4 @@
-import { brochures, findTerm, glossary } from '@/glossary/terms';
+import { brochures, findTerm, glossary, labelsOf } from '@/glossary/terms';
 
 describe('glossary', () => {
   it('gives every entry an explanation and an NBRM source page', () => {
@@ -13,9 +13,10 @@ describe('glossary', () => {
   });
 
   it('assigns each label to one term', () => {
-    const labels = glossary.flatMap((entry) => entry.labels);
+    const labels = glossary.flatMap(labelsOf);
     expect(new Set(labels).size).toBe(labels.length);
     expect(findTerm('ГСТ')?.id).toBe('totalCostRate');
+    expect(findTerm('Monthly payment')?.id).toBe('annuity');
     expect(findTerm('Банка')).toBeUndefined();
   });
 });

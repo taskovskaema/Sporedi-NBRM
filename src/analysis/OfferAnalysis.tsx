@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { publishedRateTypes } from '@/api/rateTypes';
 import type { Offer } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { DetailRow } from '@/components/DetailRow';
@@ -10,8 +11,8 @@ import {
   formatNumber,
   formatOfferAmount,
   formatRate,
-  NO_DATA,
 } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 import { depositTerm, offerTitle } from '@/offers/labels';
 import { colors, radius, spacing } from '@/theme';
 
@@ -20,13 +21,14 @@ import { analyzeOffer, costDifference } from './analyzeOffer';
 import { RatePeriodsBar } from './RatePeriodsBar';
 
 function CostRows({ offer }: { offer: Offer }) {
+  const t = useTexts();
   if (offer.kind === 'deposit') {
     return (
       <View>
-        <DetailRow label="Рок" value={depositTerm(offer)} />
+        <DetailRow label={t.term} value={depositTerm(offer, t)} />
         <DetailRow
-          label="Минимален износ на депозит"
-          value={formatOfferAmount(offer.minAmount, offer.currency)}
+          label={t.minDeposit}
+          value={formatOfferAmount(offer.minAmount, offer.currency, t)}
         />
       </View>
     );
@@ -36,27 +38,27 @@ function CostRows({ offer }: { offer: Offer }) {
     <View style={styles.section}>
       <View>
         <DetailRow
-          label="Номинална каматна стапка"
-          value={formatRate(offer.nominalRate)}
+          label={t.nominalRate}
+          value={formatRate(offer.nominalRate, t)}
         />
         <DetailRow
-          label="Стапка на вкупни трошоци (ГСТ)"
-          value={formatRate(offer.totalCostRate)}
+          label={t.totalCostRate}
+          value={formatRate(offer.totalCostRate, t)}
         />
         <DetailRow
-          label="Разлика поради трошоци"
-          value={difference === null ? NO_DATA : `${formatNumber(difference)} п.п.`}
+          label={t.costDifference}
+          value={difference === null ? t.noData : `${formatNumber(difference, t)} ${t.percentagePoints}`}
           strong
         />
-        <DetailRow label="Максимален рок" value={formatMonths(offer.maxTermMonths)} />
+        <DetailRow label={t.maxTerm} value={formatMonths(offer.maxTermMonths, t)} />
         <DetailRow
-          label="Најголем износ"
-          value={formatOfferAmount(offer.maxAmount, offer.currency)}
+          label={t.maxAmount}
+          value={formatOfferAmount(offer.maxAmount, offer.currency, t)}
         />
       </View>
       {difference !== null && difference < 0 ? (
         <AppText variant="caption">
-          Институцијата објавила ГСТ пониска од номиналната стапка. Проверете со институцијата.
+          {t.costBelowNominal}
         </AppText>
       ) : null}
     </View>
@@ -64,26 +66,27 @@ function CostRows({ offer }: { offer: Offer }) {
 }
 
 export function OfferAnalysis({ offer }: { offer: Offer }) {
+  const t = useTexts();
   return (
     <>
       <View style={styles.hero}>
         <AppText variant="label" color="white">
-          {offer.bankName ?? NO_DATA} · {offerTitle(offer)}
+          {offer.bankName ?? t.noData} · {offerTitle(offer, t)}
         </AppText>
         <AppText variant="display" color="gold">
-          {formatRate(offer.nominalRate)}
+          {formatRate(offer.nominalRate, t)}
         </AppText>
         <AppText variant="label" color="white">
-          {offer.rateType === 'Комбинирана'
-            ? 'Почетна каматна стапка'
-            : 'Номинална каматна стапка'}
+          {offer.rateType === publishedRateTypes.combined
+            ? t.initialRate
+            : t.nominalRate}
         </AppText>
       </View>
 
       {offer.kind === 'loan' ? (
         <View style={styles.section}>
           <AppText variant="heading" accessibilityRole="header">
-            Каматни периоди
+            {t.ratePeriods}
           </AppText>
           <RatePeriodsBar loan={offer} />
         </View>
@@ -93,16 +96,20 @@ export function OfferAnalysis({ offer }: { offer: Offer }) {
 
       <View>
         <AppText variant="heading" accessibilityRole="header">
-          Важни услови
+          {t.importantTerms}
         </AppText>
-        {analyzeOffer(offer).map((item) => (
+        {t.quotesLanguage ? (
+          <AppText variant="caption" muted>
+            {t.quotesLanguage}
+          </AppText>
+        ) : null}
+        {analyzeOffer(offer, t).map((item) => (
           <AnalysisRow key={item.title} item={item} />
         ))}
       </View>
 
       <AppText variant="caption" muted>
-        Податоци од {formatDataDate(offer.timestamp)}. Анализата ги прикажува само објавените
-        податоци и не е совет.
+        {t.analysisNotice(formatDataDate(offer.timestamp, t))}
       </AppText>
       <SourceNote />
     </>

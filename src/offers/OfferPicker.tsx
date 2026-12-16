@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Offer } from '@/api/types';
 import { FullScreenModal } from '@/components/FullScreenModal';
 import { MessageView } from '@/components/MessageView';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
 
 import { OfferCard } from './OfferCard';
@@ -19,30 +20,31 @@ type OfferPickerProps<Item extends Offer> = {
 };
 
 export function OfferPicker<Item extends Offer>(props: OfferPickerProps<Item>) {
+  const t = useTexts();
   const { visible, offers, onSelect, onClose } = props;
   const [query, setQuery] = useState('');
   const { shortName } = useBankDirectory();
   const insets = useSafeAreaInsets();
 
   return (
-    <FullScreenModal visible={visible} title="Избери понуда" onClose={onClose}>
+    <FullScreenModal visible={visible} title={t.chooseOffer} onClose={onClose}>
       <View style={styles.searchBox}>
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Пребарај банка, вид, валута"
+          placeholder={t.searchOffersHint}
           placeholderTextColor={colors.text}
-          accessibilityLabel="Пребарај понуди"
+          accessibilityLabel={t.searchOffers}
           style={styles.search}
         />
       </View>
       <FlatList
-        data={searchOffers(offers, query, shortName)}
+        data={searchOffers(offers, query, shortName, t)}
         keyExtractor={({ id }) => String(id)}
         keyboardShouldPersistTaps="handled"
         initialNumToRender={5}
         contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + spacing.lg }]}
-        ListEmptyComponent={<MessageView icon="search" title="Нема пронајдени понуди" />}
+        ListEmptyComponent={<MessageView icon="search" title={t.noOffersFound} />}
         renderItem={({ item }) => (
           <OfferCard
             offer={item}

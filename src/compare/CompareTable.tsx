@@ -3,8 +3,8 @@ import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 're
 import type { Offer } from '@/api/types';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
-import { NO_DATA } from '@/format/format';
 import { Term } from '@/glossary/Term';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, radius, spacing } from '@/theme';
 
 import type { CompareRow } from './compareRows';
@@ -20,11 +20,12 @@ type CompareTableProps = {
 };
 
 export function CompareTable(props: CompareTableProps) {
+  const t = useTexts();
   const { offers, rows, shortName, onOpen, onRemove } = props;
   const { width, fontScale } = useWindowDimensions();
   const available = (width - 2 * spacing.lg) / offers.length;
   const columnWidth = Math.max(available, MIN_COLUMN_WIDTH * Math.max(fontScale, 1));
-  const names = offers.map(({ bankName }) => shortName(bankName) ?? NO_DATA);
+  const names = offers.map(({ bankName }) => shortName(bankName) ?? t.noData);
 
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={columnWidth > available}>
@@ -34,19 +35,19 @@ export function CompareTable(props: CompareTableProps) {
             <View key={offer.id} style={[styles.headerCell, { width: columnWidth }]}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${offer.bankName ?? NO_DATA}, отвори детали`}
+                accessibilityLabel={t.openBankDetails(offer.bankName ?? t.noData)}
                 onPress={() => onOpen(offer)}
                 style={styles.bank}>
                 <AppText variant="bodyStrong" color="white">
                   {names[index]}
                 </AppText>
                 <AppText variant="caption" color="white">
-                  {offer.bankName ?? NO_DATA}
+                  {offer.bankName ?? t.noData}
                 </AppText>
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`Отстрани ја понудата ${index + 1}: ${names[index]}`}
+                accessibilityLabel={t.removeOffer(index + 1, names[index] ?? '')}
                 onPress={() => onRemove(offer)}
                 style={styles.remove}>
                 <AppIcon name="close" size={18} color={colors.gold} />

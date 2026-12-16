@@ -26,6 +26,8 @@ const symbols = {
   chevronRight: { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' },
   offline: { ios: 'wifi.slash', android: 'wifi_off', web: 'wifi_off' },
   updated: { ios: 'checkmark.circle', android: 'update', web: 'update' },
+  language: { ios: 'globe', android: 'language', web: 'language' },
+  chevronDown: { ios: 'chevron.down', android: 'keyboard_arrow_down', web: 'keyboard_arrow_down' },
   close: { ios: 'xmark', android: 'close', web: 'close' },
   filter: { ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' },
   ascending: { ios: 'arrow.up', android: 'arrow_upward', web: 'arrow_upward' },

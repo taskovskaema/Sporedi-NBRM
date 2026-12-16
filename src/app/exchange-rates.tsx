@@ -9,6 +9,7 @@ import { Converter } from '@/exchange/Converter';
 import { RateRow } from '@/exchange/RateRow';
 import { useExchangeRates } from '@/exchange/useExchangeRates';
 import { formatDataDate } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
 
 const SOURCE_URL = 'https://www.nbrm.mk/kursna_lista.nspx';
@@ -21,6 +22,7 @@ const isToday = (date: string) => {
 };
 
 export default function ExchangeRatesScreen() {
+  const t = useTexts();
   const { data, isPending, isError, dataUpdatedAt, refetch } = useExchangeRates();
   const [refreshing, setRefreshing] = useState(false);
 
@@ -42,15 +44,16 @@ export default function ExchangeRatesScreen() {
       <Converter rates={data.rates} />
       <View>
         <AppText variant="heading" accessibilityRole="header">
-          Среден курс на Народната банка
+          {t.middleRate}
         </AppText>
         <AppText variant="label">
-          Курсна листа{data.number === null ? '' : ` бр. ${data.number}`} за{' '}
-          {formatDataDate(data.date)}
+          {data.number === null
+            ? t.rateListFor(formatDataDate(data.date, t))
+            : t.numberedRateListFor(data.number, formatDataDate(data.date, t))}
         </AppText>
         {isToday(data.date) ? null : (
           <AppText variant="caption">
-            За денес нема објавена листа. Прикажана е последната објавена.
+            {t.noRatesToday}
           </AppText>
         )}
         {data.rates.map((rate) => (
@@ -62,7 +65,7 @@ export default function ExchangeRatesScreen() {
         color="link"
         accessibilityRole="link"
         onPress={() => openLink(SOURCE_URL)}>
-        Извор: Народна банка, www.nbrm.mk
+        {t.sourceRates}
       </AppText>
     </Screen>
   );

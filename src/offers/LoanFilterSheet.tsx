@@ -7,6 +7,7 @@ import {
 } from '@/api/hooks';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { formatMonths } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 
 import { BankChoices } from './BankChoices';
 import { nameChoices, toggle, yesNoChoices } from './filterChoices';
@@ -22,6 +23,7 @@ type LoanFilterSheetProps = {
 };
 
 export function LoanFilterSheet(props: LoanFilterSheetProps) {
+  const t = useTexts();
   const { visible, filters, resultCount, onChange, onClose } = props;
   const { data: loanTypes } = useLoanTypes();
   const { data: currencies } = useCurrencies();
@@ -36,34 +38,34 @@ export function LoanFilterSheet(props: LoanFilterSheetProps) {
       onClear={() => onChange(emptyLoanFilters)}
       onClose={onClose}>
       <ChoiceGroup
-        title="Тип на кредит"
+        title={t.loanType}
         choices={nameChoices(loanTypes)}
         isSelected={(value) => filters.loanType === value}
         onSelect={(value) => onChange({ ...filters, loanType: toggle(filters.loanType, value) })}
       />
       <ChoiceGroup
-        title="Валута"
+        title={t.currency}
         choices={nameChoices(currencies)}
         isSelected={(value) => filters.currency === value}
         onSelect={(value) => onChange({ ...filters, currency: toggle(filters.currency, value) })}
       />
       <ChoiceGroup
-        title="Тип на каматна стапка"
+        title={t.rateType}
         choices={nameChoices(rateTypes)}
         isSelected={(value) => filters.rateType === value}
         onSelect={(value) => onChange({ ...filters, rateType: toggle(filters.rateType, value) })}
       />
       <ChoiceGroup
-        title="Рок"
-        hint="Понуди со максимален рок еднаков или подолг од избраниот"
-        choices={deadlines.map((months) => ({ label: formatMonths(months), value: months }))}
+        title={t.term}
+        hint={t.termHint}
+        choices={deadlines.map((months) => ({ label: formatMonths(months, t), value: months }))}
         isSelected={(value) => filters.termMonths === value}
         onSelect={(value) =>
           onChange({ ...filters, termMonths: toggle(filters.termMonths, value) })
         }
       />
       <ChoiceGroup
-        title="Примања во"
+        title={t.incomeSource}
         choices={nameChoices(incomeTypes)}
         isSelected={(value) => filters.incomeSource === value}
         onSelect={(value) =>
@@ -71,8 +73,8 @@ export function LoanFilterSheet(props: LoanFilterSheetProps) {
         }
       />
       <ChoiceGroup
-        title="Обезбеден"
-        choices={yesNoChoices}
+        title={t.secured}
+        choices={yesNoChoices(t)}
         isSelected={(value) => filters.isSecured === value}
         onSelect={(value) => onChange({ ...filters, isSecured: toggle(filters.isSecured, value) })}
       />

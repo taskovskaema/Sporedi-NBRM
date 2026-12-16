@@ -3,11 +3,13 @@ import { Pressable, StyleSheet } from 'react-native';
 import type { Offer } from '@/api/types';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, spacing } from '@/theme';
 
 import { useCompare } from './CompareProvider';
 
 export function CompareToggle({ offer }: { offer: Offer }) {
+  const t = useTexts();
   const { isSelected, toggle } = useCompare();
   const selected = isSelected(offer);
 
@@ -15,12 +17,12 @@ export function CompareToggle({ offer }: { offer: Offer }) {
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
-      accessibilityLabel="Додај во споредба"
+      accessibilityLabel={t.addToComparison}
       onPress={() => toggle(offer)}
       style={({ pressed }) => [styles.toggle, pressed && styles.pressed]}>
       <AppIcon name={selected ? 'checked' : 'unchecked'} size={22} />
       <AppText variant="label" color="navy" style={styles.label}>
-        {selected ? 'Во споредба' : 'Додај во споредба'}
+        {selected ? t.inComparison : t.addToComparison}
       </AppText>
     </Pressable>
   );

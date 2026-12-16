@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlossaryContext } from '@/glossary/glossaryContext';
+import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
@@ -16,6 +17,7 @@ type FullScreenModalProps = {
 };
 
 export function FullScreenModal({ visible, title, onClose, children }: FullScreenModalProps) {
+  const t = useTexts();
   const insets = useSafeAreaInsets();
   return (
     <Modal
@@ -31,7 +33,7 @@ export function FullScreenModal({ visible, title, onClose, children }: FullScree
           </AppText>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel="Затвори прозорец"
+            accessibilityLabel={t.closeWindow}
             onPress={onClose}
             style={styles.close}>
             <AppIcon name="close" />

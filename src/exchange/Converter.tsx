@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { NumberField } from '@/components/NumberField';
 import { formatNumber } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
+import { useTexts, type Texts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
 import { convert, DENAR, denarRate } from './convert';
@@ -15,17 +16,20 @@ import type { ExchangeRate } from './types';
 const DEFAULT_FOREIGN = 'EUR';
 const SMALLEST_TWO_DECIMAL = 0.01;
 
-const formatResult = (value: number) => formatNumber(value, value < SMALLEST_TWO_DECIMAL ? 6 : 2);
+const formatResult = (value: number, t: Texts) =>
+  formatNumber(value, t, value < SMALLEST_TWO_DECIMAL ? 6 : 2);
 
 export function Converter({ rates }: { rates: readonly ExchangeRate[] }) {
+  const t = useTexts();
   const [amountText, setAmountText] = useState('1');
   const [fromCode, setFromCode] = useState(DEFAULT_FOREIGN);
   const [toCode, setToCode] = useState(DENAR);
   const [openPicker, setOpenPicker] = useState<'from' | 'to' | null>(null);
 
-  const currencies = [denarRate, ...rates];
-  const from = currencies.find(({ code }) => code === fromCode) ?? denarRate;
-  const to = currencies.find(({ code }) => code === toCode) ?? denarRate;
+  const denar = denarRate(t);
+  const currencies = [denar, ...rates];
+  const from = currencies.find(({ code }) => code === fromCode) ?? denar;
+  const to = currencies.find(({ code }) => code === toCode) ?? denar;
   const amount = parseAmount(amountText);
 
   const swap = () => {
@@ -36,22 +40,22 @@ export function Converter({ rates }: { rates: readonly ExchangeRate[] }) {
   return (
     <View style={styles.container}>
       <AppText variant="heading" accessibilityRole="header">
-        Конвертор
+        {t.converter}
       </AppText>
       <NumberField
-        label="Износ"
+        label={t.amount}
         value={amountText}
         onChange={setAmountText}
         isValid={amount !== null}
-        errorMessage="Внесете износ поголем од нула"
+        errorMessage={t.enterAmount}
         suffix={from.code}
       />
       <View style={styles.currencies}>
         <View style={styles.currency}>
           <Button
-            title={`Од: ${from.code}`}
+            title={t.from(from.code)}
             variant="secondary"
-            accessibilityLabel={`Од валута: ${from.code}, ${from.name ?? ''}`}
+            accessibilityLabel={t.fromCurrency(from.code, from.name ?? '')}
             onPress={() => setOpenPicker('from')}
           />
         </View>
@@ -59,14 +63,14 @@ export function Converter({ rates }: { rates: readonly ExchangeRate[] }) {
           title=""
           icon="compare"
           variant="secondary"
-          accessibilityLabel="Замени ги валутите"
+          accessibilityLabel={t.swapCurrencies}
           onPress={swap}
         />
         <View style={styles.currency}>
           <Button
-            title={`Во: ${to.code}`}
+            title={t.to(to.code)}
             variant="secondary"
-            accessibilityLabel={`Во валута: ${to.code}, ${to.name ?? ''}`}
+            accessibilityLabel={t.toCurrency(to.code, to.name ?? '')}
             onPress={() => setOpenPicker('to')}
           />
         </View>
@@ -74,15 +78,15 @@ export function Converter({ rates }: { rates: readonly ExchangeRate[] }) {
       {amount !== null ? (
         <View style={styles.result} accessibilityLiveRegion="polite">
           <AppText variant="label" color="white">
-            {formatNumber(amount)} {from.code} =
+            {formatNumber(amount, t)} {from.code} =
           </AppText>
           <AppText variant="title" color="gold">
-            {formatResult(convert(amount, from, to))} {to.code}
+            {formatResult(convert(amount, from, to), t)} {to.code}
           </AppText>
         </View>
       ) : null}
       <AppText variant="caption">
-        Среден курс на Народната банка – банките применуваат свои курсеви.
+        {t.middleRateNotice}
       </AppText>
       <CurrencySheet
         visible={openPicker !== null}

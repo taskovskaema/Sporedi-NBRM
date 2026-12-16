@@ -1,18 +1,21 @@
 import type { ErrorBoundaryProps } from 'expo-router';
 
+import { useTexts } from '@/i18n/language';
+
 import { Button } from './Button';
 import { MessageView } from './MessageView';
 import { Screen } from './Screen';
 
 export function ErrorScreen({ retry }: ErrorBoundaryProps) {
+  const t = useTexts();
   return (
     <Screen padTop>
       <MessageView
         icon="warning"
-        title="Настана неочекувана грешка"
-        message="Обидете се повторно. Ако грешката се повтори, затворете ја и отворете ја апликацијата."
+        title={t.unexpectedError}
+        message={t.unexpectedErrorHelp}
       />
-      <Button title="Обиди се повторно" icon="updated" onPress={retry} />
+      <Button title={t.retry} icon="updated" onPress={retry} />
     </Screen>
   );
 }

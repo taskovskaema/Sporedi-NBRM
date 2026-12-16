@@ -14,10 +14,9 @@ import {
   formatMonths,
   formatOfferAmount,
   formatRate,
-  NO_DATA,
-  NO_INFORMATION,
 } from '@/format/format';
 import { Term } from '@/glossary/Term';
+import { useTexts, type Texts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
 import { colors, radius, spacing } from '@/theme';
 
@@ -26,35 +25,36 @@ import { useBankDirectory } from './useBankDirectory';
 
 type DetailLine = { label: string; value: string };
 
-function detailLines(offer: Offer): DetailLine[] {
-  const rateType = { label: 'Тип на каматна стапка', value: offer.rateType ?? NO_DATA };
-  const currency = { label: 'Валута', value: offer.currency ?? NO_DATA };
+function detailLines(offer: Offer, t: Texts): DetailLine[] {
+  const rateType = { label: t.rateType, value: offer.rateType ?? t.noData };
+  const currency = { label: t.currency, value: offer.currency ?? t.noData };
   if (offer.kind === 'deposit') {
     return [
       rateType,
-      { label: 'Рок', value: depositTerm(offer) },
+      { label: t.term, value: depositTerm(offer, t) },
       {
-        label: 'Минимален износ на депозит',
-        value: formatOfferAmount(offer.minAmount, offer.currency),
+        label: t.minDeposit,
+        value: formatOfferAmount(offer.minAmount, offer.currency, t),
       },
       currency,
     ];
   }
   return [
-    { label: 'Стапка на вкупни трошоци (ГСТ)', value: formatRate(offer.totalCostRate) },
+    { label: t.totalCostRate, value: formatRate(offer.totalCostRate, t) },
     rateType,
-    { label: 'Максимален рок', value: formatMonths(offer.maxTermMonths) },
-    { label: 'Најголем износ', value: formatOfferAmount(offer.maxAmount, offer.currency) },
+    { label: t.maxTerm, value: formatMonths(offer.maxTermMonths, t) },
+    { label: t.maxAmount, value: formatOfferAmount(offer.maxAmount, offer.currency, t) },
     currency,
-    { label: 'Валутна клаузула', value: yesNo(offer.hasCurrencyClause) },
-    { label: 'Обезбеден', value: yesNo(offer.isSecured) },
-    { label: 'Примања во', value: offer.incomeSource ?? NO_DATA },
+    { label: t.currencyClause, value: yesNo(offer.hasCurrencyClause, t) },
+    { label: t.secured, value: yesNo(offer.isSecured, t) },
+    { label: t.incomeSource, value: offer.incomeSource ?? t.noData },
   ];
 }
 
 type OfferDetailProps = { offer: Offer; status: ReactNode };
 
 export function OfferDetail({ offer, status }: OfferDetailProps) {
+  const t = useTexts();
   const router = useRouter();
   const { findBank } = useBankDirectory();
   const canCalculate = offer.kind === 'loan' || !offer.isSightDeposit;
@@ -66,22 +66,22 @@ export function OfferDetail({ offer, status }: OfferDetailProps) {
       {status}
       <View style={styles.hero}>
         <AppText variant="label" color="white">
-          {offer.bankName ?? NO_DATA}
+          {offer.bankName ?? t.noData}
         </AppText>
         <Term variant="heading" color="white">
-          {offerTitle(offer)}
+          {offerTitle(offer, t)}
         </Term>
         <AppText variant="display" color="gold">
-          {formatRate(offer.nominalRate)}
+          {formatRate(offer.nominalRate, t)}
         </AppText>
         <Term variant="label" color="white">
-          Номинална каматна стапка
+          {t.nominalRate}
         </Term>
       </View>
 
       {canCalculate ? (
         <Button
-          title="Пресметај"
+          title={t.calculate}
           icon="calculator"
           onPress={() =>
             router.push({
@@ -93,7 +93,7 @@ export function OfferDetail({ offer, status }: OfferDetailProps) {
       ) : null}
 
       <Button
-        title="Анализа на понуда"
+        title={t.offerAnalysis}
         icon="analysis"
         variant="secondary"
         onPress={() =>
@@ -107,37 +107,36 @@ export function OfferDetail({ offer, status }: OfferDetailProps) {
 
       {offer.nominalRate === 0 ? (
         <AppText variant="caption" style={styles.notice}>
-          Институцијата објавила стапка {formatRate(offer.nominalRate)}. Проверете ги условите на
-          нејзината страница.
+          {t.zeroRateNotice(formatRate(offer.nominalRate, t))}
         </AppText>
       ) : null}
 
       <View>
-        {detailLines(offer).map(({ label, value }) => (
+        {detailLines(offer, t).map(({ label, value }) => (
           <DetailRow key={label} label={label} value={value} />
         ))}
-        <DetailRow label="Датум на податоците" value={formatDataDate(offer.timestamp)} />
+        <DetailRow label={t.dataDate} value={formatDataDate(offer.timestamp, t)} />
       </View>
 
       <View style={styles.section}>
         <AppText variant="heading" accessibilityRole="header">
-          Додатни информации
+          {t.details}
         </AppText>
-        <AppText selectable>{offer.details ?? NO_INFORMATION}</AppText>
+        <AppText selectable>{offer.details ?? t.noInformation}</AppText>
       </View>
 
       {offerUrl ? (
         <Button
-          title="Страница на понудата кај банката"
+          title={t.offerPage}
           icon="openArrow"
           onPress={() => openLink(offerUrl)}
         />
       ) : (
-        <AppText variant="caption">Линк до понудата: {NO_DATA}</AppText>
+        <AppText variant="caption">{t.offerLinkMissing}</AppText>
       )}
       {!offerUrl && bankWebsite ? (
         <Button
-          title="Официјална страница на институцијата"
+          title={t.institutionPage}
           icon="openArrow"
           onPress={() => openLink(bankWebsite)}
         />

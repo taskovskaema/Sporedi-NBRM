@@ -17,6 +17,7 @@ import {
 import { summarizeDeposit } from '@/finance/deposit';
 import { summarizeLoan } from '@/finance/loan';
 import { formatMoney } from '@/format/format';
+import { mk } from '@/i18n/mk';
 
 import depositFixture from './fixtures/deposit.json';
 import loanFixture from './fixtures/loan.json';
@@ -75,7 +76,7 @@ describe('comparison rows', () => {
 
   it('uses the loan formulas for every column', () => {
     const chosen = denarLoans.slice(0, 3);
-    const rows = loanResultRows(chosen, { amount: 100000, months: 12 });
+    const rows = loanResultRows(chosen, { amount: 100000, months: 12 }, mk);
     chosen.forEach((loan, index) => {
       const summary = summarizeLoan({
         principal: 100000,
@@ -83,29 +84,29 @@ describe('comparison rows', () => {
         months: 12,
       });
       expect(rows.map(({ cells }) => cells[index]?.text)).toEqual([
-        formatMoney(summary?.monthlyPayment ?? null, 'МКД'),
-        formatMoney(summary?.totalPaid ?? null, 'МКД'),
-        formatMoney(summary?.totalInterest ?? null, 'МКД'),
+        formatMoney(summary?.monthlyPayment ?? null, 'МКД', mk),
+        formatMoney(summary?.totalPaid ?? null, 'МКД', mk),
+        formatMoney(summary?.totalInterest ?? null, 'МКД', mk),
       ]);
     });
   });
 
   it('does not rank amounts across currencies', () => {
     const mixed = [denarLoans[0]!, euroLoan];
-    const amountRow = loanFactRows(mixed).find(({ label }) => label === 'Најголем износ');
+    const amountRow = loanFactRows(mixed, mk).find(({ label }) => label === 'Најголем износ');
     expect(amountRow?.cells.some(({ isLowest }) => isLowest)).toBe(false);
-    const results = loanResultRows(mixed, { amount: 1000, months: 12 });
+    const results = loanResultRows(mixed, { amount: 1000, months: 12 }, mk);
     expect(results.flatMap(({ cells }) => cells).some(({ isLowest }) => isLowest)).toBe(false);
   });
 
   it('explains why a value is not calculated', () => {
     const loan = denarLoans[0]!;
-    const aboveAmount = loanResultRows([loan], { amount: (loan.maxAmount ?? 0) + 1, months: 12 });
+    const aboveAmount = loanResultRows([loan], { amount: (loan.maxAmount ?? 0) + 1, months: 12 }, mk);
     expect(aboveAmount[0]?.cells[0]?.text).toBe('Над најголемиот износ');
     const aboveTerm = loanResultRows([loan], {
       amount: 100000,
       months: (loan.maxTermMonths ?? 0) + 1,
-    });
+    }, mk);
     expect(aboveTerm[0]?.cells[0]?.text).toBe('Над максималниот рок');
   });
 
@@ -119,16 +120,16 @@ describe('comparison rows', () => {
       annualRate: deposit.nominalRate ?? 0,
       months: 12,
     });
-    const matching = depositResultRows([deposit], { amount: 100000, months: 12 });
+    const matching = depositResultRows([deposit], { amount: 100000, months: 12 }, mk);
     expect(matching[0]?.cells[0]?.text).toBe(
-      formatMoney(expected?.interest ?? null, deposit.currency),
+      formatMoney(expected?.interest ?? null, deposit.currency, mk),
     );
-    const other = depositResultRows([deposit], { amount: 100000, months: 24 });
+    const other = depositResultRows([deposit], { amount: 100000, months: 24 }, mk);
     expect(other[0]?.cells[0]?.text).toBe('Важи само за 12 месеци');
-    expect(depositFactRows([deposit])).toHaveLength(6);
+    expect(depositFactRows([deposit], mk)).toHaveLength(6);
   });
 
   it('shows no results before amount and term are entered', () => {
-    expect(loanResultRows(denarLoans.slice(0, 2), { amount: null, months: 12 })).toEqual([]);
+    expect(loanResultRows(denarLoans.slice(0, 2), { amount: null, months: 12 }, mk)).toEqual([]);
   });
 });

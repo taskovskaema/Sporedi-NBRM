@@ -2,15 +2,17 @@ import { Linking } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Notice } from '@/components/Notice';
+import { useTexts } from '@/i18n/language';
 
 import type { LocationStatus } from './useUserLocation';
 
 export function LocationNotice({ status }: { status: LocationStatus }) {
+  const t = useTexts();
   if (status === 'denied') {
     return (
-      <Notice message="Немате дозволено пристап до локацијата. Мапата и листата работат и без неа.">
+      <Notice message={t.locationDenied}>
         <Button
-          title="Отвори поставки"
+          title={t.openSettings}
           variant="secondary"
           onPress={() => Linking.openSettings()}
         />
@@ -18,6 +20,6 @@ export function LocationNotice({ status }: { status: LocationStatus }) {
     );
   }
   return status === 'unavailable' ? (
-    <Notice message="Локацијата моментално не е достапна. Проверете дали е вклучена на уредот." />
+    <Notice message={t.locationUnavailable} />
   ) : null;
 }

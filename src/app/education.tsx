@@ -6,22 +6,24 @@ import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { GlossaryContext } from '@/glossary/glossaryContext';
 import { brochures, glossary } from '@/glossary/terms';
+import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
 
 const MATERIALS_PAGE = 'https://www.nbrm.mk/edukativni_materijali.nspx';
 
 export default function EducationScreen() {
+  const t = useTexts();
   const openEntry = use(GlossaryContext);
 
   return (
     <Screen>
       <AppText>
-        Објаснувања на поимите од едукативните материјали на Народната банка. Поимите со точкаста
-        линија може да ги допрете на екраните.
+        {t.educationIntro}
       </AppText>
+      {t.explanationsLanguage ? <AppText muted>{t.explanationsLanguage}</AppText> : null}
       <View>
         <AppText variant="heading" accessibilityRole="header">
-          Поими
+          {t.glossaryTerms}
         </AppText>
         {glossary.map((entry) => (
           <LinkRow
@@ -34,13 +36,13 @@ export default function EducationScreen() {
       </View>
       <View>
         <AppText variant="heading" accessibilityRole="header">
-          Брошури на Народната банка
+          {t.brochures}
         </AppText>
         {Object.values(brochures).map(({ title, url }) => (
           <LinkRow key={url} title={title} icon="analysis" onPress={() => openLink(url)} />
         ))}
         <LinkRow
-          title="Сите едукативни материјали"
+          title={t.allMaterials}
           icon="openArrow"
           onPress={() => openLink(MATERIALS_PAGE)}
         />

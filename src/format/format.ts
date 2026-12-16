@@ -1,15 +1,15 @@
-export const NO_DATA = 'Нема податок';
-export const NO_INFORMATION = 'Нема наведени информации';
+import type { Texts } from '@/i18n/language';
 
 const MAX_PLAIN_VALUE = 1e21;
+const DENAR = 'МКД';
 
 function groupThousands(digits: string): string {
   return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
-export function formatNumber(value: number | null, fractionDigits = 2): string {
+export function formatNumber(value: number | null, t: Texts, fractionDigits = 2): string {
   if (value === null || !Number.isFinite(value) || Math.abs(value) >= MAX_PLAIN_VALUE) {
-    return NO_DATA;
+    return t.noData;
   }
   const corrected = Number(`${Math.round(Number(`${Math.abs(value)}e${fractionDigits}`))}e-${fractionDigits}`);
   const magnitude = Number.isFinite(corrected) ? corrected : Math.abs(value);
@@ -18,47 +18,37 @@ export function formatNumber(value: number | null, fractionDigits = 2): string {
   return `${sign}${groupThousands(whole)}${fraction ? `,${fraction}` : ''}`;
 }
 
-const currencyLabels: Readonly<Record<string, string>> = {
-  МКД: 'ден.',
-  ЕУР: 'ЕУР',
-  УСД: 'УСД',
-};
-
 export function formatMoney(
   value: number | null,
   currency: string | null,
+  t: Texts,
   fractionDigits = 2,
 ): string {
-  const amount = formatNumber(value, fractionDigits);
-  if (amount === NO_DATA || currency === null) {
+  const amount = formatNumber(value, t, fractionDigits);
+  if (amount === t.noData || currency === null) {
     return amount;
   }
-  return `${amount} ${currencyLabels[currency] ?? currency}`;
+  return `${amount} ${currency === DENAR ? t.denar : currency}`;
 }
 
-export function formatOfferAmount(value: number | null, currency: string | null): string {
-  return formatMoney(value, currency, value !== null && Number.isInteger(value) ? 0 : 2);
+export function formatOfferAmount(value: number | null, currency: string | null, t: Texts): string {
+  return formatMoney(value, currency, t, value !== null && Number.isInteger(value) ? 0 : 2);
 }
 
-export function formatRate(value: number | null): string {
+export function formatRate(value: number | null, t: Texts): string {
   if (value === null) {
-    return NO_DATA;
+    return t.noData;
   }
   const digits = Number(value.toFixed(2)) === value ? 2 : 3;
-  return `${formatNumber(value, digits)} %`;
+  return `${formatNumber(value, t, digits)} %`;
 }
 
-export function formatMonths(months: number | null): string {
-  if (months === null) {
-    return NO_DATA;
-  }
-  const singular = months % 10 === 1 && months % 100 !== 11;
-  return `${months} ${singular ? 'месец' : 'месеци'}`;
-}
+export const formatMonths = (months: number | null, t: Texts): string =>
+  months === null ? t.noData : t.months(months);
 
-export function formatDataDate(timestamp: string | null): string {
+export function formatDataDate(timestamp: string | null, t: Texts): string {
   const match = timestamp?.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return match ? `${match[3]}.${match[2]}.${match[1]}` : NO_DATA;
+  return match ? `${match[3]}.${match[2]}.${match[1]}` : t.noData;
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');

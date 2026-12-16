@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { formatDateTime } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
@@ -9,6 +10,7 @@ import { AppText } from './AppText';
 type DataStatusProps = { updatedAt: number; isOffline: boolean };
 
 export function DataStatus({ updatedAt, isOffline }: DataStatusProps) {
+  const t = useTexts();
   if (updatedAt === 0) {
     return null;
   }
@@ -18,8 +20,8 @@ export function DataStatus({ updatedAt, isOffline }: DataStatusProps) {
       style={[styles.container, isOffline && styles.offline]}>
       <AppIcon name={isOffline ? 'offline' : 'updated'} size={18} />
       <AppText variant="caption" style={styles.text}>
-        {isOffline ? 'Нема врска со серверот. Прикажани се зачуваните податоци. ' : ''}
-        Последно ажурирано: {formatDateTime(updatedAt)}
+        {isOffline ? `${t.offline} ` : ''}
+        {t.lastUpdated(formatDateTime(updatedAt))}
       </AppText>
     </View>
   );

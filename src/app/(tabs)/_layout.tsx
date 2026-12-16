@@ -3,19 +3,21 @@ import { StyleSheet, View } from 'react-native';
 
 import { useCompare } from '@/compare/CompareProvider';
 import { AppIcon, type IconName } from '@/components/AppIcon';
+import { useTexts, type Texts } from '@/i18n/language';
 import { colors, fonts, spacing } from '@/theme';
 
 type TabDefinition = { name: string; title: string; icon: IconName };
 
-const tabs: readonly TabDefinition[] = [
-  { name: 'index', title: 'Почетна', icon: 'home' },
-  { name: 'loans', title: 'Кредити', icon: 'loans' },
-  { name: 'deposits', title: 'Депозити', icon: 'deposits' },
-  { name: 'compare', title: 'Споредба', icon: 'compare' },
-  { name: 'more', title: 'Повеќе', icon: 'more' },
+const tabDefinitions = (t: Texts): readonly TabDefinition[] => [
+  { name: 'index', title: t.home, icon: 'home' },
+  { name: 'loans', title: t.loans, icon: 'loans' },
+  { name: 'deposits', title: t.deposits, icon: 'deposits' },
+  { name: 'compare', title: t.comparison, icon: 'compare' },
+  { name: 'more', title: t.more, icon: 'more' },
 ];
 
 export default function TabLayout() {
+  const t = useTexts();
   const { selection } = useCompare();
 
   return (
@@ -31,7 +33,7 @@ export default function TabLayout() {
         tabBarAllowFontScaling: false,
         tabBarStyle: styles.bar,
       }}>
-      {tabs.map(({ name, title, icon }) => (
+      {tabDefinitions(t).map(({ name, title, icon }) => (
         <Tabs.Screen
           key={name}
           name={name}

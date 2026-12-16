@@ -2,6 +2,7 @@ import { analyzeOffer, costDifference } from '@/analysis/analyzeOffer';
 import { findRatePeriods } from '@/analysis/ratePeriods';
 import { mapDeposits, mapLoans } from '@/api/mappers';
 import type { Offer } from '@/api/types';
+import { mk } from '@/i18n/mk';
 
 import depositFixture from './fixtures/deposit.json';
 import loanFixture from './fixtures/loan.json';
@@ -18,7 +19,7 @@ function loan(id: number) {
 }
 
 const quotesOf = (offer: Offer, title: string) =>
-  analyzeOffer(offer).find((item) => item.title === title)?.quotes;
+  analyzeOffer(offer, mk).find((item) => item.title === title)?.quotes;
 
 describe('extractor on real offers', () => {
   it('61866: insurance and later variable rate', () => {
@@ -39,7 +40,7 @@ describe('extractor on real offers', () => {
       kind: 'single',
       fixedMonths: 24,
       fixedRate: 5,
-      laterLabel: 'Променлива',
+      laterRate: 'variable',
     });
     expect(quotesOf(loan(61880), 'Осигурување')).toEqual(['СМАРТ со ризико животно осигурување']);
   });
@@ -49,7 +50,7 @@ describe('extractor on real offers', () => {
       kind: 'single',
       fixedMonths: 36,
       fixedRate: 5.3,
-      laterLabel: 'Друга фиксна стапка',
+      laterRate: 'fixed',
     });
     expect(quotesOf(loan(61890), 'Обезбедување / Хипотека')).toEqual([
       'ЗЕЛЕН КРЕДИТ со 30% грант обезбеден со меница',
@@ -98,7 +99,7 @@ describe('extractor on real offers', () => {
 describe('rules for every published offer', () => {
   it('only quotes text that exists in the offer', () => {
     for (const offer of [...loans, ...deposits]) {
-      for (const quote of analyzeOffer(offer).flatMap(({ quotes }) => quotes)) {
+      for (const quote of analyzeOffer(offer, mk).flatMap(({ quotes }) => quotes)) {
         expect(offer.details).toContain(quote);
       }
     }

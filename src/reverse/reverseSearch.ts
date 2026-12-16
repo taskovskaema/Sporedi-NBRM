@@ -1,5 +1,5 @@
 import type { Loan } from '@/api/types';
-import { singleRepaymentNotice } from '@/calculators/loanNotices';
+import { hasSingleRepayment } from '@/calculators/loanNotices';
 import { maxPrincipal, summarizeLoan, type LoanSummary } from '@/finance/loan';
 
 export type ReverseCriteria = {
@@ -18,7 +18,7 @@ export type ReverseMatch = {
 };
 
 function matchLoan(loan: Loan, payment: number, months: number): ReverseMatch | null {
-  if (loan.nominalRate === null || singleRepaymentNotice(loan) !== null) {
+  if (loan.nominalRate === null || hasSingleRepayment(loan)) {
     return null;
   }
   const affordable = maxPrincipal(payment, loan.nominalRate, months);

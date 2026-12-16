@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native';
 
 import type { Loan } from '@/api/types';
 import { AppText } from '@/components/AppText';
-import { formatMonths, formatRate, NO_DATA } from '@/format/format';
+import { formatMonths, formatRate } from '@/format/format';
+import { useTexts } from '@/i18n/language';
 import { colors, radius, spacing, useLargeText } from '@/theme';
 
 import { findRatePeriods } from './ratePeriods';
@@ -10,16 +11,17 @@ import { findRatePeriods } from './ratePeriods';
 const MIN_SHARE = 0.34;
 
 export function RatePeriodsBar({ loan }: { loan: Loan }) {
+  const t = useTexts();
   const stacked = useLargeText();
   const periods = findRatePeriods(loan);
 
   if (periods.kind !== 'single') {
     return (
       <View style={styles.section}>
-        <AppText>Тип на каматна стапка: {loan.rateType ?? NO_DATA}</AppText>
+        <AppText>{t.rateTypeIs(loan.rateType ?? t.noData)}</AppText>
         {periods.kind === 'several' ? (
           <AppText variant="caption" muted>
-            Понудата наведува повеќе можни фиксни периоди. Тие се цитирани подолу.
+            {t.severalFixedPeriods}
           </AppText>
         ) : null}
       </View>
@@ -35,21 +37,21 @@ export function RatePeriodsBar({ loan }: { loan: Loan }) {
       <View style={stacked ? styles.stackedBar : styles.bar}>
         <View style={[styles.segment, styles.fixed, stacked ? null : { flex: share }]}>
           <AppText variant="caption" color="white" style={styles.centered}>
-            Првите {formatMonths(periods.fixedMonths)}
+            {t.firstPeriod(formatMonths(periods.fixedMonths, t))}
           </AppText>
           <AppText variant="bodyStrong" color="white">
-            {periods.fixedRate === null ? 'Фиксна' : formatRate(periods.fixedRate)}
+            {periods.fixedRate === null ? t.fixedRate : formatRate(periods.fixedRate, t)}
           </AppText>
         </View>
         <View style={[styles.segment, styles.later, stacked ? null : { flex: 1 - share }]}>
-          <AppText variant="caption" style={styles.centered}>Потоа</AppText>
+          <AppText variant="caption" style={styles.centered}>{t.afterwards}</AppText>
           <AppText variant="bodyStrong" style={styles.centered}>
-            {periods.laterLabel}
+            {periods.laterRate === 'fixed' ? t.otherFixedRate : t.variableRate}
           </AppText>
         </View>
       </View>
       <AppText variant="caption" muted>
-        Максимален рок: {formatMonths(loan.maxTermMonths)}. Извор: цитат од „Додатни информации“.
+        {t.maxTermWithSource(formatMonths(loan.maxTermMonths, t))}
       </AppText>
     </View>
   );

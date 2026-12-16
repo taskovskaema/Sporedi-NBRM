@@ -2,6 +2,7 @@ import { use } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { AppText, type AppTextProps } from '@/components/AppText';
+import { useTexts } from '@/i18n/language';
 
 import { GlossaryContext } from './glossaryContext';
 import { findTerm } from './terms';
@@ -9,6 +10,7 @@ import { findTerm } from './terms';
 type TermProps = Omit<AppTextProps, 'children' | 'onPress'> & { children: string };
 
 export function Term({ children, style, ...rest }: TermProps) {
+  const t = useTexts();
   const openEntry = use(GlossaryContext);
   const entry = findTerm(children);
 
@@ -24,7 +26,7 @@ export function Term({ children, style, ...rest }: TermProps) {
       {...rest}
       accessibilityRole="button"
       accessibilityLabel={children}
-      accessibilityHint="Отвора објаснување на поимот"
+      accessibilityHint={t.explainTermHint}
       onPress={() => openEntry(entry)}
       suppressHighlighting
       style={[style, styles.term]}>

@@ -1,3 +1,7 @@
+import { publishedRateTypes } from '@/api/rateTypes';
+import { en } from '@/i18n/en';
+import { mk, type Texts } from '@/i18n/mk';
+
 const MATERIALS_URL = encodeURI('https://www.nbrm.mk/content/Финансиска едукација/материјали/');
 
 export const brochures = {
@@ -21,12 +25,15 @@ export const brochures = {
 
 export type BrochureId = keyof typeof brochures;
 
+type TermLabel = { [Key in keyof Texts]: Texts[Key] extends string ? Key : never }[keyof Texts];
+
 export type GlossaryEntry = {
   id: string;
   term: string;
   explanation: string;
   sources: readonly { brochure: BrochureId; page: number }[];
-  labels: readonly string[];
+  labels: readonly TermLabel[];
+  publishedLabel?: string;
 };
 
 export const glossary: readonly GlossaryEntry[] = [
@@ -40,7 +47,7 @@ export const glossary: readonly GlossaryEntry[] = [
       { brochure: 'home', page: 10 },
       { brochure: 'savings', page: 1 },
     ],
-    labels: ['Номинална каматна стапка', 'номинална стапка', 'Годишна номинална стапка'],
+    labels: ['nominalRate', 'nominalRateCard', 'annualNominalRate'],
   },
   {
     id: 'totalCostRate',
@@ -48,7 +55,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Годишна стапка што ја вклучува номиналната каматна стапка, плус сите други надоместоци наплатени директно од страна на банката, како трошоци за осигурување, нотарски трошоци и слично. Ви овозможува полесно да направите споредба на вкупните трошоци за кредитот. Понекогаш не може да ги опфати сите надоместоци, па банката е должна писмено да ве информира за оние што не се вклучени.',
     sources: [{ brochure: 'home', page: 11 }],
-    labels: ['Стапка на вкупни трошоци (ГСТ)', 'ГСТ'],
+    labels: ['totalCostRate', 'totalCostRateCard'],
   },
   {
     id: 'fixedRate',
@@ -56,7 +63,8 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Кај кредитот со фиксна каматна стапка, каматата е фиксна и затоа го знаете износот на ратите што треба да ги платите.',
     sources: [{ brochure: 'money', page: 96 }],
-    labels: ['Фиксна камата', 'Фиксна'],
+    labels: ['fixedInterest'],
+    publishedLabel: publishedRateTypes.fixed,
   },
   {
     id: 'variableRate',
@@ -67,7 +75,8 @@ export const glossary: readonly GlossaryEntry[] = [
       { brochure: 'money', page: 96 },
       { brochure: 'home', page: 10 },
     ],
-    labels: ['Променлива камата', 'Варијабилна'],
+    labels: ['variableInterest'],
+    publishedLabel: publishedRateTypes.variable,
   },
   {
     id: 'combinedRate',
@@ -75,7 +84,8 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Комбинација на фиксна и променлива каматна стапка: плаќате фиксна каматна стапка за првите неколку години, а потоа преминувате на променлива каматна стапка за преостанатиот период.',
     sources: [{ brochure: 'home', page: 10 }],
-    labels: ['Комбинирана'],
+    labels: [],
+    publishedLabel: publishedRateTypes.combined,
   },
   {
     id: 'currencyClause',
@@ -83,7 +93,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Иако кредитот е одобрен (исплатен) и се отплаќа во денари, износот на кредитот и планот на отплата се пресметуваат во странска валута. Затоа, износот на ратите што треба да ги плаќате се разликува во зависност од девизниот курс на валутата на вашиот кредит.',
     sources: [{ brochure: 'home', page: 8 }],
-    labels: ['Валутна клаузула'],
+    labels: ['currencyClause'],
   },
   {
     id: 'securedLoan',
@@ -91,7 +101,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Обезбедувањето го давате за да можете да земете кредит. Банката може да ви побара определено обезбедување, согласност од жирант или административна забрана за да можете да земете кредит.',
     sources: [{ brochure: 'loans', page: 1 }],
-    labels: ['Обезбеден', 'Обезбедување / Хипотека'],
+    labels: ['secured', 'security'],
   },
   {
     id: 'annuity',
@@ -99,7 +109,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Рата според план за ануитетска отплата. Месечната отплата вообичаено останува иста во текот на целото времетраење на кредитот, но соодносот помеѓу главницата и каматата се менува: во почетокот каматата е поголема од главницата, а со текот на времето делот на главницата се зголемува, а износот на каматата се намалува.',
     sources: [{ brochure: 'home', page: 12 }],
-    labels: ['Месечна рата'],
+    labels: ['monthlyPayment'],
   },
   {
     id: 'repaymentTerm',
@@ -107,7 +117,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Временскиот период во кој мора да ги искористите средствата од кредитот и да ги вратите.',
     sources: [{ brochure: 'loans', page: 1 }],
-    labels: ['Рок на отплата', 'Максимален рок', 'Рок на отплата во месеци'],
+    labels: ['repaymentTerm', 'maxTerm', 'repaymentTermMonths'],
   },
   {
     id: 'earlyRepayment',
@@ -115,7 +125,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Отплата на дел од кредитот или на целиот кредит порано од планираното. Може да ви предизвика трошок, односно банката може да ви наплати казна за да ги надомести приходите од камата од кои се одрекува.',
     sources: [{ brochure: 'home', page: 12 }],
-    labels: ['Предвремена отплата'],
+    labels: ['earlyRepayment'],
   },
   {
     id: 'fees',
@@ -123,7 +133,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Административни трошоци, покрај каматата, коишто обично се плаќаат еднократно, при земањето на кредитот.',
     sources: [{ brochure: 'loans', page: 1 }],
-    labels: ['Провизии'],
+    labels: ['fees'],
   },
   {
     id: 'termDeposit',
@@ -131,7 +141,7 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Депозит врзан за одреден временски рок, краткорочен или долгорочен, за кој се добива камата. Средствата се повлекуваат по истекот на орочениот период или претходно, зависно од склучениот договор и предвидените услови.',
     sources: [{ brochure: 'money', page: 47 }],
-    labels: ['Орочен депозит', 'Рок на орочување', 'Рок на орочување во месеци'],
+    labels: ['termDeposit', 'depositTerm', 'depositTermMonths'],
   },
   {
     id: 'sightDeposit',
@@ -139,12 +149,17 @@ export const glossary: readonly GlossaryEntry[] = [
     explanation:
       'Депозит со флексибилен рок. Средствата ги повлекувате кога ќе ви бидат потребни, но заработувате многу помала камата.',
     sources: [{ brochure: 'savings', page: 2 }],
-    labels: ['Депозит по видување', 'По видување'],
+    labels: ['sightDeposit', 'sightDepositShort'],
   },
 ];
 
+export const labelsOf = ({ labels, publishedLabel }: GlossaryEntry): string[] => [
+  ...[mk, en].flatMap((texts) => labels.map((label) => texts[label])),
+  ...(publishedLabel ? [publishedLabel] : []),
+];
+
 const entryByLabel = new Map(
-  glossary.flatMap((entry) => entry.labels.map((label) => [label, entry] as const)),
+  glossary.flatMap((entry) => labelsOf(entry).map((label) => [label, entry] as const)),
 );
 
 export const findTerm = (label: string): GlossaryEntry | undefined => entryByLabel.get(label);

@@ -10,16 +10,18 @@ import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
+import { useTexts, type Texts } from '@/i18n/language';
 import { OfferPicker } from '@/offers/OfferPicker';
 
 type OfferKind = Offer['kind'];
 
-const kinds: readonly { label: string; value: OfferKind }[] = [
-  { label: 'Кредит', value: 'loan' },
-  { label: 'Депозит', value: 'deposit' },
+const kinds = (t: Texts): readonly { label: string; value: OfferKind }[] => [
+  { label: t.loan, value: 'loan' },
+  { label: t.deposit, value: 'deposit' },
 ];
 
 export default function OfferAnalysisScreen() {
+  const t = useTexts();
   const router = useRouter();
   const params = useLocalSearchParams<{ kind?: string; offerId?: string }>();
   const loanFeed = useLoans();
@@ -54,26 +56,25 @@ export default function OfferAnalysisScreen() {
       ) : (
         <>
           <AppText>
-            Изберете објавена понуда за да ги видите нејзините услови на едно место, секој со својот
-            извор.
+            {t.analysisIntro}
           </AppText>
           <ChoiceGroup
-            title="Вид на понуда"
-            choices={kinds}
+            title={t.offerKind}
+            choices={kinds(t)}
             isSelected={(value) => value === kind}
             onSelect={changeKind}
           />
         </>
       )}
       <Button
-        title={offer ? 'Анализирај друга понуда' : 'Избери понуда'}
+        title={offer ? t.analyzeAnother : t.chooseOffer}
         icon="search"
         variant={offer ? 'secondary' : 'primary'}
         onPress={() => setPickerVisible(true)}
       />
       {offer ? (
         <Button
-          title="Детали за понудата"
+          title={t.offerDetails}
           variant="secondary"
           onPress={() =>
             router.push({

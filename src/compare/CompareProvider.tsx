@@ -3,6 +3,7 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 import { Alert } from 'react-native';
 
 import type { Offer } from '@/api/types';
+import { useTexts } from '@/i18n/language';
 
 import {
   isCompared,
@@ -26,6 +27,7 @@ type CompareContextValue = {
 const CompareContext = createContext<CompareContextValue | null>(null);
 
 export function CompareProvider({ children }: { children: ReactNode }) {
+  const t = useTexts();
   const [selection, setSelection] = useState<readonly ComparedOffer[] | null>(null);
 
   useEffect(() => {
@@ -47,18 +49,18 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     const result = toggleCompared(selection, offer);
     if (result.outcome === 'full') {
       Alert.alert(
-        `Може да споредите најмногу ${MAX_COMPARED} понуди`,
-        'Отстранете една понуда од споредбата за да додадете друга.',
+        t.comparisonFull(MAX_COMPARED),
+        t.comparisonFullHelp,
       );
       return;
     }
     if (result.outcome === 'otherKind') {
       Alert.alert(
-        'Се споредуваат само понуди од ист вид',
-        'Кредитите и депозитите не може да се споредуваат заедно. Да започне нова споредба со оваа понуда?',
+        t.comparisonOtherKind,
+        t.comparisonOtherKindHelp,
         [
-          { text: 'Откажи', style: 'cancel' },
-          { text: 'Нова споредба', onPress: () => update([toComparedOffer(offer)]) },
+          { text: t.cancel, style: 'cancel' },
+          { text: t.newComparison, onPress: () => update([toComparedOffer(offer)]) },
         ],
       );
       return;
