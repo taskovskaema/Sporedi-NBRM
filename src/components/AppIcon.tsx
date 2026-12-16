@@ -24,6 +24,8 @@ const symbols = {
   education: { ios: 'book', android: 'menu_book', web: 'menu_book' },
   openArrow: { ios: 'arrow.up.right', android: 'arrow_outward', web: 'arrow_outward' },
   chevronRight: { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' },
+  offline: { ios: 'wifi.slash', android: 'wifi_off', web: 'wifi_off' },
+  updated: { ios: 'checkmark.circle', android: 'update', web: 'update' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof symbols;

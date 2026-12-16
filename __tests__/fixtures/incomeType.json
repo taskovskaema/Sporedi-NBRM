@@ -1,0 +1,15 @@
+{
+  "isSuccess": true,
+  "data": [
+    {
+      "incomeTypeId": 1,
+      "description": "Банката",
+      "isActive": true
+    },
+    {
+      "incomeTypeId": 2,
+      "description": "Друга банка",
+      "isActive": true
+    }
+  ]
+}

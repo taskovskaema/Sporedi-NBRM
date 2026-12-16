@@ -1,0 +1,26 @@
+{
+  "isSuccess": true,
+  "data": [
+    {
+      "currencyId": 1,
+      "description": "МКД",
+      "iso": "MKD",
+      "num": "807",
+      "isActive": true
+    },
+    {
+      "currencyId": 2,
+      "description": "ЕУР",
+      "iso": "EUR",
+      "num": "978",
+      "isActive": true
+    },
+    {
+      "currencyId": 4,
+      "description": "УСД",
+      "iso": "USD",
+      "num": "840",
+      "isActive": true
+    }
+  ]
+}

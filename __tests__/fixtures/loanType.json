@@ -1,0 +1,25 @@
+{
+  "isSuccess": true,
+  "data": [
+    {
+      "loanTypeId": 1,
+      "description": "Потрошувачки-ненаменски",
+      "isActive": true
+    },
+    {
+      "loanTypeId": 2,
+      "description": "Станбени",
+      "isActive": true
+    },
+    {
+      "loanTypeId": 3,
+      "description": "Потрошувачки-пензионери",
+      "isActive": true
+    },
+    {
+      "loanTypeId": 4,
+      "description": "Потрошувачки-наменски",
+      "isActive": true
+    }
+  ]
+}

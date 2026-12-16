@@ -1,0 +1,19 @@
+{
+  "isSuccess": true,
+  "data": {
+    "logo": "iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAPFBMVEXrAIv////vLJ7sDpH94/L+8vn7y+b2j8vyU6/81OvxSartG5bvOKP//P7zZrn96vX0b736wuL5t975sNpJKUQbAAAA5ElEQVRIx+3VRwKEIAwFUAgW7IL3v+skYEMDozsX/A2xPBFRFOJtOpGT8/VAT+mCCqPiYpxKjAEhZldZcLv1AlFRSkxFYq9IFNLAK9EWWPMmJfatJ6L3gjMx0UgZMUkx2Imapn8gwIta+eNnExPVKrYzDvNf0CyfTeeHOG/VMN+FUMadVK+9+Ec/aTfRmEKTMIGoB9pc9qXyarBSNhQyFKyhyyYEc28tmouwlwWcM+E47G3JZ4w492GYn0TErH3wbz9rkoI1211Fv+S2ajAG3wrtqgVG11qIrxeqo6ijOnbk5Hw6P+odDLmI4d6dAAAAAElFTkSuQmCC",
+    "bankId": 1,
+    "description": "Стопанска Банка АД Скопје",
+    "shortName": "СТБСК",
+    "bic": "STOBMK2X",
+    "notifyOnEmails": "redacted@example.invalid",
+    "baseUrl": "https://www.stb.com.mk/",
+    "depositUrl": "https://www.stb.com.mk/KS/KSDepozitiSB.xlsx",
+    "loanUrl": "https://www.stb.com.mk/KS/KSKreditiSB.xlsx",
+    "isActive": true,
+    "notifyOnEmailList": [
+      "redacted@example.invalid"
+    ],
+    "logoBase64": "iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAPFBMVEXrAIv////vLJ7sDpH94/L+8vn7y+b2j8vyU6/81OvxSartG5bvOKP//P7zZrn96vX0b736wuL5t975sNpJKUQbAAAA5ElEQVRIx+3VRwKEIAwFUAgW7IL3v+skYEMDozsX/A2xPBFRFOJtOpGT8/VAT+mCCqPiYpxKjAEhZldZcLv1AlFRSkxFYq9IFNLAK9EWWPMmJfatJ6L3gjMx0UgZMUkx2Imapn8gwIta+eNnExPVKrYzDvNf0CyfTeeHOG/VMN+FUMadVK+9+Ec/aTfRmEKTMIGoB9pc9qXyarBSNhQyFKyhyyYEc28tmouwlwWcM+E47G3JZ4w492GYn0TErH3wbz9rkoI1211Fv+S2ajAG3wrtqgVG11qIrxeqo6ijOnbk5Hw6P+odDLmI4d6dAAAAAElFTkSuQmCC"
+  }
+}

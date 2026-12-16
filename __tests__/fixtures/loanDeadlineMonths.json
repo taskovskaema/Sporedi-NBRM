@@ -1,0 +1,50 @@
+{
+  "isSuccess": true,
+  "data": {
+    "isSuccess": true,
+    "data": [
+      {
+        "deadlineMonths": 12
+      },
+      {
+        "deadlineMonths": 24
+      },
+      {
+        "deadlineMonths": 36
+      },
+      {
+        "deadlineMonths": 48
+      },
+      {
+        "deadlineMonths": 60
+      },
+      {
+        "deadlineMonths": 72
+      },
+      {
+        "deadlineMonths": 84
+      },
+      {
+        "deadlineMonths": 95
+      },
+      {
+        "deadlineMonths": 120
+      },
+      {
+        "deadlineMonths": 132
+      },
+      {
+        "deadlineMonths": 180
+      },
+      {
+        "deadlineMonths": 240
+      },
+      {
+        "deadlineMonths": 300
+      },
+      {
+        "deadlineMonths": 360
+      }
+    ]
+  }
+}

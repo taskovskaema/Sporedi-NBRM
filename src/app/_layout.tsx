@@ -6,8 +6,9 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
+import { ApiProvider } from '@/api/ApiProvider';
 import { colors, fonts } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -19,20 +20,22 @@ export default function RootLayout() {
     Montserrat_600SemiBold,
     Montserrat_700Bold,
   });
-  const ready = fontsLoaded || fontError !== null;
+  const [cacheReady, setCacheReady] = useState(false);
+  const handleCacheReady = useCallback(() => setCacheReady(true), []);
+  const fontsReady = fontsLoaded || fontError !== null;
 
   useEffect(() => {
-    if (ready) {
+    if (fontsReady && cacheReady) {
       SplashScreen.hideAsync();
     }
-  }, [ready]);
+  }, [fontsReady, cacheReady]);
 
-  if (!ready) {
+  if (!fontsReady) {
     return null;
   }
 
   return (
-    <>
+    <ApiProvider onReady={handleCacheReady}>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -52,6 +55,6 @@ export default function RootLayout() {
         <Stack.Screen name="map" options={{ title: 'Мапа' }} />
         <Stack.Screen name="education" options={{ title: 'Финансиска едукација' }} />
       </Stack>
-    </>
+    </ApiProvider>
   );
 }

@@ -1,0 +1,20 @@
+{
+  "isSuccess": true,
+  "data": [
+    {
+      "interesetRateTypeId": 1,
+      "description": "Фиксна",
+      "isActive": true
+    },
+    {
+      "interesetRateTypeId": 2,
+      "description": "Варијабилна",
+      "isActive": true
+    },
+    {
+      "interesetRateTypeId": 3,
+      "description": "Комбинирана",
+      "isActive": true
+    }
+  ]
+}
