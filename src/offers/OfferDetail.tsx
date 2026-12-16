@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
@@ -48,7 +49,9 @@ function detailLines(offer: Offer): DetailLine[] {
 }
 
 export function OfferDetail({ offer }: { offer: Offer }) {
+  const router = useRouter();
   const { findBank } = useBankDirectory();
+  const canCalculate = offer.kind === 'loan' || !offer.isSightDeposit;
   const bankWebsite = findBank(offer.bankName)?.websiteUrl ?? null;
   const offerUrl = offer.url;
 
@@ -68,6 +71,19 @@ export function OfferDetail({ offer }: { offer: Offer }) {
           Номинална каматна стапка
         </AppText>
       </View>
+
+      {canCalculate ? (
+        <Button
+          title="Пресметај"
+          icon="calculator"
+          onPress={() =>
+            router.push({
+              pathname: offer.kind === 'loan' ? '/loan-calculator' : '/savings-calculator',
+              params: { offerId: String(offer.id) },
+            })
+          }
+        />
+      ) : null}
 
       {offer.nominalRate === 0 ? (
         <AppText variant="caption" style={styles.notice}>

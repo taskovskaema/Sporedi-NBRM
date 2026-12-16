@@ -1,0 +1,37 @@
+import { StyleSheet, View } from 'react-native';
+
+import { colors, radius, spacing } from '@/theme';
+
+import { AppIcon } from './AppIcon';
+import { AppText } from './AppText';
+
+type NoticeProps = { message: string; quotes?: readonly string[] };
+
+export function Notice({ message, quotes = [] }: NoticeProps) {
+  return (
+    <View style={styles.container} accessibilityLiveRegion="polite">
+      <AppIcon name="warning" size={20} />
+      <View style={styles.body}>
+        <AppText variant="label">{message}</AppText>
+        {quotes.map((quote) => (
+          <AppText key={quote} variant="caption">
+            „{quote}“
+          </AppText>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.gold,
+    backgroundColor: colors.white,
+  },
+  body: { flex: 1, gap: spacing.xs },
+});

@@ -11,6 +11,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { ApiProvider } from '@/api/ApiProvider';
 import { colors, fonts } from '@/theme';
 
+export const unstable_settings = { anchor: '(tabs)' };
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {

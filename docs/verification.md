@@ -45,3 +45,19 @@ Total: website 22, API 22, app 22.
 - Deposit `maxAmount` is labelled "Минимален износ на депозит" on the website, so the app treats it as the minimum deposit.
 - Loan `deadlineMonths` is labelled "Максимален рок". The term filter returns offers whose maximum term is at least the chosen term.
 - Some `urlDeposit` values are plain text, not links. The app shows "Нема податок" and links to the institution's official website.
+
+## Step 4 – Calculators (16.12.2026)
+
+Checked on the Android 16 emulator against the live API and the formulas.
+
+| Case | App | Expected |
+|---|---|---|
+| Loan 61866, 300.000 ден., 84 months | 4.311,01 / 362.125,07 / 62.125,07 | same |
+| Manual rate 4,5 %, 3.000.000 ден., 84 months | 41.700,48 / 3.502.840,65 / 502.840,65 | same |
+| Last row of the repayment plan | 0,00 | 0,00 |
+| Amount above the offer maximum | warning, no result | warning |
+| Deposit 100.000 ден., 36 months, Можности 4,00 % | 12.000,00 | 12.000,00 |
+| Deposit 100.000 ден., 36 months, Силк Роуд 3,90 % | 11.700,00 | 11.700,00 |
+| Deposit 100.000 ден., 36 months, Халкбанк 3,50 % | 10.500,00 | 10.500,00 |
+| Amount below the offer minimum (deposit 96119) | warning, no result | warning |
+| Loan 61901 with single principal repayment | notice with the original sentence | notice |

@@ -1,10 +1,144 @@
-import { MessageView } from '@/components/MessageView';
+import { useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+
+import { useCurrencies, useLoans } from '@/api/hooks';
+import { loanLimitWarnings } from '@/calculators/loanCheck';
+import { rateChangeNotice, singleRepaymentNotice } from '@/calculators/loanNotices';
+import { LoanResult } from '@/calculators/LoanResult';
+import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
+import { ChoiceGroup } from '@/components/ChoiceGroup';
+import { Notice } from '@/components/Notice';
+import { NumberField } from '@/components/NumberField';
 import { Screen } from '@/components/Screen';
+import { SourceNote } from '@/components/SourceNote';
+import { parseAmount, parseMonths, parseRate } from '@/format/parseInput';
+import { nameChoices } from '@/offers/filterChoices';
+import { OfferCard } from '@/offers/OfferCard';
+import { OfferPicker } from '@/offers/OfferPicker';
+import { useBankDirectory } from '@/offers/useBankDirectory';
+
+type RateSource = 'offer' | 'manual';
+
+const rateSources: readonly { label: string; value: RateSource }[] = [
+  { label: 'Од понуда', value: 'offer' },
+  { label: 'Внеси рачно', value: 'manual' },
+];
 
 export default function LoanCalculatorScreen() {
+  const params = useLocalSearchParams<{ offerId?: string; amount?: string; months?: string }>();
+  const { data: loans = [] } = useLoans();
+  const { data: currencies = [] } = useCurrencies();
+  const { shortName } = useBankDirectory();
+  const [offerId, setOfferId] = useState(params.offerId ?? null);
+  const [rateSource, setRateSource] = useState<RateSource>('offer');
+  const [amountText, setAmountText] = useState(params.amount ?? '');
+  const [monthsText, setMonthsText] = useState(params.months ?? '');
+  const [rateText, setRateText] = useState('');
+  const [manualCurrency, setManualCurrency] = useState<string | null>(null);
+  const [pickerVisible, setPickerVisible] = useState(false);
+
+  const usesOffer = rateSource === 'offer';
+  const offer = usesOffer ? (loans.find(({ id }) => String(id) === offerId) ?? null) : null;
+  const amount = parseAmount(amountText);
+  const months = parseMonths(monthsText);
+  const rate = usesOffer ? (offer?.nominalRate ?? null) : parseRate(rateText);
+  const currency = usesOffer
+    ? (offer?.currency ?? null)
+    : (manualCurrency ?? currencies[0]?.name ?? null);
+  const warnings = offer ? loanLimitWarnings(offer, amount, months) : [];
+  const notices = offer
+    ? [singleRepaymentNotice(offer), rateChangeNotice(offer)].filter((notice) => notice !== null)
+    : [];
+  const canCalculate =
+    amount !== null && months !== null && rate !== null && warnings.length === 0;
+
   return (
     <Screen>
-      <MessageView icon="calculator" title="Кредитен калкулатор" />
+      <ChoiceGroup
+        title="Каматна стапка"
+        choices={rateSources}
+        isSelected={(value) => value === rateSource}
+        onSelect={setRateSource}
+      />
+
+      {usesOffer ? (
+        <>
+          {offer ? (
+            <OfferCard
+              offer={offer}
+              shortName={shortName(offer.bankName)}
+              onPress={() => setPickerVisible(true)}
+            />
+          ) : null}
+          <Button
+            title={offer ? 'Смени понуда' : 'Избери понуда'}
+            icon="search"
+            variant="secondary"
+            onPress={() => setPickerVisible(true)}
+          />
+        </>
+      ) : (
+        <>
+          <NumberField
+            label="Годишна номинална стапка"
+            value={rateText}
+            onChange={setRateText}
+            isValid={rate !== null}
+            errorMessage="Внесете стапка во проценти"
+            suffix="%"
+          />
+          <ChoiceGroup
+            title="Валута"
+            choices={nameChoices(currencies)}
+            isSelected={(value) => value === currency}
+            onSelect={setManualCurrency}
+          />
+        </>
+      )}
+
+      <NumberField
+        label="Износ на кредитот"
+        value={amountText}
+        onChange={setAmountText}
+        isValid={amount !== null}
+        errorMessage="Внесете износ поголем од нула"
+        suffix={currency ?? undefined}
+      />
+      <NumberField
+        label="Рок во месеци"
+        value={monthsText}
+        onChange={setMonthsText}
+        isValid={months !== null}
+        errorMessage="Внесете цел број месеци"
+        suffix="месеци"
+        integer
+      />
+
+      {warnings.map((warning) => (
+        <Notice key={warning} message={warning} />
+      ))}
+      {canCalculate ? (
+        <LoanResult terms={{ principal: amount, annualRate: rate, months }} currency={currency} />
+      ) : null}
+      {!canCalculate && warnings.length === 0 ? (
+        <AppText muted>
+          {rate === null
+            ? 'Изберете понуда или внесете стапка, па внесете износ и рок.'
+            : 'Внесете износ и рок за пресметка.'}
+        </AppText>
+      ) : null}
+      {notices.map(({ message, quotes }) => (
+        <Notice key={message} message={message} quotes={quotes} />
+      ))}
+      {offer ? <SourceNote /> : null}
+
+      <OfferPicker
+        visible={pickerVisible}
+        offers={loans}
+        onSelect={({ id }) => setOfferId(String(id))}
+        onClose={() => setPickerVisible(false)}
+      />
     </Screen>
   );
 }

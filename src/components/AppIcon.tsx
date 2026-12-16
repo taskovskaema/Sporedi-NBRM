@@ -30,6 +30,7 @@ const symbols = {
   filter: { ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' },
   ascending: { ios: 'arrow.up', android: 'arrow_upward', web: 'arrow_upward' },
   descending: { ios: 'arrow.down', android: 'arrow_downward', web: 'arrow_downward' },
+  warning: { ios: 'exclamationmark.circle', android: 'error', web: 'error' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof symbols;
