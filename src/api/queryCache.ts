@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { QueryClient, type QueryKey } from '@tanstack/react-query';
 
 const STORAGE_PREFIX = 'sporedi.cache.v1:';
+export const keepOnLaunch = 'keepOnLaunch';
 const RETRY_DELAY_MS = 1500;
 
 type CacheEntry = { key: QueryKey; data: unknown; updatedAt: number };
@@ -41,7 +42,7 @@ export async function restoreCache(client: QueryClient): Promise<void> {
       continue;
     }
   }
-  await client.invalidateQueries();
+  await client.invalidateQueries({ predicate: ({ queryKey }) => queryKey[0] !== keepOnLaunch });
 }
 
 export function persistCache(client: QueryClient): () => void {

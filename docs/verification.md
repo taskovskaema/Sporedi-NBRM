@@ -113,3 +113,13 @@ Terms without an NBRM definition are listed in `docs/glossary-missing.md`.
 100 EUR = 6.160,83 MKD and back to 100 EUR; 100 USD = 93,17 EUR. The service answers HTTP 404 for a date
 without a list; the app then asks for the last seven days and shows the latest date. Weekend dates
 (12 and 13.12.2026) are published by the service with the previous list.
+
+## Step 10 – Bank and ATM map (16.12.2026)
+
+OpenStreetMap through the Overpass API returned 479 places (236 ATMs, 243 banks); the app shows 479.
+The bank matching of all 479 places was read through by hand. Filter Халкбанк + Банкомати: 17 in the raw data,
+17 in the app. With a simulated position in the centre of Skopje (emulator only), the nearest places and their
+order match an independent distance calculation: 0,076 / 0,111 / 0,132 / 0,138 / 0,151 km.
+Checked: permission denied, location unavailable, loading failure with retry, second launch from the cache,
+cluster zoom, marker details, list view, directions opening Google Maps.
+No coordinates are written in the source code; the first map view is calculated from the downloaded places.

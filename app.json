@@ -26,6 +26,12 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Локацијата се користи само на уредот, за да се прикажат најблиските банки и банкомати."
+        }
       ]
     ],
     "experiments": {
