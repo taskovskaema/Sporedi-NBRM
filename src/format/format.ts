@@ -1,4 +1,5 @@
 export const NO_DATA = 'Нема податок';
+export const NO_INFORMATION = 'Нема наведени информации';
 
 const MAX_PLAIN_VALUE = 1e21;
 

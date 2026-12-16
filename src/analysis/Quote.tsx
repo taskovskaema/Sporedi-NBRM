@@ -1,0 +1,36 @@
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/AppText';
+import { colors, spacing } from '@/theme';
+
+const COLLAPSED_LENGTH = 220;
+const COLLAPSED_LINES = 4;
+
+export function Quote({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = text.length > COLLAPSED_LENGTH;
+
+  return (
+    <View style={styles.quote}>
+      <AppText variant="cell" numberOfLines={isLong && !expanded ? COLLAPSED_LINES : undefined}>
+        „{text}“
+      </AppText>
+      {isLong ? (
+        <AppText
+          variant="label"
+          color="link"
+          accessibilityRole="button"
+          onPress={() => setExpanded(!expanded)}
+          style={styles.more}>
+          {expanded ? 'Прикажи помалку' : 'Прикажи го целиот текст'}
+        </AppText>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  quote: { paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: colors.gold },
+  more: { paddingVertical: spacing.sm },
+});

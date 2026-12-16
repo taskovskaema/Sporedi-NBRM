@@ -14,6 +14,7 @@ import {
   formatOfferAmount,
   formatRate,
   NO_DATA,
+  NO_INFORMATION,
 } from '@/format/format';
 import { openLink } from '@/navigation/openLink';
 import { colors, radius, spacing } from '@/theme';
@@ -86,6 +87,17 @@ export function OfferDetail({ offer }: { offer: Offer }) {
         />
       ) : null}
 
+      <Button
+        title="Анализа на понуда"
+        icon="analysis"
+        variant="secondary"
+        onPress={() =>
+          router.push({
+            pathname: '/offer-analysis',
+            params: { kind: offer.kind, offerId: String(offer.id) },
+          })
+        }
+      />
       <CompareToggle offer={offer} />
 
       {offer.nominalRate === 0 ? (
@@ -106,7 +118,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
         <AppText variant="heading" accessibilityRole="header">
           Додатни информации
         </AppText>
-        <AppText selectable>{offer.details ?? 'Нема наведени информации'}</AppText>
+        <AppText selectable>{offer.details ?? NO_INFORMATION}</AppText>
       </View>
 
       {offerUrl ? (

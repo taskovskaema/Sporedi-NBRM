@@ -74,3 +74,11 @@ Three denar loans, 500.000 ден., 60 months, calculated independently from the
 
 Offers in different currencies show a notice, keep their own currency and no amount is marked as lowest.
 A fourth offer and a different product kind are refused with a message. The selection survives an app restart.
+
+## Step 6 – Offer analysis (16.12.2026)
+
+Opened on the emulator and read against the original `additionalData`: 61869, 61884, 61890, 61901, 61943,
+61951, 61961, 61989, 62013, 62026. Every quoted line exists literally in the offer text and empty categories
+show "Нема наведени информации". An automated test repeats the literal-text rule for all saved offers.
+The period bar is shown only when exactly one fixed period is stated. Offers with several possible periods
+(for example 61952) show the rate type and the quotes instead.

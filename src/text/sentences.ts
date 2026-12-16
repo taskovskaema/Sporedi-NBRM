@@ -1,6 +1,8 @@
 const BOUNDARY = /;\s*|\.(?=\s+["„(]?[А-ЯЃЅЈЉЊЌЏA-Z\d])|\.(?=[А-ЯЃЅЈЉЊЌЏ])|\n+/g;
 const ABBREVIATION = /(^|[\s(])(м|г|год|бр|ден|мес|мин|макс|стр|т|н|ул|св)$/i;
 
+const REFERENCE_RATE = /^\s*(EURIBOR|ЕУРИБОР)/i;
+
 export function splitSentences(text: string | null): string[] {
   if (text === null) {
     return [];
@@ -9,7 +11,8 @@ export function splitSentences(text: string | null): string[] {
   let start = 0;
   for (const match of text.matchAll(BOUNDARY)) {
     const candidate = text.slice(start, match.index);
-    if (match[0] === '.' && ABBREVIATION.test(candidate)) {
+    const rest = text.slice(match.index + match[0].length);
+    if (match[0] === '.' && (ABBREVIATION.test(candidate) || REFERENCE_RATE.test(rest))) {
       continue;
     }
     sentences.push(candidate);
