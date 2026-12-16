@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +12,7 @@ import { NumberField } from '@/components/NumberField';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { SourceNote } from '@/components/SourceNote';
 import { formatMonths } from '@/format/format';
-import { parseAmount } from '@/format/parseInput';
+import { parseAmount, toAmountText } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
 import { nameChoices, toggle } from '@/offers/filterChoices';
 import { useBankDirectory } from '@/offers/useBankDirectory';
@@ -20,11 +20,10 @@ import { ReverseCard } from '@/reverse/ReverseCard';
 import { reverseSearch } from '@/reverse/reverseSearch';
 import { colors, spacing } from '@/theme';
 
-const toAmountParam = (value: number) => value.toFixed(2).replace('.', ',');
-
 export default function ReverseSearchScreen() {
   const t = useTexts();
   const router = useRouter();
+  const params = useLocalSearchParams<{ payment?: string; currency?: string }>();
   const insets = useSafeAreaInsets();
   const feed = useLoans();
   const { data: loans, isPending, refetch } = feed;
@@ -32,10 +31,10 @@ export default function ReverseSearchScreen() {
   const { data: loanTypes } = useLoanTypes();
   const { data: deadlines = [] } = useLoanDeadlines();
   const { shortName } = useBankDirectory();
-  const [paymentText, setPaymentText] = useState('');
+  const [paymentText, setPaymentText] = useState(params.payment ?? '');
   const [neededText, setNeededText] = useState('');
   const [months, setMonths] = useState<number | null>(null);
-  const [selectedCurrency, setSelectedCurrency] = useState<string | null>(null);
+  const [selectedCurrency, setSelectedCurrency] = useState<string | null>(params.currency ?? null);
   const [loanType, setLoanType] = useState<string | null>(null);
 
   const payment = parseAmount(paymentText);
@@ -133,7 +132,7 @@ export default function ReverseSearchScreen() {
               pathname: '/loan-calculator',
               params: {
                 offerId: String(item.loan.id),
-                amount: toAmountParam(item.principal),
+                amount: toAmountText(item.principal),
                 months: String(months),
               },
             })

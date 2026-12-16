@@ -21,6 +21,7 @@
     },
     "android": {
       "package": "mk.nbrm.sporedi",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#012452",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

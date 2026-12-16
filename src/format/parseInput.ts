@@ -17,6 +17,8 @@ export function parseAmount(input: string): number | null {
   return value === 0 ? null : withinRange(value, 0, MAX_AMOUNT);
 }
 
+export const toAmountText = (value: number): string => value.toFixed(2).replace('.', ',');
+
 export function parseRate(input: string): number | null {
   const value = toFinite(input.replace(/\s/g, '').replace(',', '.').replace(/\.$/, ''));
   return withinRange(value, 0, MAX_RATE);

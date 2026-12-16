@@ -1,7 +1,7 @@
 import type { Texts } from '@/i18n/language';
 
 const MAX_PLAIN_VALUE = 1e21;
-const DENAR = 'МКД';
+export const DENAR = 'МКД';
 
 function groupThousands(digits: string): string {
   return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');

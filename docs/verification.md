@@ -171,3 +171,20 @@ Checked on the Android 16 emulator:
 - the choice is kept after a cold restart, and switching back to Macedonian restores all screens.
 
 No English version of the educational brochures was found on www.nbrm.mk, so the definitions stay in Macedonian.
+
+## Step 14 – My budget (16.12.2026)
+
+Checked on the Android 16 emulator with amounts typed by hand:
+- income 45.000, expenses 12.500,50 and 8.000: total 20.500,50, money left 24.499,50;
+- a payment of 24.499,51 is rejected, 5.000 is accepted and opens the reverse search with 5000,00 in МКД;
+- with 84 months the reverse search lists 81 offers, and the live API has 81 rows in МКД with a term of at least
+  84 months. First result at 1,00 %: 405.474,00, the same as an independent calculation with the formula;
+- expenses higher than the income give −3.000,00 and no payment field; an invalid amount stops the calculation;
+- the budget is kept after a cold restart and is gone after "Избриши го буџетот"; English and large system font.
+
+Privacy: the budget is written only to the storage of the app. There is no network call or logging in `src/budget`
+or `src/app/budget.tsx`, and the entered values were not found in the device log. `allowBackup` is off, so Android does
+not copy the storage to a cloud backup; on iOS the storage library excludes it from backups by default.
+
+The source line links to page 32 of the National Bank brochure, which explains how to plan a budget. The app shows no
+recommended share of the income.
