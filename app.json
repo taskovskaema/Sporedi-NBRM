@@ -3,19 +3,35 @@
     "name": "НБРСМ Споредба",
     "slug": "sporedi-nbrm",
     "version": "1.0.0",
+    "platforms": [
+      "ios",
+      "android"
+    ],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sporedinbrm",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "mk.nbrm.sporedi",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "mk"
+      }
     },
     "android": {
+      "package": "mk.nbrm.sporedi",
       "adaptiveIcon": {
         "backgroundColor": "#012452",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.VIBRATE"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -30,7 +46,11 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Локацијата се користи само на уредот, за да се прикажат најблиските банки и банкомати."
+          "locationWhenInUsePermission": "Локацијата се користи само на уредот, за да се прикажат најблиските банки и банкомати.",
+          "locationAlwaysAndWhenInUsePermission": "Локацијата се користи само на уредот, за да се прикажат најблиските банки и банкомати.",
+          "locationAlwaysPermission": "Локацијата се користи само на уредот, за да се прикажат најблиските банки и банкомати.",
+          "locationFullAccuracyPermission": false,
+          "motionUsagePermission": false
         }
       ]
     ],

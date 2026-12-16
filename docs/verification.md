@@ -1,5 +1,22 @@
 # Verification log
 
+## Summary (16.12.2026)
+
+| Area | Compared with | Result |
+|---|---|---|
+| Loan and deposit lists | Website and API, three filter sets | Same rows, order and totals |
+| Loan, deposit and reverse formulas | Reference values | Equal to two decimals |
+| Comparison of offers | Separate calculation | Equal |
+| Offer analysis | Original text of ten offers | All quotes are literal |
+| Glossary | Cited pages of the NBRM brochures | Wording confirmed |
+| Exchange rates | www.nbrm.mk home page and service | Equal |
+| Map | OpenStreetMap answer and separate distance calculation | Equal |
+| Use without a network | Airplane mode with a cold start | All screens usable |
+| Release preparation | TypeScript, 166 tests, lint, `expo-doctor`, Android and iOS bundles, Android project generation | Passed |
+
+Not verified: iOS on a simulator or phone (needs a Mac), Android versions other than 16, the installed APK
+(the app was tested in Expo Go), and the Google map in an installed Android app (needs a key).
+
 ## Step 3 – Loan and deposit lists (16.12.2026)
 
 Each combination was run on three places: https://sporedi.nbrm.mk/ (filters chosen in the page), the API (curl-style POST) and the app on the Android 16 emulator. The first five rows are listed. All three sources returned the same rows, order and totals.
