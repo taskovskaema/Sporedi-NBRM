@@ -1,0 +1,49 @@
+import { StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/AppText';
+import { formatNumber } from '@/format/format';
+import { colors, spacing } from '@/theme';
+
+import type { ExchangeRate } from './types';
+
+const RATE_DECIMALS = 4;
+
+export function RateRow({ rate }: { rate: ExchangeRate }) {
+  const { code, name, country, units, middleRate } = rate;
+  return (
+    <View accessible style={styles.row}>
+      <AppText variant="bodyStrong" color="navy" style={styles.code}>
+        {code}
+      </AppText>
+      <View style={styles.names}>
+        <AppText variant="label">{name ?? code}</AppText>
+        {country ? (
+          <AppText variant="caption" muted>
+            {country}
+          </AppText>
+        ) : null}
+      </View>
+      <View style={styles.value}>
+        <AppText variant="bodyStrong">{formatNumber(middleRate, RATE_DECIMALS)} ден.</AppText>
+        <AppText variant="caption" muted>
+          за {units} {code}
+        </AppText>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: spacing.md,
+    paddingVertical: spacing.md,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.goldOlive,
+  },
+  code: { minWidth: 44 },
+  names: { flexGrow: 1, flexShrink: 1 },
+  value: { alignItems: 'flex-end' },
+});

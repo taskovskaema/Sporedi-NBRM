@@ -100,3 +100,16 @@ The four source PDFs were downloaded from www.nbrm.mk and answer with HTTP 200. 
 word by word against the cited page; the few words not on the page are connecting or inflected forms of the
 same text. Tapping a term opens the explanation and the source opens in the browser.
 Terms without an NBRM definition are listed in `docs/glossary-missing.md`.
+
+## Step 9 – Exchange rates (16.12.2026)
+
+| Currency | www.nbrm.mk home page | Service | App |
+|---|---|---|---|
+| EUR | 61.6083 | 61.6083 | 61,6083 |
+| USD | 57.4008 | 57.4008 | 57,4008 |
+| GBP | 73.6193 | 73.6193 | 73,6193 |
+| CHF | 66.0962 | 66.0962 | 66,0962 |
+
+100 EUR = 6.160,83 MKD and back to 100 EUR; 100 USD = 93,17 EUR. The service answers HTTP 404 for a date
+without a list; the app then asks for the last seven days and shows the latest date. Weekend dates
+(12 and 13.12.2026) are published by the service with the previous list.

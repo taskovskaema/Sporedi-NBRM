@@ -8,7 +8,7 @@ export async function requestJson(url: string, init?: RequestInit): Promise<unkn
   try {
     const response = await fetch(url, { ...init, signal: controller.signal });
     if (!response.ok) {
-      throw new ApiError(`Request failed with status ${response.status}`);
+      throw new ApiError(`Request failed with status ${response.status}`, response.status);
     }
     return await response.json();
   } finally {

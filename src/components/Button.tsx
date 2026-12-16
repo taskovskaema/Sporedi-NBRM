@@ -38,9 +38,11 @@ export function Button({
       {icon ? (
         <AppIcon name={icon} size={20} color={isPrimary ? colors.white : colors.navy} />
       ) : null}
-      <AppText variant="label" color={isPrimary ? 'white' : 'navy'} style={styles.title}>
-        {title}
-      </AppText>
+      {title ? (
+        <AppText variant="label" color={isPrimary ? 'white' : 'navy'} style={styles.title}>
+          {title}
+        </AppText>
+      ) : null}
     </Pressable>
   );
 }

@@ -1,7 +1,10 @@
 export type RawRecord = Record<string, unknown>;
 
 export class ApiError extends Error {
-  constructor(message: string) {
+  constructor(
+    message: string,
+    readonly status: number | null = null,
+  ) {
     super(message);
     this.name = 'ApiError';
   }
