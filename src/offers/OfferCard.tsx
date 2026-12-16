@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
@@ -14,7 +15,12 @@ import { colors, radius, spacing, useLargeText } from '@/theme';
 
 import { depositTerm, loanBadges, offerTitle } from './labels';
 
-type OfferCardProps = { offer: Offer; shortName: string | null; onPress: () => void };
+type OfferCardProps = {
+  offer: Offer;
+  shortName: string | null;
+  onPress: () => void;
+  action?: ReactNode;
+};
 
 type Fact = { label: string; value: string };
 
@@ -31,7 +37,7 @@ function offerFacts(offer: Offer): Fact[] {
       ];
 }
 
-export function OfferCard({ offer, shortName, onPress }: OfferCardProps) {
+export function OfferCard({ offer, shortName, onPress, action }: OfferCardProps) {
   const largeText = useLargeText();
   const badges = [
     offer.rateType ? `${offer.rateType} камата` : null,
@@ -40,59 +46,62 @@ export function OfferCard({ offer, shortName, onPress }: OfferCardProps) {
   ].filter((label): label is string => label !== null);
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityHint="Отвора детали за понудата"
-      onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-      <View style={largeText ? styles.stackedHeader : styles.header}>
-        <View style={largeText ? styles.stackedNames : styles.names}>
-          <AppText variant="heading" color="navy">
-            {shortName ?? NO_DATA}
-          </AppText>
-          <AppText variant="caption" muted>
-            {offer.bankName ?? NO_DATA}
-          </AppText>
-          <AppText variant="label">{offerTitle(offer)}</AppText>
-        </View>
-        <View style={largeText ? null : styles.rate}>
-          <AppText variant="title" color="navy">
-            {formatRate(offer.nominalRate)}
-          </AppText>
-          <AppText variant="caption" muted>
-            номинална стапка
-          </AppText>
-        </View>
-      </View>
-      <View style={styles.facts}>
-        {offerFacts(offer).map(({ label, value }) => (
-          <View key={label} style={styles.fact}>
-            <AppText variant="caption" muted>
-              {label}
+    <View style={styles.card}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityHint="Отвора детали за понудата"
+        onPress={onPress}
+        style={({ pressed }) => [styles.body, pressed && styles.pressed]}>
+        <View style={largeText ? styles.stackedHeader : styles.header}>
+          <View style={largeText ? styles.stackedNames : styles.names}>
+            <AppText variant="heading" color="navy">
+              {shortName ?? NO_DATA}
             </AppText>
-            <AppText variant="bodyStrong">{value}</AppText>
+            <AppText variant="caption" muted>
+              {offer.bankName ?? NO_DATA}
+            </AppText>
+            <AppText variant="label">{offerTitle(offer)}</AppText>
           </View>
-        ))}
-      </View>
-      <View style={styles.badges}>
-        {badges.map((label) => (
-          <Badge key={label} label={label} />
-        ))}
-      </View>
-      <AppText variant="caption" muted>
-        Податоци од {formatDataDate(offer.timestamp)}
-      </AppText>
-    </Pressable>
+          <View style={largeText ? null : styles.rate}>
+            <AppText variant="title" color="navy">
+              {formatRate(offer.nominalRate)}
+            </AppText>
+            <AppText variant="caption" muted>
+              номинална стапка
+            </AppText>
+          </View>
+        </View>
+        <View style={styles.facts}>
+          {offerFacts(offer).map(({ label, value }) => (
+            <View key={label} style={styles.fact}>
+              <AppText variant="caption" muted>
+                {label}
+              </AppText>
+              <AppText variant="bodyStrong">{value}</AppText>
+            </View>
+          ))}
+        </View>
+        <View style={styles.badges}>
+          {badges.map((label) => (
+            <Badge key={label} label={label} />
+          ))}
+        </View>
+        <AppText variant="caption" muted>
+          Податоци од {formatDataDate(offer.timestamp)}
+        </AppText>
+      </Pressable>
+      {action}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    gap: spacing.md,
-    padding: spacing.lg,
+    paddingHorizontal: spacing.lg,
     borderRadius: radius.lg,
     backgroundColor: colors.bgLight,
   },
+  body: { gap: spacing.md, paddingVertical: spacing.lg },
   pressed: { opacity: 0.8 },
   header: { flexDirection: 'row', gap: spacing.md },
   stackedHeader: { gap: spacing.md },

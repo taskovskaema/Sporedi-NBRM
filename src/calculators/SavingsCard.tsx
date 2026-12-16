@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { CompareToggle } from '@/compare/CompareToggle';
 import { DetailRow } from '@/components/DetailRow';
 import { Notice } from '@/components/Notice';
 import { formatMoney, formatOfferAmount, NO_DATA } from '@/format/format';
@@ -18,7 +19,7 @@ export function SavingsCard({ result, shortName, onPress }: SavingsCardProps) {
   const { deposit, summary, isBelowMinimum } = result;
   return (
     <View style={{ gap: spacing.sm }}>
-      <OfferCard offer={deposit} shortName={shortName} onPress={onPress} />
+      <OfferCard offer={deposit} shortName={shortName} onPress={onPress} action={<CompareToggle offer={deposit} />} />
       {isBelowMinimum ? (
         <Notice
           message={`Износот е помал од минималниот износ за оваа понуда: ${formatOfferAmount(deposit.minAmount, deposit.currency)}`}

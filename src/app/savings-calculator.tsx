@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
 import { useCurrencies, useDepositDeadlines, useDeposits } from '@/api/hooks';
-import { calculateSavings, rankSavings } from '@/calculators/savings';
+import { calculateSavings, GROSS_LABEL, rankSavings } from '@/calculators/savings';
 import { SavingsCard } from '@/calculators/SavingsCard';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -16,9 +16,6 @@ import { formatMonths } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
 import { nameChoices } from '@/offers/filterChoices';
 import { useBankDirectory } from '@/offers/useBankDirectory';
-
-const GROSS_LABEL =
-  'Бруто износ, пред евентуален данок и надоместоци; точниот износ го пресметува банката.';
 
 export default function SavingsCalculatorScreen() {
   const router = useRouter();

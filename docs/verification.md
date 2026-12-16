@@ -61,3 +61,16 @@ Checked on the Android 16 emulator against the live API and the formulas.
 | Deposit 100.000 ден., 36 months, Халкбанк 3,50 % | 10.500,00 | 10.500,00 |
 | Amount below the offer minimum (deposit 96119) | warning, no result | warning |
 | Loan 61901 with single principal repayment | notice with the original sentence | notice |
+
+## Step 5 – Compare offers (16.12.2026)
+
+Three denar loans, 500.000 ден., 60 months, calculated independently from the live API rates.
+
+| Loan | Nominal % | Monthly | Total | Interest | App |
+|---|---|---|---|---|---|
+| 61867 Стопанска | 5,50 | 9.550,58 | 573.034,87 | 73.034,87 | same |
+| 61877 ТТК | 5,30 | 9.504,49 | 570.269,56 | 70.269,56 | same |
+| 61895 Комерцијална | 4,90 | 9.412,73 | 564.763,61 | 64.763,61 | same |
+
+Offers in different currencies show a notice, keep their own currency and no amount is marked as lowest.
+A fourth offer and a different product kind are refused with a message. The selection survives an app restart.

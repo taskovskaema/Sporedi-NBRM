@@ -13,6 +13,8 @@ export const typography = {
   heading: { fontFamily: fonts.semiBold, fontSize: 18, lineHeight: 26 },
   bodyStrong: { fontFamily: fonts.semiBold, fontSize: 15, lineHeight: 22 },
   body: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22 },
+  cellStrong: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 18 },
+  cell: { fontFamily: fonts.regular, fontSize: 13, lineHeight: 18 },
   label: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 18 },
   caption: { fontFamily: fonts.regular, fontSize: 12, lineHeight: 17 },
 } as const satisfies Record<string, TextStyle>;

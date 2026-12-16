@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { colors, radius, spacing } from '@/theme';
@@ -5,9 +6,9 @@ import { colors, radius, spacing } from '@/theme';
 import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
 
-type NoticeProps = { message: string; quotes?: readonly string[] };
+type NoticeProps = { message: string; quotes?: readonly string[]; children?: ReactNode };
 
-export function Notice({ message, quotes = [] }: NoticeProps) {
+export function Notice({ message, quotes = [], children }: NoticeProps) {
   return (
     <View style={styles.container} accessibilityLiveRegion="polite">
       <AppIcon name="warning" size={20} />
@@ -18,6 +19,7 @@ export function Notice({ message, quotes = [] }: NoticeProps) {
             „{quote}“
           </AppText>
         ))}
+        {children}
       </View>
     </View>
   );

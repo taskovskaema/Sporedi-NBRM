@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { useCompare } from '@/compare/CompareProvider';
 import { AppIcon, type IconName } from '@/components/AppIcon';
 import { colors, fonts, spacing } from '@/theme';
 
@@ -15,6 +16,8 @@ const tabs: readonly TabDefinition[] = [
 ];
 
 export default function TabLayout() {
+  const { selection } = useCompare();
+
   return (
     <Tabs
       screenOptions={{
@@ -34,6 +37,8 @@ export default function TabLayout() {
           name={name}
           options={{
             title,
+            tabBarBadge: name === 'compare' && selection.length > 0 ? selection.length : undefined,
+            tabBarBadgeStyle: styles.badge,
             headerShown: name !== 'index',
             tabBarIcon: ({ color, focused }) => (
               <View style={styles.iconBox}>
@@ -51,6 +56,7 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   bar: { backgroundColor: colors.white, borderTopColor: colors.border },
   label: { fontFamily: fonts.medium, fontSize: 11 },
+  badge: { backgroundColor: colors.gold, color: colors.navyDeep, fontFamily: fonts.semiBold },
   iconBox: { alignItems: 'center' },
   indicator: { position: 'absolute', top: -spacing.sm, width: spacing.xxl, height: spacing.xs / 2 },
   indicatorActive: { backgroundColor: colors.gold },

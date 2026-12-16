@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
+import { CompareToggle } from '@/compare/CompareToggle';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { DataStatus } from '@/components/DataStatus';
@@ -112,6 +113,7 @@ export function OfferList(props: OfferListProps) {
           offer={item}
           shortName={shortName(item.bankName)}
           onPress={() => openOffer(item)}
+          action={<CompareToggle offer={item} />}
         />
       )}
     />

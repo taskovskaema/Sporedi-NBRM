@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
+import { CompareToggle } from '@/compare/CompareToggle';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { DetailRow } from '@/components/DetailRow';
@@ -84,6 +85,8 @@ export function OfferDetail({ offer }: { offer: Offer }) {
           }
         />
       ) : null}
+
+      <CompareToggle offer={offer} />
 
       {offer.nominalRate === 0 ? (
         <AppText variant="caption" style={styles.notice}>
