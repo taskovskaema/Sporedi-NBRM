@@ -123,3 +123,18 @@ order match an independent distance calculation: 0,076 / 0,111 / 0,132 / 0,138 /
 Checked: permission denied, location unavailable, loading failure with retry, second launch from the cache,
 cluster zoom, marker details, list view, directions opening Google Maps.
 No coordinates are written in the source code; the first map view is calculated from the downloaded places.
+
+## Step 11 – Polish and robustness (16.12.2026)
+
+Audit of `src`, `app.json` and `app.config.ts` for bank names (compared with the names, short names and BIC codes
+from `/bank`), published rates and amounts, percentages, logging, comments and e-mail fields: nothing found outside tests.
+
+Checked on the Android 16 emulator:
+- airplane mode with a cold start after one launch: every screen opens with the stored data, and an offline
+  notice shows the time of the last update where the refresh failed;
+- first launch without a network: error message with retry, and the loan calculator still works with a rate typed
+  by hand (300.000, 5,5 %, 84 months = 4.311,01);
+- the offers refresh by themselves when the network is back and the app returns to the foreground;
+- system font size 200 %: home, more, exchange rates, education, reverse search, map, analysis and comparison. Only the
+  title "Обратно пребарување" is shortened with dots at that size;
+- buttons have labels for screen readers; unknown link and cold deep link with the back button.

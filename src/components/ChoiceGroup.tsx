@@ -23,6 +23,9 @@ export function ChoiceGroup<Value>({
   isSelected,
   onSelect,
 }: ChoiceGroupProps<Value>) {
+  if (choices.length === 0) {
+    return null;
+  }
   return (
     <View style={styles.group}>
       <Term variant="bodyStrong">{title}</Term>

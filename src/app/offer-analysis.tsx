@@ -8,6 +8,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { OfferPicker } from '@/offers/OfferPicker';
 
@@ -47,6 +48,7 @@ export default function OfferAnalysisScreen() {
 
   return (
     <Screen>
+      <OfflineNotice feed={feed} />
       {offer ? (
         <OfferAnalysis key={`${kind}-${offer.id}`} offer={offer} />
       ) : (

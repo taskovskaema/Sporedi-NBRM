@@ -8,8 +8,10 @@ import { LoanResult } from '@/calculators/LoanResult';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
+import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { SourceNote } from '@/components/SourceNote';
 import { parseAmount, parseMonths, parseRate } from '@/format/parseInput';
@@ -27,7 +29,8 @@ const rateSources: readonly { label: string; value: RateSource }[] = [
 
 export default function LoanCalculatorScreen() {
   const params = useLocalSearchParams<{ offerId?: string; amount?: string; months?: string }>();
-  const { data: loans = [] } = useLoans();
+  const feed = useLoans();
+  const { data: loans = [] } = feed;
   const { data: currencies = [] } = useCurrencies();
   const { shortName } = useBankDirectory();
   const [offerId, setOfferId] = useState(params.offerId ?? null);
@@ -62,8 +65,11 @@ export default function LoanCalculatorScreen() {
         onSelect={setRateSource}
       />
 
-      {usesOffer ? (
+      {usesOffer && feed.isPending ? <LoadingSkeleton /> : null}
+      {usesOffer && !feed.isPending && !feed.data ? <LoadError onRetry={feed.refetch} /> : null}
+      {usesOffer && feed.data ? (
         <>
+          <OfflineNotice feed={feed} />
           {offer ? (
             <OfferCard
               offer={offer}
@@ -78,7 +84,8 @@ export default function LoanCalculatorScreen() {
             onPress={() => setPickerVisible(true)}
           />
         </>
-      ) : (
+      ) : null}
+      {usesOffer ? null : (
         <>
           <NumberField
             label="Годишна номинална стапка"

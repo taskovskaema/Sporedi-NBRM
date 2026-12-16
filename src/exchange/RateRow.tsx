@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { formatNumber } from '@/format/format';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, useLargeText } from '@/theme';
 
 import type { ExchangeRate } from './types';
 
@@ -10,6 +10,7 @@ const RATE_DECIMALS = 4;
 
 export function RateRow({ rate }: { rate: ExchangeRate }) {
   const { code, name, country, units, middleRate } = rate;
+  const largeText = useLargeText();
   return (
     <View accessible style={styles.row}>
       <AppText variant="bodyStrong" color="navy" style={styles.code}>
@@ -23,7 +24,7 @@ export function RateRow({ rate }: { rate: ExchangeRate }) {
           </AppText>
         ) : null}
       </View>
-      <View style={styles.value}>
+      <View style={[styles.value, largeText && styles.wideValue]}>
         <AppText variant="bodyStrong">{formatNumber(middleRate, RATE_DECIMALS)} ден.</AppText>
         <AppText variant="caption" muted>
           за {units} {code}
@@ -46,4 +47,5 @@ const styles = StyleSheet.create({
   code: { minWidth: 44 },
   names: { flexGrow: 1, flexShrink: 1 },
   value: { alignItems: 'flex-end' },
+  wideValue: { flexBasis: '100%' },
 });

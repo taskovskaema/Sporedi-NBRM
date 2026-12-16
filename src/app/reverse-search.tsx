@@ -9,6 +9,7 @@ import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { NumberField } from '@/components/NumberField';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { SourceNote } from '@/components/SourceNote';
 import { formatMonths } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
@@ -23,7 +24,8 @@ const toAmountParam = (value: number) => value.toFixed(2).replace('.', ',');
 export default function ReverseSearchScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { data: loans, isPending, refetch } = useLoans();
+  const feed = useLoans();
+  const { data: loans, isPending, refetch } = feed;
   const { data: currencies = [] } = useCurrencies();
   const { data: loanTypes } = useLoanTypes();
   const { data: deadlines = [] } = useLoanDeadlines();
@@ -44,6 +46,7 @@ export default function ReverseSearchScreen() {
 
   const header = (
     <View style={styles.form}>
+      <OfflineNotice feed={feed} />
       <AppText>
         Внесете месечна рата што можете да ја плаќате и погледнете до кој износ на кредит води таа.
       </AppText>

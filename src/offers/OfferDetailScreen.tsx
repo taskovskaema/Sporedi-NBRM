@@ -1,20 +1,21 @@
 import type { Offer } from '@/api/types';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 
 import { OfferDetail } from './OfferDetail';
 
 type OfferDetailScreenProps = {
   id: string;
-  feed: { data?: readonly Offer[]; isPending: boolean; refetch: () => unknown };
+  feed: { data?: readonly Offer[]; isPending: boolean; isError: boolean; dataUpdatedAt: number; refetch: () => unknown };
 };
 
 export function OfferDetailScreen({ id, feed }: OfferDetailScreenProps) {
   const offer = feed.data?.find((item) => String(item.id) === id);
 
   if (offer) {
-    return <OfferDetail offer={offer} />;
+    return <OfferDetail offer={offer} status={<OfflineNotice feed={feed} />} />;
   }
   return (
     <Screen>

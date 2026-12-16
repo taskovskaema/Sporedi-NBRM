@@ -10,6 +10,7 @@ import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { NumberField } from '@/components/NumberField';
+import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { SourceNote } from '@/components/SourceNote';
 import { formatMonths } from '@/format/format';
@@ -20,7 +21,8 @@ import { useBankDirectory } from '@/offers/useBankDirectory';
 export default function SavingsCalculatorScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ offerId?: string }>();
-  const { data: deposits, isPending, refetch } = useDeposits();
+  const feed = useDeposits();
+  const { data: deposits, isPending, refetch } = feed;
   const { data: currencies = [] } = useCurrencies();
   const { data: deadlines = [] } = useDepositDeadlines();
   const { shortName } = useBankDirectory();
@@ -41,6 +43,7 @@ export default function SavingsCalculatorScreen() {
 
   return (
     <Screen>
+      <OfflineNotice feed={feed} />
       <NumberField
         label="Износ за штедење"
         value={amountText}

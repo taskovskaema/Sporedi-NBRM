@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
@@ -51,7 +52,9 @@ function detailLines(offer: Offer): DetailLine[] {
   ];
 }
 
-export function OfferDetail({ offer }: { offer: Offer }) {
+type OfferDetailProps = { offer: Offer; status: ReactNode };
+
+export function OfferDetail({ offer, status }: OfferDetailProps) {
   const router = useRouter();
   const { findBank } = useBankDirectory();
   const canCalculate = offer.kind === 'loan' || !offer.isSightDeposit;
@@ -60,6 +63,7 @@ export function OfferDetail({ offer }: { offer: Offer }) {
 
   return (
     <Screen>
+      {status}
       <View style={styles.hero}>
         <AppText variant="label" color="white">
           {offer.bankName ?? NO_DATA}

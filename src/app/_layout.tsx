@@ -13,6 +13,8 @@ import { CompareProvider } from '@/compare/CompareProvider';
 import { GlossaryProvider } from '@/glossary/GlossaryProvider';
 import { colors, fonts } from '@/theme';
 
+export { ErrorScreen as ErrorBoundary } from '@/components/ErrorScreen';
+
 export const unstable_settings = { anchor: '(tabs)' };
 
 SplashScreen.preventAutoHideAsync();
@@ -46,7 +48,7 @@ export default function RootLayout() {
           <Stack
             screenOptions={{
               headerTintColor: colors.navy,
-              headerTitleStyle: { fontFamily: fonts.semiBold, color: colors.text },
+              headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 17, color: colors.text },
               headerStyle: { backgroundColor: colors.white },
               headerShadowVisible: false,
               headerBackButtonDisplayMode: 'minimal',
