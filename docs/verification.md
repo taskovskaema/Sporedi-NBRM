@@ -82,3 +82,14 @@ Opened on the emulator and read against the original `additionalData`: 61869, 61
 show "Нема наведени информации". An automated test repeats the literal-text rule for all saved offers.
 The period bar is shown only when exactly one fixed period is stated. Offers with several possible periods
 (for example 61952) show the rate type and the quotes instead.
+
+## Step 7 – Reverse loan search (16.12.2026)
+
+Input 5.000 ден. per month, 84 months, МКД: 81 offers, sorted by the possible amount.
+
+| Case | Result |
+|---|---|
+| Loan 61867, 5,50 % | 347.946,08 ден. |
+| 347.946,08 ден. back in the loan calculator | 5.000,00 ден. per month |
+| First result АЛТА 1,00 %: 405.474,00 ден. opened in the calculator | 5.000,00 ден. per month |
+| Loan 61866 with maximum 300.000 ден. | capped at 300.000, total 362.125,07 ден. |
