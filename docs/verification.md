@@ -319,3 +319,41 @@ Checked on the Android 16 emulator at 720x1280 with font scale 1.5:
 - sorting by СКТ ascending gives АЛТА 0,28 %, УНИ 1,70 %, Стопанска 7,11 %, then the deposit, which has no СКТ;
 - the heart removes an offer (count 3), and tapping a card opens the offer detail;
 - with nothing saved, the screen shows "Немате зачувани понуди" and the hint about the heart.
+
+## Change 11 – Saved comparisons + export (17.12.2026)
+
+Libraries, installed with `npx expo install` for SDK 58: expo-print ~58.0.9, expo-sharing ~58.0.24 (config plugin added to
+`app.json`), expo-file-system ~58.0.18 (its `legacy` entry, for StorageAccessFramework). SheetJS 0.20.3 from the
+official source `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (not the outdated npm `xlsx`). `npm audit`: 22
+moderate, 0 high, 0 critical; none in the new libraries. The lockfile of the previous commit gives the same 22: jest
+tooling (`babel-plugin-istanbul`, `test-exclude`, `glob`, `minimatch`) and `minimatch` under `@expo/fingerprint`.
+
+A saved comparison (`sporedi.comparisons.v1`, on the device only) keeps the full offers as they were shown, the time
+of saving and a name. Opening it builds the rows again from the current `/loan` or `/deposit` data. A value that is
+different from the saved one is marked "Променето од зачувувањето" and shows the current value with its data date next
+to the saved value with the time of saving. The "Датум на податоците" row is not marked, because NBRM refreshes it every
+day. An offer missing from the current data is named in a notice, and its cells show only the saved value, labelled as
+saved.
+
+Export (from the compare screen and from a saved comparison): the same table in all formats, one row per field and one
+column per offer, with the title, the export time, the save time for saved comparisons, the data date row, the source
+"Извор: sporedi.nbrm.mk, Народна банка на Република Северна Македонија" and the note that the bank's final offer may
+differ. PDF from HTML with expo-print, with the NBRM colours as a header band (no logo); XLSX with SheetJS; CSV in
+UTF-8 with BOM. "Сподели или зачувај" opens the system share sheet; on Android "Зачувај во папка" writes into a folder
+the user picks (Storage Access Framework). Android does not allow the Download folder itself, so the hint asks for a
+folder inside it.
+
+Unit tests (`__tests__/comparisons.test.ts`, real fixtures): save rules (2–3 offers, one kind), add, rename, delete and
+the storage round trip, change detection, an offer that is no longer published, and that the table, CSV, XLSX (read
+back with SheetJS) and the PDF page contain exactly the compared values, source and note.
+
+Checked on the Android 16 emulator in Expo Go, comparing Штедилница Можности and ТТК Банка (term deposits, МКД):
+- "Зачувај споредба" saved it; "Извези" → PDF opened the share sheet with the PDF.
+- "Зачувај во папка" saved PDF, XLSX and CSV into Download/Sporedi. The PDF opened on the emulator in the system viewer
+  with correct Cyrillic. The XLSX (read back with SheetJS) and the CSV have the same rows. There is no spreadsheet app on
+  the emulator.
+- The values match sporedi.nbrm.mk (deposits, 25 месеци, 17.12.2026): Можности 1.000,00 МКД, 25, Фиксна, 4.00%; ТТК
+  3.000,00 МКД, 25, Фиксна, 3.90%.
+- In "Зачувани споредби", rename, open (all values unchanged), CSV export from the saved comparison (includes "Зачувано
+  на 17.12.2026 19:28") and delete with confirmation all work.
+- After force-stopping and reopening Expo Go, the saved comparison and the saved offer were still there.

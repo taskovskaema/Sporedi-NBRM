@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { ApiProvider } from '@/api/ApiProvider';
 import { CompareProvider } from '@/compare/CompareProvider';
+import { ComparisonsProvider } from '@/comparisons/ComparisonsProvider';
 import { GlossaryProvider } from '@/glossary/GlossaryProvider';
 import { SavedProvider } from '@/saved/SavedProvider';
 import { restoreLanguage, useTexts } from '@/i18n/language';
@@ -53,30 +54,34 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <CompareProvider>
         <SavedProvider>
-          <GlossaryProvider>
-            <Stack
-              screenOptions={{
-                headerTintColor: colors.navy,
-                headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 17, color: colors.text },
-                headerStyle: { backgroundColor: colors.white },
-                headerShadowVisible: false,
-                headerBackButtonDisplayMode: 'minimal',
-                contentStyle: { backgroundColor: colors.white },
-              }}>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.home }} />
-              <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer }} />
-              <Stack.Screen name="deposit/[id]" options={{ title: t.depositOffer }} />
-              <Stack.Screen name="budget" options={{ title: t.myBudget }} />
-              <Stack.Screen name="loan-calculator" options={{ title: t.loanCalculator }} />
-              <Stack.Screen name="savings-calculator" options={{ title: t.savings }} />
-              <Stack.Screen name="offer-analysis" options={{ title: t.offerAnalysis }} />
-              <Stack.Screen name="reverse-search" options={{ title: t.reverseSearch }} />
-              <Stack.Screen name="exchange-rates" options={{ title: t.exchangeRates }} />
-              <Stack.Screen name="map" options={{ title: t.map }} />
-              <Stack.Screen name="saved-offers" options={{ title: t.savedOffers }} />
-              <Stack.Screen name="education" options={{ title: t.education }} />
-            </Stack>
-          </GlossaryProvider>
+          <ComparisonsProvider>
+            <GlossaryProvider>
+              <Stack
+                screenOptions={{
+                  headerTintColor: colors.navy,
+                  headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 17, color: colors.text },
+                  headerStyle: { backgroundColor: colors.white },
+                  headerShadowVisible: false,
+                  headerBackButtonDisplayMode: 'minimal',
+                  contentStyle: { backgroundColor: colors.white },
+                }}>
+                <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.home }} />
+                <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer }} />
+                <Stack.Screen name="deposit/[id]" options={{ title: t.depositOffer }} />
+                <Stack.Screen name="budget" options={{ title: t.myBudget }} />
+                <Stack.Screen name="loan-calculator" options={{ title: t.loanCalculator }} />
+                <Stack.Screen name="savings-calculator" options={{ title: t.savings }} />
+                <Stack.Screen name="offer-analysis" options={{ title: t.offerAnalysis }} />
+                <Stack.Screen name="reverse-search" options={{ title: t.reverseSearch }} />
+                <Stack.Screen name="exchange-rates" options={{ title: t.exchangeRates }} />
+                <Stack.Screen name="map" options={{ title: t.map }} />
+                <Stack.Screen name="saved-offers" options={{ title: t.savedOffers }} />
+                <Stack.Screen name="saved-comparisons" options={{ title: t.savedComparisons }} />
+                <Stack.Screen name="saved-comparison/[id]" options={{ title: t.savedComparisons }} />
+                <Stack.Screen name="education" options={{ title: t.education }} />
+              </Stack>
+            </GlossaryProvider>
+          </ComparisonsProvider>
         </SavedProvider>
       </CompareProvider>
     </ApiProvider>

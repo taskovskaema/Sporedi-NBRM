@@ -334,6 +334,47 @@ export const mk = {
   clearBudget: 'Избриши го буџетот',
   clearBudgetHelp: 'Приходите и сите внесени трошоци ќе се избришат од уредот.',
   budgetSource: (source: string) => `Планирање на буџетот: ${source}`,
+  savedComparisons: 'Зачувани споредби',
+  saveComparison: 'Зачувај споредба',
+  comparisonSavedNotice: 'Споредбата е зачувана во „Зачувани споредби“.',
+  noSavedComparisons: 'Немате зачувани споредби',
+  savedComparisonsHelp:
+    'Кога споредувате 2 или 3 понуди, допрете „Зачувај споредба“. Споредбите се чуваат само на овој уред.',
+  comparisonSavedAt: (time: string) => `Зачувано на ${time}`,
+  openIt: 'Отвори',
+  renameIt: 'Преименувај',
+  deleteIt: 'Избриши',
+  deleteComparisonQuestion: (name: string) => `Да се избрише споредбата „${name}“?`,
+  comparisonName: 'Име на споредбата',
+  saveName: 'Зачувај',
+  comparisonNotFound: 'Споредбата не е пронајдена.',
+  changedSinceSaved: 'Променето од зачувувањето',
+  changedRowsCount: (count: number) =>
+    count === 1 ? '1 податок е променет од зачувувањето.' : `${count} податоци се променети од зачувувањето.`,
+  noChangesSinceSaved: 'Ниеден податок не е променет од зачувувањето.',
+  changedValue: (current: string, currentDate: string, savedDate: string, saved: string) =>
+    `${current} (податоци од ${currentDate}); зачувано на ${savedDate}: ${saved}`,
+  savedValueOnly: (savedDate: string, saved: string) => `Нема во тековните податоци; зачувано на ${savedDate}: ${saved}`,
+  savedComparisonDataNote:
+    'Прикажани се тековните податоци. Каде нешто е променето, до нив е и вредноста од денот на зачувување.',
+  exportComparison: 'Извези',
+  exportTitle: 'Извези ја споредбата',
+  exportFormat: 'Формат',
+  formatPdf: 'PDF',
+  formatXlsx: 'Excel (.xlsx)',
+  formatCsv: 'CSV',
+  shareFile: 'Сподели или зачувај',
+  saveToFolder: 'Зачувај во папка',
+  saveToFolderHint:
+    'Изберете папка на телефонот. Android не дозволува зачувување директно во „Download“, но дозволува во папка во него.',
+  exportedAt: (time: string) => `Извезено на ${time}`,
+  exportField: 'Податок',
+  exportSource: 'Извор: sporedi.nbrm.mk, Народна банка на Република Северна Македонија',
+  exportNote: 'Конечната понуда на банката може да се разликува од прикажаните податоци.',
+  exportAppTitle: 'Споредба на кредити и депозити за физички лица',
+  exportFailed: 'Датотеката не може да се направи. Обидете се повторно.',
+  fileSavedToFolder: (name: string) => `Датотеката „${name}“ е зачувана.`,
+  exporting: 'Се подготвува датотеката…',
 };
 
 export type Texts = typeof mk;

@@ -51,6 +51,10 @@ const symbols = {
   heartFilled: { ios: 'heart.fill', android: 'favorite', web: 'favorite' },
   chevronLeft: { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' },
   checkmark: { ios: 'checkmark', android: 'check', web: 'check' },
+  share: { ios: 'square.and.arrow.up', android: 'share', web: 'share' },
+  download: { ios: 'arrow.down.to.line', android: 'download', web: 'download' },
+  bookmark: { ios: 'bookmark', android: 'bookmark_border', web: 'bookmark_border' },
+  edit: { ios: 'pencil', android: 'edit', web: 'edit' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof symbols;

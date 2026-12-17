@@ -20,6 +20,15 @@ import { CompareSlots, type SlotView } from '@/compare/CompareSlots';
 import { KindTabs } from '@/compare/KindTabs';
 import { OfferPickerSheet } from '@/compare/OfferPickerSheet';
 import { resolveCompared, slotConflict, slotCount } from '@/compare/selection';
+import {
+  canSaveComparison,
+  createComparison,
+  defaultComparisonName,
+  liveView,
+} from '@/comparisons/comparisons';
+import { useComparisons } from '@/comparisons/ComparisonsProvider';
+import { ExportSheet } from '@/comparisons/ExportSheet';
+import { buildExportTable } from '@/comparisons/exportTable';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -56,6 +65,9 @@ export default function CompareScreen() {
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   const [amountText, setAmountText] = useState('');
   const [monthsText, setMonthsText] = useState('');
+  const { add: addComparison } = useComparisons();
+  const [savedNotice, setSavedNotice] = useState<{ id: string; offerKey: string } | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const kind = selection[0]?.kind ?? chosenKind;
   const feed = kind === 'loan' ? loanFeed : depositFeed;
@@ -75,6 +87,7 @@ export default function CompareScreen() {
 
   const resolved = feed.data ? resolveCompared<Offer>(selection, feed.data) : null;
   const offers = resolved?.map(({ offer }) => offer).filter((offer) => offer !== null) ?? [];
+  const offerKey = offers.map(({ kind: offerKind, id }) => `${offerKind}-${id}`).join(',');
   const slots: SlotView[] = Array.from({ length: slotCount(selection.length) }, (_, index) => {
     const item = resolved?.[index];
     const entry = selection[index];
@@ -178,6 +191,49 @@ export default function CompareScreen() {
               onOpen={openOffer}
             />
           )}
+          {canSaveComparison(offers) ? (
+            <>
+              <Button
+                title={t.saveComparison}
+                icon="bookmark"
+                onPress={() => {
+                  const comparison = createComparison(offers, t);
+                  if (comparison) {
+                    addComparison(comparison);
+                    setSavedNotice({ id: comparison.id, offerKey });
+                  }
+                }}
+              />
+              {savedNotice !== null && savedNotice.offerKey === offerKey ? (
+                <Notice message={t.comparisonSavedNotice}>
+                  <Button
+                    title={t.savedComparisons}
+                    variant="secondary"
+                    onPress={() =>
+                      router.push({ pathname: '/saved-comparison/[id]', params: { id: savedNotice.id } })
+                    }
+                  />
+                </Notice>
+              ) : null}
+              <Button
+                title={t.exportComparison}
+                icon="share"
+                variant="secondary"
+                onPress={() => setExporting(true)}
+              />
+              <ExportSheet
+                visible={exporting}
+                table={() =>
+                  buildExportTable(
+                    liveView(offers, t),
+                    defaultComparisonName(offers, t),
+                    t,
+                  )
+                }
+                onClose={() => setExporting(false)}
+              />
+            </>
+          ) : null}
           {selection.length > 0 ? (
             <Button title={t.clearComparison} variant="secondary" onPress={clear} />
           ) : null}
