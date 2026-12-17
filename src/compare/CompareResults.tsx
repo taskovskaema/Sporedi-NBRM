@@ -30,7 +30,7 @@ export function CompareHeadline({ row, offers, names, onOpen }: HeadlineProps) {
             accessibilityRole="button"
             accessibilityLabel={`${names[index] ?? ''}: ${row.cells[index]?.text ?? t.noData}. ${t.openBankDetails(offer.bankName ?? t.noData)}`}
             onPress={() => onOpen(offer)}
-            style={styles.column}>
+            style={styles.headlineColumn}>
             <AppText variant="caption" color="link" style={styles.centered}>
               {names[index]}
             </AppText>
@@ -121,6 +121,7 @@ const styles = StyleSheet.create({
   },
   columns: { flexDirection: 'row', gap: spacing.md },
   column: { flex: 1, gap: 2 },
+  headlineColumn: { flex: 1, gap: 2, justifyContent: 'space-between' },
   centered: { textAlign: 'center' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 },
   grow: { flex: 1 },

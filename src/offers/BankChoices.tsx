@@ -14,7 +14,7 @@ export function BankChoices({ selected, onChange }: BankChoicesProps) {
       hint={t.institutionHint}
       choices={banks
         .filter(({ isActive }) => isActive)
-        .map(({ name, shortName }) => ({ label: shortName, value: name }))}
+        .map(({ name }) => ({ label: name, value: name }))}
       isSelected={(name) => selected.includes(name)}
       onSelect={(name) =>
         onChange(

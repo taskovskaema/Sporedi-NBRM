@@ -282,3 +282,19 @@ Checked on the Android 16 emulator (Expo Go), with the same card in every place:
 - 720x1280 screen: the three values stay in one row. Font scale 1.5: the values stack under each other and the heart
   can still be tapped.
 - After force-stopping and reopening Expo Go, the saved loan still shows the filled heart.
+
+## Change 9 – Full bank names in filters (17.12.2026)
+
+Places that showed the short bank name (`shortName` from `/bank`) as text, all changed to the full name:
+- loan and deposit filters, "Финансиска институција" chips (`src/offers/BankChoices.tsx`), now `description` from `/bank`;
+- compare slots under the logo (`src/compare/CompareSlots.tsx`);
+- compare headline and row columns, and the rate-change notices under the calculator (`src/app/(tabs)/compare.tsx`).
+
+Offers from `/loan` and `/deposit` carry no bankId; their `bankDescription` is the same full name as `description` from
+`/bank` for all 14 institutions, so the offer's own value is shown. Short names are still used inside the logo fallback
+circle and for matching search text and map places; they are not shown as labels anywhere else. The compare bank
+picker, offer cards, offer detail and the map filter already showed full names.
+
+Checked on the Android 16 emulator at 720x1280 with font scale 1.5: the filter chips wrap long names onto two lines; the
+compare slots switch to one row per offer when they would be narrower than 130 dp or at large text, so names are not
+broken inside words; the headline values stay on one line under names of different length.

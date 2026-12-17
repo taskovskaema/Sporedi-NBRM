@@ -29,6 +29,7 @@ export function Chip({ label, selected, onPress, accessibilityLabel }: ChipProps
 
 const styles = StyleSheet.create({
   chip: {
+    maxWidth: '100%',
     minHeight: 40,
     justifyContent: 'center',
     paddingHorizontal: spacing.md,

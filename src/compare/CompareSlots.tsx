@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
 import { AppIcon } from '@/components/AppIcon';
@@ -23,24 +23,37 @@ type CompareSlotsProps = {
 };
 
 const CIRCLE = 76;
+const MIN_SLOT_WIDTH = 130;
+const LARGE_TEXT_SCALE = 1.3;
 
 export function CompareSlots({ slots, onPick, onRemove }: CompareSlotsProps) {
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = fontScale >= LARGE_TEXT_SCALE || width / slots.length < MIN_SLOT_WIDTH;
   return (
-    <View style={styles.row}>
+    <View style={stacked ? styles.column : styles.row}>
       {slots.map((slot, index) => (
         <Fragment key={index}>
-          {index > 0 ? <Versus /> : null}
-          <Slot slot={slot} position={index + 1} onPick={() => onPick(index)} onRemove={() => onRemove(index)} />
+          {index > 0 ? <Versus stacked={stacked} /> : null}
+          <Slot
+            slot={slot}
+            position={index + 1}
+            stacked={stacked}
+            onPick={() => onPick(index)}
+            onRemove={() => onRemove(index)}
+          />
         </Fragment>
       ))}
     </View>
   );
 }
 
-function Versus() {
+function Versus({ stacked }: { stacked: boolean }) {
   const t = useTexts();
   return (
-    <View style={styles.versus} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View
+      style={stacked ? styles.versusStacked : styles.versus}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants">
       <AppText variant="caption" muted>
         {t.versus}
       </AppText>
@@ -51,17 +64,18 @@ function Versus() {
 type SlotProps = {
   slot: SlotView;
   position: number;
+  stacked: boolean;
   onPick: () => void;
   onRemove: () => void;
 };
 
-function Slot({ slot, position, onPick, onRemove }: SlotProps) {
+function Slot({ slot, position, stacked, onPick, onRemove }: SlotProps) {
   const t = useTexts();
   const { findBank } = useBankDirectory();
 
   if (slot.state === 'empty') {
     return (
-      <View style={styles.slot}>
+      <View style={stacked ? styles.slotStacked : styles.slot}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t.chooseOfferSlot(position)}
@@ -71,7 +85,7 @@ function Slot({ slot, position, onPick, onRemove }: SlotProps) {
         </Pressable>
         <AppText
           variant="bodyStrong"
-          style={styles.centered}
+          style={stacked ? styles.grow : styles.centered}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants">
           {t.chooseOffer}
@@ -82,11 +96,11 @@ function Slot({ slot, position, onPick, onRemove }: SlotProps) {
 
   const bankName = slot.state === 'offer' ? slot.offer.bankName : slot.bankName;
   const bank = findBank(bankName);
-  const name = bank?.shortName ?? bankName ?? t.noData;
+  const name = bankName ?? t.noData;
   const description = slot.state === 'offer' ? cardTitle(slot.offer, t) : t.savedOfferGone;
 
   return (
-    <View style={styles.slot}>
+    <View style={stacked ? styles.slotStacked : styles.slot}>
       <View style={styles.circleWrap}>
         <Pressable
           accessibilityRole="button"
@@ -95,7 +109,7 @@ function Slot({ slot, position, onPick, onRemove }: SlotProps) {
           onPress={onPick}
           style={({ pressed }) => pressed && styles.pressed}>
           {slot.state === 'offer' ? (
-            <BankLogo bankId={bank?.id} fallbackName={name} size="slot" />
+            <BankLogo bankId={bank?.id} fallbackName={bank?.shortName ?? name} size="slot" />
           ) : (
             <View style={[styles.circle, styles.gone]}>
               <AppIcon name="warning" size={28} />
@@ -111,29 +125,37 @@ function Slot({ slot, position, onPick, onRemove }: SlotProps) {
           <AppIcon name="close" size={16} />
         </Pressable>
       </View>
-      <AppText variant="bodyStrong" style={styles.centered}>
-        {name}
-      </AppText>
-      <AppText variant="caption" muted style={styles.centered}>
-        {breakAfterHyphens(description)}
-      </AppText>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={`${t.changeSlot}: ${name}`}
-        onPress={onPick}
-        hitSlop={spacing.sm}>
-        <AppText variant="label" color="link">
-          {t.changeSlot}
+      <View style={stacked ? styles.textStacked : styles.text}>
+        <AppText variant="bodyStrong" style={stacked ? null : styles.centered}>
+          {name}
         </AppText>
-      </Pressable>
+        <AppText variant="caption" muted style={stacked ? null : styles.centered}>
+          {breakAfterHyphens(description)}
+        </AppText>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${t.changeSlot}: ${name}`}
+          onPress={onPick}
+          hitSlop={spacing.sm}>
+          <AppText variant="label" color="link">
+            {t.changeSlot}
+          </AppText>
+        </Pressable>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: spacing.md },
+  column: { gap: spacing.xs, paddingVertical: spacing.md },
   versus: { height: CIRCLE, justifyContent: 'center', paddingHorizontal: spacing.xs },
+  versusStacked: { width: CIRCLE, alignItems: 'center' },
   slot: { flex: 1, alignItems: 'center', gap: spacing.xs, minWidth: 0 },
+  slotStacked: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  text: { alignSelf: 'stretch', alignItems: 'center', gap: spacing.xs },
+  textStacked: { flex: 1, alignItems: 'flex-start', gap: spacing.xs },
+  grow: { flex: 1 },
   circleWrap: { width: CIRCLE, height: CIRCLE, marginBottom: spacing.xs },
   circle: {
     width: CIRCLE,

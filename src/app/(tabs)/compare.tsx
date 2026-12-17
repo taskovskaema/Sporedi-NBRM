@@ -32,7 +32,6 @@ import { SourceNote } from '@/components/SourceNote';
 import { parseAmount, parseMonths } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
-import { useBankDirectory } from '@/offers/useBankDirectory';
 import { savedBankName, savedOfKind } from '@/saved/saved';
 import { useSaved } from '@/saved/SavedProvider';
 import { colors, radius, spacing } from '@/theme';
@@ -47,7 +46,6 @@ export default function CompareScreen() {
   const router = useRouter();
   const { selection, fill, remove, clear } = useCompare();
   const { saved } = useSaved();
-  const { shortName } = useBankDirectory();
   const loanFeed = useLoans();
   const depositFeed = useDeposits();
   const { data: loanTypes } = useLoanTypes();
@@ -170,7 +168,7 @@ export default function CompareScreen() {
           ) : (
             <Results
               offers={offers}
-              names={offers.map(({ bankName }) => shortName(bankName) ?? t.noData)}
+              names={offers.map(({ bankName }) => bankName ?? t.noData)}
               onlyDifferences={onlyDifferences}
               onOnlyDifferences={setOnlyDifferences}
               amountText={amountText}
@@ -235,7 +233,6 @@ type ResultsProps = {
 function Results(props: ResultsProps) {
   const { offers, names, onlyDifferences, amountText, monthsText } = props;
   const t = useTexts();
-  const { shortName } = useBankDirectory();
   const comparesLoans = offers[0]?.kind === 'loan';
   const loans = offers.filter(isLoan);
   const deposits = offers.filter(isDeposit);
@@ -293,7 +290,7 @@ function Results(props: ResultsProps) {
       {notices.map(({ loan, message, quotes }) => (
         <Notice
           key={`${loan.id}-${message}`}
-          message={`${shortName(loan.bankName) ?? ''}: ${message}`}
+          message={`${loan.bankName ?? t.noData}: ${message}`}
           quotes={quotes}
         />
       ))}
