@@ -231,3 +231,31 @@ circle with its short name: its server blocked the image request, and the logo i
 Checked on the Android 16 emulator: loans, deposits, savings calculator and reverse search show the new card; tapping
 the card opens the detail; "Додај во споредба" adds and removes as before. On a 720x1280 screen the values wrap to two
 rows; at font scale 1.5 the logo moves above the values and nothing is cut off.
+
+## Change 7 – Compare screen redesign + saved offers (17.12.2026)
+
+The offers compared in the app, checked with POST `/loan` and `/deposit` (body `{}`) and on sporedi.nbrm.mk with
+the same filters, on 17.12.2026:
+
+| Offer | API | sporedi.nbrm.mk | App |
+|---|---|---|---|
+| Стопанска, Потрошувачки-ненаменски, loan 62197 | Комбинирана, МКД, 1500000, 120 m, 5.5, totalCostRate 7.11 | Комбинирана, МКД, 120 месеци, Не: 1.500.000,00, 120, 5.5%, 7.11% | 5,50 %, СКТ 7,11 %, 1.500.000 ден., 120 месеци |
+| Стопанска, Потрошувачки-ненаменски, loan 62196 | Комбинирана, МКД, 300000, 84 m, 5.5, totalCostRate 7.7 | Комбинирана, МКД, 84 месеци, Не: 300.000,00, 84, 5.5%, 7.7% | 5,50 %, СКТ 7,70 %, 300.000 ден., 84 месеци |
+| ТТК, Потрошувачки-ненаменски, loan 62207 | Фиксна, МКД, 1500000, 95 m, 5.3, totalCostRate 5.52 | Фиксна, МКД, 95 месеци, Не: 1.500.000,00, 95, 5.3%, 5.52% | 5,30 %, СКТ 5,52 %, 1.500.000 ден., 95 месеци |
+| Штедилница Можности, deposit 120294 | Фиксна, МКД, 1000, 25 m, 4 | Фиксна, МКД, 25 месеци: 1.000,00, 25, 4.00% | 4,00 %, 25 месеци, 1.000 ден. |
+| ТТК, deposit 120235 | Фиксна, МКД, 3000, 25 m, 3.9 | Фиксна, МКД, 25 месеци: 3.000,00, 25, 3.90% | 3,90 %, 25 месеци, 3.000 ден. |
+
+All rows on the website show "Ажурирано на 17.12.2026 10:00:18", the same as `timestamp`.
+
+Checked on the Android 16 emulator (Expo Go):
+- The bank sheet lists logos and offer counts for the chosen category, and the search box filters the banks.
+- An offer that is already in another slot is disabled ("Веќе избрана").
+- Two slots, then a third, fill and compare. "Само разлики" hides identical rows; × empties a slot.
+- Switching between loans and deposits with offers chosen asks before starting a new comparison.
+- "Зачувани понуди" in the dropdown shows the count and opens the saved list directly. With no saved offers of that kind
+  it shows "Немате зачувани понуди" instead of the sheet.
+- A deposit was saved from a list card. Expo Go was force-stopped and opened again: the heart was still on and the
+  dropdown showed "Зачувани понуди, 1".
+
+Saved offers are stored only on the device (AsyncStorage key `sporedi.saved.v1`). An offer that is no longer in the
+live data is shown as no longer available, with a button to remove it, instead of its old numbers.

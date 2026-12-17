@@ -22,6 +22,9 @@ const textRow = (label: string, texts: readonly string[]): CompareRow => ({
   cells: texts.map((text) => ({ text, isLowest: false })),
 });
 
+export const differs = ({ cells }: CompareRow): boolean =>
+  new Set(cells.map(({ text }) => text)).size > 1;
+
 export function lowestFlags(values: readonly (number | null)[]): boolean[] {
   const known = values.filter((value) => value !== null);
   const lowest = Math.min(...known);

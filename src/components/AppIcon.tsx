@@ -47,6 +47,10 @@ const symbols = {
   checked: { ios: 'checkmark.square.fill', android: 'check_box', web: 'check_box' },
   unchecked: { ios: 'square', android: 'check_box_outline_blank', web: 'check_box_outline_blank' },
   warning: { ios: 'exclamationmark.circle', android: 'error', web: 'error' },
+  heart: { ios: 'heart', android: 'favorite_border', web: 'favorite_border' },
+  heartFilled: { ios: 'heart.fill', android: 'favorite', web: 'favorite' },
+  chevronLeft: { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' },
+  checkmark: { ios: 'checkmark', android: 'check', web: 'check' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof symbols;

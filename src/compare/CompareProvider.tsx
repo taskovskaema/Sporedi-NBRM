@@ -6,6 +6,7 @@ import type { Offer } from '@/api/types';
 import { useTexts } from '@/i18n/language';
 
 import {
+  fillSlot,
   isCompared,
   MAX_COMPARED,
   parseSelection,
@@ -20,6 +21,7 @@ type CompareContextValue = {
   selection: readonly ComparedOffer[];
   isSelected: (offer: Offer) => boolean;
   toggle: (offer: Offer) => void;
+  fill: (slot: number, offer: Offer) => void;
   remove: (id: number) => void;
   clear: () => void;
 };
@@ -73,6 +75,7 @@ export function CompareProvider({ children }: { children: ReactNode }) {
       value={{
         selection,
         toggle,
+        fill: (slot, offer) => update(fillSlot(selection, slot, offer)),
         isSelected: (offer) => isCompared(selection, offer),
         remove: (id) => update(selection.filter((entry) => entry.id !== id)),
         clear: () => update([]),

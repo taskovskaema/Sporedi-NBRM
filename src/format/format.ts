@@ -58,3 +58,5 @@ export function formatDateTime(epochMs: number): string {
   const day = `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`;
   return `${day} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+
+export const breakAfterHyphens = (text: string): string => text.replace(/-(?=\S)/g, '-​');

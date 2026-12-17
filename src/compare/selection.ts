@@ -25,7 +25,7 @@ export const toComparedOffer = (offer: Offer): ComparedOffer => ({
   content: contentOf(offer),
 });
 
-const refersTo = (entry: ComparedOffer, offer: Offer): boolean =>
+export const refersTo = (entry: ComparedOffer, offer: Offer): boolean =>
   entry.kind === offer.kind &&
   ((entry.id === offer.id && entry.identity === identityOf(offer)) ||
     entry.content === contentOf(offer));
@@ -49,6 +49,36 @@ export function toggleCompared(
   return { selection: [...selection, toComparedOffer(offer)], outcome: 'added' };
 }
 
+export type SlotConflict = 'sameOffer' | 'otherKind';
+
+export const slotCount = (filled: number): number => Math.min(MAX_COMPARED, Math.max(2, filled + 1));
+
+export function slotConflict(
+  selection: readonly ComparedOffer[],
+  slot: number,
+  offer: Offer,
+): SlotConflict | null {
+  const others = selection.filter((_, index) => index !== slot);
+  if (others.some((entry) => refersTo(entry, offer))) {
+    return 'sameOffer';
+  }
+  return others.some(({ kind }) => kind !== offer.kind) ? 'otherKind' : null;
+}
+
+export function fillSlot(
+  selection: readonly ComparedOffer[],
+  slot: number,
+  offer: Offer,
+): readonly ComparedOffer[] {
+  if (slotConflict(selection, slot, offer) !== null || slot < 0 || slot >= MAX_COMPARED) {
+    return selection;
+  }
+  if (slot < selection.length) {
+    return selection.map((entry, index) => (index === slot ? toComparedOffer(offer) : entry));
+  }
+  return [...selection, toComparedOffer(offer)];
+}
+
 export function resolveCompared<Item extends Offer>(
   selection: readonly ComparedOffer[],
   offers: readonly Item[],
@@ -59,7 +89,7 @@ export function resolveCompared<Item extends Offer>(
   });
 }
 
-function isComparedOffer(value: unknown): value is ComparedOffer {
+export function isComparedOffer(value: unknown): value is ComparedOffer {
   if (typeof value !== 'object' || value === null) {
     return false;
   }

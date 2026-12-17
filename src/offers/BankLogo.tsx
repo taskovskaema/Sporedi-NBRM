@@ -8,19 +8,32 @@ import { bankLogoOf } from './bankLogos';
 type BankLogoProps = {
   bankId: number | undefined;
   fallbackName: string;
+  size?: 'card' | 'slot' | 'row';
 };
 
-export function BankLogo({ bankId, fallbackName }: BankLogoProps) {
+const circleSizes = { slot: 76, row: 44 } as const;
+
+export function BankLogo({ bankId, fallbackName, size = 'card' }: BankLogoProps) {
   const logo = bankLogoOf(bankId);
+  const diameter = size === 'card' ? null : circleSizes[size];
+  const boxStyle =
+    diameter === null
+      ? styles.box
+      : [styles.round, { width: diameter, height: diameter }];
+  const imageStyle =
+    diameter === null
+      ? styles.image
+      : { width: diameter * 0.68, height: diameter * 0.5 };
+
   return (
     <View
-      style={styles.box}
+      style={boxStyle}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants">
       {logo ? (
-        <Image source={logo} style={styles.image} resizeMode="contain" />
+        <Image source={logo} style={imageStyle} resizeMode="contain" />
       ) : (
-        <View style={styles.circle}>
+        <View style={diameter === null ? styles.circle : styles.fill}>
           <AppText
             variant="cellStrong"
             color="navy"
@@ -49,6 +62,15 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.white,
   },
+  round: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.white,
+  },
   image: { width: 64, height: 44 },
   circle: {
     width: 52,
@@ -59,6 +81,14 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
+    backgroundColor: colors.bgLight,
+  },
+  fill: {
+    alignSelf: 'stretch',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: spacing.xs,
     backgroundColor: colors.bgLight,
   },
   name: { textAlign: 'center' },

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebef;font-family:Arial,sans-serif;color:#172e47}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.stage{padding:20px 8px;display:flex;justify-content:center}
+.phone{position:relative;width:100%;max-width:393px;min-height:745px;background:#fff;border-radius:27px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 40px #18344f12}
+.status{display:flex;justify-content:space-between;padding:17px 24px 10px;font-size:13px;font-weight:650}
+header{display:flex;align-items:center;gap:9px;padding:15px 22px;font-family:Georgia,serif;color:#264b71;font-size:16px}
+main{padding:15px 22px 22px;flex:1}
+h1{font-size:28px;letter-spacing:-1px;font-weight:650;margin:0 0 8px}
+p{font-size:13px;color:#7c899a;line-height:1.55;margin:0}
+.tabs{display:flex;background:#eef2f6;border-radius:10px;padding:4px;margin:23px 0 17px}
+.tabs button{flex:1;padding:11px 4px;border-radius:8px;font-size:14px;color:#728297}
+.tabs .active{background:white;box-shadow:0 1px 4px #17365c15;color:#21466d;font-weight:600}
+.dropdown{position:relative}
+.trigger{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 12px;border:1px solid #dce4ed;border-radius:9px;font-size:14px;text-align:left}
+.menu{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:5;background:white;border:1px solid #e0e6ed;box-shadow:0 8px 26px #19334e18;border-radius:12px;padding:5px}
+.option{width:100%;padding:14px 12px;text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:14px;border-radius:7px}
+.option:hover,.option.chosen{background:#eff4f9;color:#244f7c}
+.saved{border-top:1px solid #e6ebf1;margin-top:5px;padding-top:5px}
+.saved button{color:#244b73;font-weight:600}
+.slots{display:grid;grid-template-columns:1fr 30px 1fr;margin:30px 0 27px}
+.slot{text-align:center;min-width:0}
+.wrap{position:relative;width:78px;margin:0 auto 12px}
+.circle{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#f6f9fc;border:1.4px dashed #adc0d4;color:#41698e}
+.circle.filled{background:white;border:1px solid #dfe6ed;font-size:21px;font-weight:700}
+.remove{position:absolute;right:-5px;top:-5px;background:#e9eef4;border:3px solid white;width:30px;height:30px;border-radius:50%;font-size:20px;color:#536b84}
+.slotname{font-size:13px;font-weight:600}
+.desc{font-size:11px;color:#79899c;margin-top:5px;line-height:1.4}
+.change{font-size:12px;color:#38648f;margin-top:7px}
+.vs{text-align:center;margin-top:33px;color:#9aa9ba;font-size:11px;letter-spacing:1px}
+.line{height:1px;background:#e7ebf0}
+.empty{text-align:center;padding:28px 0 10px}
+.empty svg{width:245px;height:115px;max-width:100%}
+.empty p{max-width:262px;margin:15px auto 0}
+nav{border-top:1px solid #e8edf2;display:flex;justify-content:space-around;padding:15px 0 11px}
+nav div{display:flex;align-items:center;flex-direction:column;gap:6px;font-size:11px;color:#8898ab}
+nav .current{color:#214b77;font-weight:650}
+.home{width:110px;height:4px;border-radius:5px;background:#162638;margin:6px auto 10px}
+.overlay{position:absolute;inset:0;z-index:10;background:#18335050;display:flex;align-items:flex-end}
+.sheet{background:white;width:100%;border-radius:25px 25px 0 0;padding:12px 22px 25px;max-height:88%;overflow:auto}
+.handle{width:38px;height:4px;background:#dce3ea;border-radius:5px;margin:0 auto 23px}
+.heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.heading strong{flex:1;font-size:20px;letter-spacing:-.5px}
+.close{font-size:24px;color:#72859c}
+.search{display:flex;align-items:center;gap:10px;padding:13px;background:#f1f4f8;border-radius:10px;color:#8092a7}
+.search input{border:0;outline:0;background:none;width:100%;font-size:14px}
+.bankrow{display:flex;width:100%;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid #edf0f4;text-align:left;font-size:14px;font-weight:550}
+.bankrow small{display:block;font-size:12px;color:#8090a2;font-weight:400;margin-top:4px}
+.logo{width:43px;height:43px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;border:1px solid #e4e9ef;font-size:14px;font-weight:750}
+.arrow{margin-left:auto;color:#93a5b8;font-size:21px}
+.offer{width:100%;padding:18px 0;border-bottom:1px solid #e5ebf0;text-align:left}
+.offer:disabled{opacity:.4}
+.offer strong{display:block;font-size:15px;margin-bottom:6px}
+.offer small{color:#7b8c9f;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:14px}
+.stats span{font-size:11px;color:#7f90a4}
+.stats b{display:block;color:#1d3c5c;font-size:16px;margin-top:5px;font-weight:600}
+.result{background:#edf3f9;text-align:center;padding:17px 9px;border-radius:13px;margin-top:19px}
+.result small,.metric small{font-size:12px;color:#657c95}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;margin-top:9px;font-size:14px;font-weight:550;line-height:1.4}
+.result .two{font-size:26px;font-weight:650;letter-spacing:-.7px}
+.metric{padding:15px 0;border-bottom:1px solid #e7edf3;text-align:center}
+.toggle{display:flex;align-items:center;justify-content:space-between;margin-top:20px;margin-bottom:5px;font-size:13px}
+.switch{width:36px;height:21px;padding:3px;border-radius:20px;background:#d6dee8;display:flex}
+.switch.on{background:#244d76;justify-content:flex-end}
+.switch span{width:15px;height:15px;background:white;border-radius:50%}
+.reset{width:100%;padding:14px;background:#214b75;color:white;border-radius:11px;margin-top:20px;font-size:14px;font-weight:550}
+.note{font-size:11px;color:#8292a6;line-height:1.5;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone">
+<div class="status"><span>9:41</span><svg width="64" height="15" viewBox="0 0 65 15" fill="#172c45"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/><path d="M23 5Q30 -1 37 5L35 7Q30 3 25 7ZM26 8Q30 5 34 8L32 10Q30 9 28 10Z"/><circle cx="30" cy="12" r="1.8"/><rect x="42" y="2" width="19" height="11" rx="3" fill="none" stroke="#172c45"/><rect x="44" y="4" width="15" height="7" rx="1"/><rect x="62" y="5" width="2" height="5" rx="1"/></svg></div>
+<header><svg width="31" height="31" viewBox="0 0 32 32" stroke="#a68a55" fill="none" stroke-width="1.3"><circle cx="16" cy="16" r="15"/><circle cx="16" cy="16" r="12.5"/><path d="M8 12 16 7 24 12H8ZM10 14v8M14 14v8M18 14v8M22 14v8M8 23h16"/></svg>Народна банка</header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="home"></div>
+<div id="modal"></div>
+</div>
+</div>
+<script>
+const banks=[
+['НЛБ Банка','НЛБ','#164588'],
+['Стопанска банка','СБ','#087477'],
+['Комерцијална банка','КБ','#26598c'],
+['Халкбанк','H','#075b96'],
+['Шпаркасе Банка','S','#17457b'],
+['ПроКредит Банка','PCB','#bc3338'],
+['ТТК Банка','ТТК','#9b263e'],
+['УНИ Банка','УНИ','#235d99']
+];
+const types=[['Потрошувачки-ненаменски','Станбени','Потрошувачки-пензионери','Потрошувачки-наменски'],['Орочени депозити','Депозити по видување']];
+let selected=[null,null],mode=0,cat=1,diff=false,side=0,opened=false,currentOffers=[];
+const main=document.getElementById('main'),modal=document.getElementById('modal');
+const pct=n=>n.toFixed(2).replace('.',',')+'%';
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+const paths={home:'<path d="M3 10 12 3l9 7v11H3zM9 21v-8h6v8"/>',loan:'<rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1M18 12h1"/>',bank:'<path d="M2 9 12 3l10 6zM5 11v8M10 11v8M14 11v8M19 11v8M2 21h20"/>',compare:'<path d="M3 7h18l-4-4M21 17H3l4 4M12 3v18"/>',search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',plus:'<path d="M12 4v16M4 12h16"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'};
+const icon=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">${paths[n]}</svg>`;
+const drawing=`<svg viewBox="0 0 260 130"><g fill="none" stroke="#bdcbd9" stroke-width="1.35"><path d="M12 108H248M21 101H116M144 101H239"/><path d="M27 49 68 25 109 49Z M27 54h82M33 94h70M32 97h72M38 56v35M45 56v35M59 56v35M66 56v35M80 56v35M87 56v35M98 56v35"/><path d="M151 49 192 25 233 49Z M151 54h82M157 94h70M156 97h72M162 56v35M169 56v35M183 56v35M190 56v35M204 56v35M211 56v35M222 56v35"/></g><circle cx="130" cy="67" r="19" fill="#eef3f8"/><g stroke="#6e8eaf" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M120 63h20l-4-4M140 71h-20l4 4"/></g></svg>`;
+function offers(i,c=cat){
+return Array.from({length:[3,2,3,2,2,3,4,3][i]},(_,j)=>{
+const rate=mode?1.4+i*.16+j*.3-c*.8:(c===1?2.9:5.2)+i*.12+j*.25;
+return {id:`${mode}-${c}-${i}-${j}`,bank:i,c,name:mode?(c?'Штедна сметка '+(j+1):['Стандарден депозит','Флексибилен депозит','Долгорочен депозит','Премиум депозит'][j]):c===1?['Фиксна камата 5 години','Фиксна камата 10 години','Без животно осигурување','Со животно осигурување'][j]:['Стандарден кредит','Кредит со осигурување','Кредит без осигурување','Кредит плус'][j],rate,svt:rate+.35+(i%3)*.13+j*.05,period:mode?(c?'Без рок':(12+j*12)+' мес.'):((c===1?30:10)-(i%2)*(c===1?5:2))+' год.',amount:mode?1000+i*500:c===1?200000+i*30000:500000+i*100000,currency:mode||c!==1?'МКД':'EUR',interest:mode?'Фиксна':c===1?'Комбинирана':'Фиксна'};
+});
+}
+function saved(){return mode?[offers(0,0)[0],offers(1,0)[1]]:[offers(0,1)[0],offers(1,1)[1],offers(2,0)[0],offers(3,0)[1]]}
+function reset(){selected=[null,null];diff=false;opened=false;render()}
+function changeMode(m){if(m!==mode){mode=m;cat=mode?0:1;reset()}}
+function changeCat(c){cat=c;reset()}
+function closeModal(){modal.innerHTML=''}
+function sheet(title,content,back=false){
+modal.innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="handle"></div><div class="heading">${back?'<button class="close" onclick="pick(side)">‹</button>':''}<strong>${title}</strong><button class="close" onclick="closeModal()">×</button></div>${content}</div></div>`
+}
+function pick(i){
+side=i;opened=false;render();
+if(cat===-1){pickOffers(saved(),'Зачувани понуди',false);return}
+sheet('Избери банка',`<div class="search">${icon('search',19)}<input placeholder="Пребарај банка" oninput="bankList(this.value)"></div><div id="banklist"></div>`);bankList('')
+}
+function bankList(q){
+document.getElementById('banklist').innerHTML=banks.map((b,i)=>({b,i})).filter(({b})=>b[0].toLowerCase().includes(q.toLowerCase())).map(({b,i})=>`<button class="bankrow" onclick="pickOffers(offers(${i}),banks[${i}][0],true)"><span class="logo" style="color:${b[2]}">${b[1]}</span><span>${b[0]}<small>${offers(i).length} понуди</small></span><span class="arrow">›</span></button>`).join('')||'<p>Нема резултати.</p>';
+}
+function pickOffers(list,title,back){
+currentOffers=list;
+sheet(title,list.map((o,j)=>{
+let other=selected[1-side],disabled=other&&(other.id===o.id||other.c!==o.c);
+return `<button class="offer" onclick="choose(${j})" ${disabled?'disabled':''}><strong>${cat===-1?banks[o.bank][0]:o.name}</strong><small>${disabled?(other.id===o.id?'Веќе избрана':'Различен тип на производ'):cat===-1?types[mode][o.c]+' · '+o.name:o.interest+' камата · '+o.currency}</small><div class="stats"><span>Камата<b>${pct(o.rate)}</b></span><span>${mode?'Валута':'СВТ'}<b>${mode?o.currency:pct(o.svt)}</b></span><span>${mode?'Рок':'Макс. рок'}<b>${o.period}</b></span></div></button>`
+}).join(''),back)
+}
+function choose(j){selected[side]=currentOffers[j];closeModal();render()}
+function remove(i){selected[i]=null;render()}
+function slot(i){
+const o=selected[i],b=o?banks[o.bank]:null;
+return `<div class="slot"><div class="wrap"><button aria-label="Избери понуда" class="circle ${o?'filled':''}" ${o?`style="color:${b[2]}"`:''} onclick="pick(${i})">${o?b[1]:icon('plus',32)}</button>${o?`<button class="remove" aria-label="Отстрани понуда" onclick="remove(${i})">×</button>`:''}</div><button class="slotname" onclick="pick(${i})">${o?b[0]:'Избери понуда'}</button>${o?`<div class="desc">${o.name}</div><button class="change" onclick="pick(${i})">Промени</button>`:''}</div>`
+}
+function render(){
+let html=`<h1>Спореди понуди</h1><p>Избери две понуди за споредба.</p>
+<div class="tabs"><button class="${mode===0?'active':''}" onclick="changeMode(0)">Кредити</button><button class="${mode===1?'active':''}" onclick="changeMode(1)">Депозити</button></div>
+<div class="dropdown"><button class="trigger" onclick="opened=!opened;render()"><span style="display:flex;align-items:center;gap:8px">${cat===-1?icon('heart',18)+'Зачувани':types[mode][cat]}</span><span>${opened?'⌃':'⌄'}</span></button>
+${opened?`<div class="menu">${types[mode].map((t,i)=>`<button class="option ${i===cat?'chosen':''}" onclick="changeCat(${i})">${t}<span>${i===cat?'✓':''}</span></button>`).join('')}<div class="saved"><button class="option ${cat===-1?'chosen':''}" onclick="changeCat(-1)"><span style="display:flex;align-items:center;gap:9px">${icon('heart',18)}Зачувани</span><span style="font-size:12px;color:#7d90a7">${saved().length}</span></button></div></div>`:''}</div>
+<div class="slots">${slot(0)}<div class="vs">VS</div>${slot(1)}</div><div class="line"></div>`;
+if(selected.includes(null)){
+html+=`<div class="empty">${drawing}<p>${selected.every(x=>!x)?cat===-1?'Избери две зачувани понуди за споредба.':'Спореди ги условите на две понуди од иста или од различни банки.':'Избери уште една понуда за да ги видиш разликите.'}</p></div>`
+}else{
+const [a,b]=selected;
+html+=`<div class="result"><small>${mode?'Годишна каматна стапка':'Стапка на вкупни трошоци (СВТ)'}</small><div class="two"><b>${pct(mode?a.rate:a.svt)}</b><b>${pct(mode?b.rate:b.svt)}</b></div></div><div class="toggle">Само разлики<button class="switch ${diff?'on':''}" role="switch" aria-label="Само разлики" aria-checked="${diff}" onclick="diff=!diff;render()"><span></span></button></div>`;
+let rows=[['Номинална каматна стапка',pct(a.rate),pct(b.rate)],[mode?'Минимален влог':'Максимален износ',fmt(a.amount)+' '+a.currency,fmt(b.amount)+' '+b.currency],[mode?'Период':'Максимален рок',a.period,b.period],['Тип на камата',a.interest,b.interest],['Валута',a.currency,b.currency],['Производ',a.name,b.name]];
+if(mode)rows.shift();
+html+=rows.filter(x=>!diff||x[1]!==x[2]).map(x=>`<div class="metric"><small>${x[0]}</small><div class="two"><span>${x[1]}</span><span>${x[2]}</span></div></div>`).join('');
+html+=`<button class="reset" onclick="reset()">Нова споредба</button><div class="note">Демонстративни податоци.</div>`;
+}
+main.innerHTML=html;
+}
+document.getElementById('nav').innerHTML=[['home','Преглед'],['loan','Кредити'],['bank','Депозити'],['compare','Спореди']].map((n,i)=>`<div class="${i===3?'current':''}">${icon(n[0])}${n[1]}</div>`).join('');
+render();
+</script>
+</body>
+</html>

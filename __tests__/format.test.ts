@@ -1,4 +1,5 @@
 import {
+  breakAfterHyphens,
   formatDataDate,
   formatMoney,
   formatMonths,
@@ -40,5 +41,12 @@ describe('Macedonian number format', () => {
     expect(formatMonths(1, mk)).toBe('1 месец');
     expect(formatMonths(84, mk)).toBe('84 месеци');
     expect(formatDataDate('2026-12-15T10:00:45.83', mk)).toBe('15.12.2026');
+  });
+});
+
+describe('line breaks', () => {
+  it('allows a line break after a hyphen inside a word only', () => {
+    expect(breakAfterHyphens('Потрошувачки-ненаменски')).toBe('Потрошувачки-​ненаменски');
+    expect(breakAfterHyphens('Можности - Скопје')).toBe('Можности - Скопје');
   });
 });

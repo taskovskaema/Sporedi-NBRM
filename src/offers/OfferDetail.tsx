@@ -17,6 +17,7 @@ import {
 } from '@/format/format';
 import { Term } from '@/glossary/Term';
 import { useTexts, type Texts } from '@/i18n/language';
+import { SaveToggle } from '@/saved/SaveToggle';
 import { openLink } from '@/navigation/openLink';
 import { colors, radius, spacing } from '@/theme';
 
@@ -104,6 +105,7 @@ export function OfferDetail({ offer, status }: OfferDetailProps) {
         }
       />
       <CompareToggle offer={offer} />
+      <SaveToggle offer={offer} withLabel />
 
       {offer.nominalRate === 0 ? (
         <AppText variant="caption" style={styles.notice}>

@@ -5,6 +5,7 @@ import type { Offer } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
+import { SaveToggle } from '@/saved/SaveToggle';
 import { colors, fonts, radius, spacing, useLargeText } from '@/theme';
 
 import { BankLogo } from './BankLogo';
@@ -43,7 +44,10 @@ export function OfferCard({ offer, onPress, action }: OfferCardProps) {
             {bankName}
           </AppText>
         </Pressable>
-        {action}
+        <View style={styles.actions}>
+          <SaveToggle offer={offer} />
+          {action}
+        </View>
       </View>
       <Pressable
         accessibilityRole="button"
@@ -95,6 +99,7 @@ const styles = StyleSheet.create({
   },
   topStacked: { gap: spacing.xs, paddingTop: spacing.md, paddingHorizontal: spacing.lg },
   bankName: { flexGrow: 1, flexShrink: 1 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { paddingHorizontal: spacing.lg, paddingTop: spacing.xs },
   bold: { fontFamily: fonts.bold },
   middle: {
