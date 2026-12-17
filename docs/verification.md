@@ -357,3 +357,50 @@ Checked on the Android 16 emulator in Expo Go, comparing Штедилница М
 - In "Зачувани споредби", rename, open (all values unchanged), CSV export from the saved comparison (includes "Зачувано
   на 17.12.2026 19:28") and delete with confirmation all work.
 - After force-stopping and reopening Expo Go, the saved comparison and the saved offer were still there.
+
+## Change 15: Offer details screen with linked calculator (17.12.2026)
+
+Changes 12 and 13 are not in the repository, so there is no housing-loan property/contribution split to reuse, and
+"Спореди" uses the compare flow from Change 7.
+
+The existing offer screens (`loan/[id]`, `deposit/[id]`) are the details screen. The lists open them by the offer's own
+id (`loanId` / `depozitId`), never by bank and type. The bank logo comes from the existing `/bank` linking. All fields
+come from the existing API mappers; no promotion flag or fixed-rate period is derived.
+
+Loan offers have an embedded calculator ("Пресметај месечна рата"):
+- Both fields start empty. One field filled asks for the other. 0 % is accepted. A non-numeric or zero amount/term, an
+  amount above `maxAmount`, a term above `deadlineMonths` or a missing nominal rate shows an error and disables
+  "Примени".
+- The installment comes from `summarizeLoan` in `src/finance/loan.ts`, the same function the standalone calculator uses.
+- "Назад" (or closing the sheet) discards the draft. "Примени" stores the result in memory under the offer id, with
+  its currency and rate. Another offer, or the same id with a different currency or rate, shows nothing.
+- Variable and combined rates are labelled "Почетна месечна рата (индикативна)" with a note that this is not a promise
+  for the whole term, plus the existing "Ратата ќе се промени..." notice with quoted sentences.
+- "Исчисти" clears only this offer's calculation.
+
+"Зачувај понуда", "Додај во споредба" and "Извези PDF" reuse the saved-offers store, the compare provider and the
+Change 11 PDF export (one offer, plus the applied calculation if there is one). PDF table cells now wrap long text
+and URLs. Deposits keep the link to the savings calculator.
+
+Unit tests (`__tests__/offerCalculation.test.ts`, real fixture rows): empty fields, one field, invalid input, amount
+and term over the limit, missing rate, the reference values (300000/5,5 %/84 → 4311.01; 1500000/5,5 %/120 → 16278.94),
+0 % (АЛТА, 4000/48 → 83.33), ТТК 3,30 % ЕУР 120.000/240 → 683.68 (≈ 684, checked separately in Python), the same
+result as the standalone function, back without applying, two Стопанска offers of the same type not sharing numbers,
+clearing one offer, and the one-offer export.
+
+Checked on the Android 16 emulator in Expo Go (live data, ids of 17.12.2026):
+- From the loans list, tapping АЛТА opened its details. The 0 % offer gave 83,33 ЕУР for 4000/48. 5000 showed "Износот е
+  поголем..." and 60 months showed "Рокот е подолг..." with "Примени" disabled. "Назад" discarded the draft and the sheet
+  reopened empty.
+- ТТК 62224: 120.000 ЕУР / 240 → "Почетна месечна рата (индикативна)" 683,68 ЕУР, total 164.083,77. The standalone
+  calculator with the same offer and inputs shows 683,68 / 164.083,77. ТТК 62218 (same bank) opened with an empty
+  calculator; returning to 62224 still showed the applied result.
+- From the details screen: save (heart turned to "Зачувана понуда"), compare (the different-kind dialog, then two loans
+  in the compare tab), and PDF to Download/Sporedi. The PDF has correct Cyrillic, all offer fields and the calculation
+  rows.
+- Narrow screen (720×1280, density 320) at font scale 1.5: Стопанска 62196 300.000/84 → 4.311,01 ден., total
+  362.125,07, interest 62.125,07. Nothing is cut off; the hero title wraps after the hyphen.
+- API and sporedi.nbrm.mk match (17.12.2026):
+  - ТТК: 300.000 ЕУР, 240, 3.3 %, СКТ 3.48 %
+  - Стопанска: 300.000 МКД, 84, 5.5 %, 7.7 %, "Потоа променлива стапка 8.55%"
+  - АЛТА: 4.000 ЕУР, 48, 0 %, 0.28 %

@@ -14,13 +14,19 @@ type ExportSheetProps = {
   visible: boolean;
   table: () => ExportTable;
   onClose: () => void;
+  title?: string;
+  formats?: readonly ExportFormat[];
 };
+
+const allFormats: readonly ExportFormat[] = ['pdf', 'xlsx', 'csv'];
 
 type Status = { state: 'idle' } | { state: 'busy' } | { state: 'done'; message: string };
 
-export function ExportSheet({ visible, table, onClose }: ExportSheetProps) {
+export function ExportSheet({ visible, table, onClose, title, formats = allFormats }: ExportSheetProps) {
   const t = useTexts();
-  const [format, setFormat] = useState<ExportFormat>('pdf');
+  const [chosenFormat, setFormat] = useState<ExportFormat>('pdf');
+  const format = formats.includes(chosenFormat) ? chosenFormat : (formats[0] ?? 'pdf');
+  const formatLabels: Record<ExportFormat, string> = { pdf: t.formatPdf, xlsx: t.formatXlsx, csv: t.formatCsv };
   const [status, setStatus] = useState<Status>({ state: 'idle' });
 
   const run = async (target: ExportTarget) => {
@@ -43,7 +49,7 @@ export function ExportSheet({ visible, table, onClose }: ExportSheetProps) {
   return (
     <BottomSheet
       visible={visible}
-      title={t.exportTitle}
+      title={title ?? t.exportTitle}
       onClose={close}
       footer={
         <>
@@ -59,16 +65,16 @@ export function ExportSheet({ visible, table, onClose }: ExportSheetProps) {
           <Button title={t.shareFile} icon="share" disabled={busy} onPress={() => run('share')} />
         </>
       }>
-      <ChoiceGroup
-        title={t.exportFormat}
-        choices={[
-          { label: t.formatPdf, value: 'pdf' as const },
-          { label: t.formatXlsx, value: 'xlsx' as const },
-          { label: t.formatCsv, value: 'csv' as const },
-        ]}
-        isSelected={(value) => value === format}
-        onSelect={setFormat}
-      />
+      {formats.length > 1 ? (
+        <ChoiceGroup
+          title={t.exportFormat}
+          choices={formats.map((value) => ({ label: formatLabels[value], value }))}
+          isSelected={(value) => value === format}
+          onSelect={setFormat}
+        />
+      ) : (
+        <AppText variant="label">{`${t.exportFormat}: ${formatLabels[format]}`}</AppText>
+      )}
       {Platform.OS === 'android' ? (
         <AppText variant="caption" muted>
           {t.saveToFolderHint}

@@ -2,6 +2,7 @@ import { use } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { AppText, type AppTextProps } from '@/components/AppText';
+import { breakAfterHyphens } from '@/format/format';
 import { useTexts } from '@/i18n/language';
 
 import { GlossaryContext } from './glossaryContext';
@@ -13,11 +14,12 @@ export function Term({ children, style, ...rest }: TermProps) {
   const t = useTexts();
   const openEntry = use(GlossaryContext);
   const entry = findTerm(children);
+  const shown = breakAfterHyphens(children);
 
   if (openEntry === null || !entry) {
     return (
-      <AppText {...rest} style={style}>
-        {children}
+      <AppText accessibilityLabel={shown === children ? undefined : children} {...rest} style={style}>
+        {shown}
       </AppText>
     );
   }
@@ -30,7 +32,7 @@ export function Term({ children, style, ...rest }: TermProps) {
       onPress={() => openEntry(entry)}
       suppressHighlighting
       style={[style, styles.term]}>
-      {children}
+      {shown}
     </AppText>
   );
 }

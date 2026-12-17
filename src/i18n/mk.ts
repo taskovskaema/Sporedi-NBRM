@@ -375,6 +375,24 @@ export const mk = {
   exportFailed: 'Датотеката не може да се направи. Обидете се повторно.',
   fileSavedToFolder: (name: string) => `Датотеката „${name}“ е зачувана.`,
   exporting: 'Се подготвува датотеката…',
+  calculateInstallment: 'Пресметај месечна рата',
+  calculateInstallmentHint: 'Внесете износ и рок за оваа понуда.',
+  enterTermToo: 'Внесете го и рокот на отплата.',
+  enterAmountToo: 'Внесете го и износот на кредитот.',
+  offerLimits: (amount: string, term: string) => `За оваа понуда: најголем износ ${amount}, најдолг рок ${term}.`,
+  initialPayment: 'Почетна месечна рата (индикативна)',
+  indicativeNotice:
+    'Каматната стапка не е фиксна за целиот рок. Ова е само почетна, индикативна рата пресметана со сегашната номинална стапка, а не ветување за целиот рок на отплата.',
+  yourCalculation: 'Ваша пресметка',
+  changeCalculation: 'Промени пресметка',
+  clearCalculation: 'Исчисти ја пресметката за оваа понуда',
+  clearInputs: 'Исчисти ги полињата',
+  back: 'Назад',
+  calculationApplyHint: 'Пресметката останува кај оваа понуда само ако притиснете „Примени“. „Назад“ ја отфрла.',
+  exportPdf: 'Извези PDF',
+  exportOfferTitle: 'Извези ја понудата',
+  calculationExportNote:
+    'Пресметката е направена во апликацијата со износот и рокот што ги внесовте и со номиналната стапка од понудата.',
 };
 
 export type Texts = typeof mk;

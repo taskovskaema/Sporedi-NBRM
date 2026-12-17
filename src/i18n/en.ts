@@ -374,4 +374,22 @@ export const en: Texts = {
   exportFailed: 'The file could not be created. Please try again.',
   fileSavedToFolder: (name) => `The file "${name}" is saved.`,
   exporting: 'Preparing the file…',
+  calculateInstallment: 'Calculate monthly payment',
+  calculateInstallmentHint: 'Enter an amount and a term for this offer.',
+  enterTermToo: 'Please also enter the repayment term.',
+  enterAmountToo: 'Please also enter the loan amount.',
+  offerLimits: (amount, term) => `For this offer: maximum amount ${amount}, maximum term ${term}.`,
+  initialPayment: 'Initial monthly payment (indicative)',
+  indicativeNotice:
+    'The interest rate is not fixed for the whole term. This is only an initial, indicative payment calculated with the current nominal rate, not a promise for the whole repayment term.',
+  yourCalculation: 'Your calculation',
+  changeCalculation: 'Change calculation',
+  clearCalculation: 'Clear the calculation for this offer',
+  clearInputs: 'Clear the fields',
+  back: 'Back',
+  calculationApplyHint: 'The calculation stays with this offer only if you press "Apply". "Back" discards it.',
+  exportPdf: 'Export PDF',
+  exportOfferTitle: 'Export the offer',
+  calculationExportNote:
+    'The calculation was made in the app with the amount and term you entered and the nominal rate of the offer.',
 };

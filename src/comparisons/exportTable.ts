@@ -106,9 +106,10 @@ header .app{font-size:12px;margin:4px 0 0}
 h1{font-size:18px;color:#0D3D73;margin:20px 0 4px}
 .kind{margin:0 0 8px;font-weight:600}
 .info{margin:2px 0;color:#1A2342}
-table{border-collapse:collapse;width:100%;margin-top:16px}
-th,td{border:1px solid #EBEFF5;padding:8px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;margin-top:16px;table-layout:fixed}
+th,td{border:1px solid #EBEFF5;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}
 thead th{background:#F0F4FA;color:#0D3D73}
+thead th:first-child{width:28%}
 tbody th{background:#F0F4FA;font-weight:600;width:28%}
 tr.changed td{background:#FBF5E8}
 footer{margin-top:20px;border-top:1px solid #D1AC66;padding-top:8px}

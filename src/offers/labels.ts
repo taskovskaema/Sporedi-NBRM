@@ -56,3 +56,31 @@ export function yesNo(value: boolean | null, t: Texts): string {
   }
   return value ? t.yes : t.no;
 }
+
+export type DetailLine = { label: string; value: string };
+
+export function offerDetailLines(offer: Offer, t: Texts): DetailLine[] {
+  const rateType = { label: t.rateType, value: offer.rateType ?? t.noData };
+  const currency = { label: t.currency, value: offer.currency ?? t.noData };
+  if (offer.kind === 'deposit') {
+    return [
+      rateType,
+      { label: t.term, value: depositTerm(offer, t) },
+      {
+        label: t.minDeposit,
+        value: formatOfferAmount(offer.minAmount, offer.currency, t),
+      },
+      currency,
+    ];
+  }
+  return [
+    { label: t.totalCostRate, value: formatRate(offer.totalCostRate, t) },
+    rateType,
+    { label: t.maxTerm, value: formatMonths(offer.maxTermMonths, t) },
+    { label: t.maxAmount, value: formatOfferAmount(offer.maxAmount, offer.currency, t) },
+    currency,
+    { label: t.currencyClause, value: yesNo(offer.hasCurrencyClause, t) },
+    { label: t.secured, value: yesNo(offer.isSecured, t) },
+    { label: t.incomeSource, value: offer.incomeSource ?? t.noData },
+  ];
+}
