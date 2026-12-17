@@ -3,13 +3,13 @@ import { Button } from '@/components/Button';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { useTexts, type Texts } from '@/i18n/language';
 
-import type { SortDirection, SortOption, SortState } from './sorting';
+import type { SortDirection } from './sorting';
 
-type SortSheetProps = {
+type SortSheetProps<Key extends string> = {
   visible: boolean;
-  options: readonly SortOption[];
-  sort: SortState;
-  onChange: (sort: SortState) => void;
+  options: readonly { key: Key; label: string }[];
+  sort: { key: Key; direction: SortDirection };
+  onChange: (sort: { key: Key; direction: SortDirection }) => void;
   onClose: () => void;
 };
 
@@ -18,7 +18,13 @@ const directions = (t: Texts): readonly { label: string; value: SortDirection }[
   { label: t.descending, value: 'desc' },
 ];
 
-export function SortSheet({ visible, options, sort, onChange, onClose }: SortSheetProps) {
+export function SortSheet<Key extends string>({
+  visible,
+  options,
+  sort,
+  onChange,
+  onClose,
+}: SortSheetProps<Key>) {
   const t = useTexts();
   return (
     <BottomSheet

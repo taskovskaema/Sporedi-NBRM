@@ -298,3 +298,24 @@ picker, offer cards, offer detail and the map filter already showed full names.
 Checked on the Android 16 emulator at 720x1280 with font scale 1.5: the filter chips wrap long names onto two lines; the
 compare slots switch to one row per offer when they would be narrower than 130 dp or at large text, so names are not
 broken inside words; the headline values stay on one line under names of different length.
+
+## Change 10 – "Зачувани понуди" screen (17.12.2026)
+
+New menu item "Зачувани понуди" (More tab and the tools on the home screen). It reads the same on-device store as the
+hearts (`sporedi.saved.v1`); each saved entry now also keeps the time it was saved. Entries saved before this change
+have no time; they keep their saved order and go last when sorting by date saved.
+
+Every number on the screen comes from the current `/loan` and `/deposit` responses. An entry is shown as
+"Понудата повеќе не е достапна", with only its bank and category and a remove button, when the offer is missing from a
+response that loaded. While the data is loading or could not be loaded at all, no entry is marked as missing.
+
+Unit tests (`__tests__/savedOffers.test.ts`, real fixtures): save time and storage round trip, numbers taken from the
+current data, the no-longer-available case, filters by kind, category and bank, bank and category options, and sorting
+by СКТ, nominal rate, amount and date saved.
+
+Checked on the Android 16 emulator at 720x1280 with font scale 1.5:
+- four saved offers listed with "Број на понуди: 4";
+- the deposit filter leaves 1, and the bank filter lists only the four banks with saved offers, by full name;
+- sorting by СКТ ascending gives АЛТА 0,28 %, УНИ 1,70 %, Стопанска 7,11 %, then the deposit, which has no СКТ;
+- the heart removes an offer (count 3), and tapping a card opens the offer detail;
+- with nothing saved, the screen shows "Немате зачувани понуди" and the hint about the heart.

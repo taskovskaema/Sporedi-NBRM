@@ -56,7 +56,7 @@ function depositValue(deposit: Deposit, key: SortKey): SortValue {
   }
 }
 
-const sortValue = (offer: Offer, key: SortKey) =>
+export const sortValue = (offer: Offer, key: SortKey): SortValue =>
   offer.kind === 'loan' ? loanValue(offer, key) : depositValue(offer, key);
 
 const alphabet = 'абвгдѓежзѕијклљмнњопрстќуфхцчџш';

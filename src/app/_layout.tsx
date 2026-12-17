@@ -73,6 +73,7 @@ export default function RootLayout() {
               <Stack.Screen name="reverse-search" options={{ title: t.reverseSearch }} />
               <Stack.Screen name="exchange-rates" options={{ title: t.exchangeRates }} />
               <Stack.Screen name="map" options={{ title: t.map }} />
+              <Stack.Screen name="saved-offers" options={{ title: t.savedOffers }} />
               <Stack.Screen name="education" options={{ title: t.education }} />
             </Stack>
           </GlossaryProvider>
