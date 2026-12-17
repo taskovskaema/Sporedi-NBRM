@@ -497,3 +497,46 @@ newest-first order, save-all with skipping and the confirmation text, and the PD
 
 As requested, this step was checked with tsc, jest and lint only. The emulator, large-text and sporedi.nbrm.mk checks
 are left for the final full test.
+
+## Change 13: Loans and deposits screens redesign (17.12.2026)
+
+Data loading: a POST with an empty body to `loan` and `deposit` returns every row in one response (checked live on
+17.12.2026: 165 loans, 364 deposits). This is the request the app already makes, so all filtering runs on the full
+data set.
+
+Loans screen: a currency switch built from the currencies in the data (МКД and ЕУР first, then УСД, because one loan and 26
+deposits are in USD and would otherwise be hidden). There is also a category picker with "Сите кредити", the loan types from
+`/loanType` and "♡ Зачувани" (the existing saved-offers store), and a filter sheet with term, rate type, banks (full names),
+income, secured and currency clause. The filter button shows the count, and each active filter has a removable chip.
+- The amount field is used for all loan types except "Станбени". For "Станбени" there are two fields, property value and own
+  contribution, and the screen shows "Потребен кредит" (value minus contribution) and the contribution percent. Only the
+  calculation is shown, with no wording about eligibility.
+- Below the fields are "Прикажи понуди" with a clear button, and "Понуди" with "Подреди": lowest СКТ, lowest nominal rate or
+  longest term.
+
+Deposits screen: the same switch, "Сите депозити" or "♡ Зачувани", and a filter sheet with rate type and banks. The amount
+field and the term picker are side by side. The terms come from `/depositDeadlineMonths`, and "По видување" is offered
+only when a deposit in that currency has `isSightDeposit = true`.
+- The list has paging with "Прикажи уште понуди" (20 at a time) and sorting: highest rate, lowest minimum or shortest term.
+- "Проценета камата" uses the CLAUDE.md simple-interest formula through the existing deposit calculation. It is shown
+  only after "Прикажи понуди", with an amount and an exact term equal to the offer's term, for a fixed rate, at or
+  above the minimum, and not for interest paid in advance. Its info button explains the formula and shows the gross
+  interest and payout.
+- The minimum amount is the API field `maxAmount`, as the app has mapped it since Step 3.
+- There are no example offers. With no data the existing loading, error and empty states are shown.
+
+Rules applied:
+- Amounts are compared only within the selected currency. Unknown values never match a filter value, including
+  false. Offers with an unknown maximum or minimum amount are excluded only when an amount is applied.
+- Promotion: the API has no promotion field. "промо" appears only inside the free text `additionalData` (6 loans and
+  27 deposits in the saved fixtures), which is not a verifiable flag. The "Промо" badge and the "Промотивни понуди"
+  category were left out.
+- Labels say "СКТ". Offer taps open `/loan/[id]` and `/deposit/[id]` as before.
+
+Unit tests (`__tests__/offerLists.test.ts`, 27 tests): each filter against the real fixtures, null handling, the
+currency rule, the category and saved filters, the term list, sorting with unknown values last, the housing-loan
+calculation, and the deposit estimate with the CLAUDE.md reference values (7800.00, 1100.00, 37.50) and every case
+where no number may be shown.
+
+As requested, this step was checked with tsc, jest and lint only. The emulator, the large-text check and the
+sporedi.nbrm.mk checks, including the new check of the deposit minimum, are left for the final full test.

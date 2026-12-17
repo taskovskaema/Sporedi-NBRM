@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
@@ -21,9 +22,16 @@ type OfferCardProps = {
   onPress: () => void;
   accessibilityHint?: string;
   disabledReason?: string | null;
+  children?: ReactNode;
 };
 
-export function OfferCard({ offer, onPress, accessibilityHint, disabledReason = null }: OfferCardProps) {
+export function OfferCard({
+  offer,
+  onPress,
+  accessibilityHint,
+  disabledReason = null,
+  children,
+}: OfferCardProps) {
   const t = useTexts();
   const { width, fontScale } = useWindowDimensions();
   const stacked = width < NARROW_WIDTH || fontScale > STACKED_FONT_SCALE;
@@ -133,6 +141,8 @@ export function OfferCard({ offer, onPress, accessibilityHint, disabledReason = 
         </View>
       </Pressable>
 
+      {children ? <View style={styles.extra}>{children}</View> : null}
+
       <View style={styles.save}>
         <SaveToggle offer={offer} />
       </View>
@@ -164,6 +174,7 @@ const styles = StyleSheet.create({
   bankText: { flex: 1, minWidth: 0 },
   bold: { fontFamily: fonts.bold },
   reason: { marginTop: spacing.sm },
+  extra: { paddingHorizontal: spacing.md, paddingBottom: spacing.md },
   save: { position: 'absolute', top: spacing.xs, right: spacing.xs },
   metrics: { marginTop: spacing.lg, gap: spacing.xs },
   metricRow: { flexDirection: 'row', gap: spacing.sm },

@@ -9,7 +9,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 
 const CYRILLIC = /[Ѐ-ӿ]/;
-const keptInCyrillic = ['languageNames', 'totalCostRate', 'totalCostRateSort'];
+const keptInCyrillic = ['languageNames', 'totalCostRate', 'totalCostRateSort', 'sortLowestTotalCost'];
 
 describe('translations', () => {
   it('have the same keys and no empty texts', () => {
