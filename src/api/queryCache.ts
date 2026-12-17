@@ -3,6 +3,7 @@ import { QueryClient, type QueryKey } from '@tanstack/react-query';
 
 const STORAGE_PREFIX = 'sporedi.cache.v1:';
 export const keepOnLaunch = 'keepOnLaunch';
+export const doNotStore = { store: false } as const;
 const RETRY_DELAY_MS = 1500;
 
 type CacheEntry = { key: QueryKey; data: unknown; updatedAt: number };
@@ -50,7 +51,10 @@ export function persistCache(client: QueryClient): () => void {
     if (event.type !== 'updated' || event.action.type !== 'success' || event.action.manual) {
       return;
     }
-    const { queryKey, queryHash, state } = event.query;
+    const { queryKey, queryHash, state, meta } = event.query;
+    if (meta?.store === false) {
+      return;
+    }
     const entry: CacheEntry = {
       key: queryKey,
       data: state.data,

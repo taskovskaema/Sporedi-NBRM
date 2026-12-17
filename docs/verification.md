@@ -188,3 +188,28 @@ not copy the storage to a cloud backup; on iOS the storage library excludes it f
 
 The source line links to page 32 of the National Bank brochure, which explains how to plan a budget. The app shows no
 recommended share of the income.
+
+## Change 3 – Rates for a chosen date (17.12.2026)
+
+GetExchangeRate called with StartDate = EndDate = the date:
+
+| Date | Day | Answer | List | EUR | USD |
+|---|---|---|---|---|---|
+| 11.12.2026 | Friday | 200, 31 rows | no. 231, 11.12.2026 | 61,6250 | 56,7711 |
+| 13.12.2026 | Sunday | 200, 31 rows | no. 232, 13.12.2026 | 61,6196 | 56,9497 |
+| 17.12.2025 | a year ago | 200, 32 rows | no. 239, 17.12.2025 | 61,4906 | 52,2169 |
+| 18.12.2026 | future | 404 | – | – | – |
+| 01.01.1990 | before the data | 404 | – | – | – |
+
+The service publishes a list for every calendar day, weekends and holidays included (01.01.2026, 02.08.2026). The
+earliest date found with data is 01.01.1993; all dates tried in 1992 answer 404. The earlier-list fallback is therefore
+covered by unit tests; with the live service it was not reached.
+
+The app shows the same values for all three dates. The website nbrm.mk loads its table from a different endpoint
+(NbrmCustomControls/GetEXRates); for 17.12.2025 it returns list no. 239 with EUR 61,4906, USD 52,2169 and
+GBP 70,1627, the same as the app. Its buy and sell fields are empty.
+
+Checked on the Android 16 emulator: future days cannot be chosen in the calendar; 15.06.1998 shows the old currencies
+(DEM, FRF, ITL …) with "за 100" units, XBA in a neutral circle and the converter starting with USD because that list has
+no EUR; 01.01.1990 shows "Нема податок за избраниот датум" without any rates; "Денес" and a cold restart return to today;
+English. Lists for past dates are kept only in memory and are not written to the device.

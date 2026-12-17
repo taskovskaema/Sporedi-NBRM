@@ -37,8 +37,10 @@ export function Converter({ rates }: { rates: readonly ExchangeRate[] }) {
 
   const denar = denarRate(t);
   const currencies = [denar, ...rates];
+  const findCurrency = (code: string) => currencies.find((currency) => currency.code === code);
   const currencyOf = (side: Side) =>
-    currencies.find(({ code }) => code === codes[side]) ?? denar;
+    findCurrency(codes[side]) ??
+    (side === 'from' ? (findCurrency(DEFAULT_FOREIGN) ?? rates[0] ?? denar) : denar);
   const sides: Record<Side, ExchangeRate> = { from: currencyOf('from'), to: currencyOf('to') };
 
   const other: Side = entry.side === 'from' ? 'to' : 'from';

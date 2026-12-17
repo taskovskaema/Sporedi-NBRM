@@ -5,32 +5,52 @@ import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, radius, spacing } from '@/theme';
 
-type RateDateFieldProps = { chosenDate: string; listDate: string; onPress?: () => void };
+type RateDateFieldProps = {
+  chosenDate: string;
+  listDate: string | null;
+  onPress: () => void;
+  onToday?: () => void;
+};
 
-export function RateDateField({ chosenDate, listDate, onPress }: RateDateFieldProps) {
+export function RateDateField({ chosenDate, listDate, onPress, onToday }: RateDateFieldProps) {
   const t = useTexts();
   return (
-    <View style={styles.row}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t.chooseRateDate(chosenDate)}
-        accessibilityState={{ disabled: onPress === undefined }}
-        disabled={onPress === undefined}
-        onPress={onPress}
-        style={({ pressed }) => [styles.field, pressed && styles.pressed]}>
-        <AppIcon name="calendar" size={20} />
-        <AppText variant="bodyStrong">{chosenDate}</AppText>
-      </Pressable>
-      <AppText variant="label" style={styles.listDate} accessibilityLiveRegion="polite">
-        {t.rateListDate(listDate)}
-      </AppText>
+    <View style={styles.container}>
+      <View style={styles.row}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t.chooseRateDate(chosenDate)}
+          accessibilityHint={t.changeDate}
+          onPress={onPress}
+          style={({ pressed }) => [styles.pill, styles.field, pressed && styles.pressed]}>
+          <AppIcon name="calendar" size={20} />
+          <AppText variant="bodyStrong">{chosenDate}</AppText>
+        </Pressable>
+        {onToday ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t.backToToday}
+            onPress={onToday}
+            style={({ pressed }) => [styles.pill, styles.today, pressed && styles.pressed]}>
+            <AppText variant="label" color="white">
+              {t.today}
+            </AppText>
+          </Pressable>
+        ) : null}
+      </View>
+      {listDate === null ? null : (
+        <AppText variant="label" accessibilityLiveRegion="polite">
+          {t.rateListDate(listDate)}
+        </AppText>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
-  field: {
+  container: { gap: spacing.sm },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  pill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
@@ -39,8 +59,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.navy,
-    backgroundColor: colors.white,
   },
-  pressed: { backgroundColor: colors.bgLight },
-  listDate: { flexShrink: 1, flexGrow: 1 },
+  field: { backgroundColor: colors.white },
+  today: { backgroundColor: colors.navy },
+  pressed: { opacity: 0.7 },
 });

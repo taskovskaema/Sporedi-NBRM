@@ -2,6 +2,14 @@ import { convert, denarRate } from '@/exchange/convert';
 import { fetchExchangeRates } from '@/exchange/exchangeApi';
 import { flagOf } from '@/exchange/flags';
 import { mapExchangeRates } from '@/exchange/mapExchangeRates';
+import {
+  chooseRateDate,
+  isFutureDate,
+  isListFor,
+  rateDateOf,
+  toDateKey,
+  toDisplayDate,
+} from '@/exchange/rateDate';
 import type { ExchangeRate } from '@/exchange/types';
 import { formatNumber } from '@/format/format';
 import { mk } from '@/i18n/mk';
@@ -57,30 +65,74 @@ describe('conversion', () => {
   });
 });
 
-describe('weekend and holiday fallback', () => {
+describe('rates for a chosen date', () => {
   const fetchMock = jest.spyOn(globalThis, 'fetch');
   const respond = (status: number, body: unknown) =>
     ({ ok: status === 200, status, json: async () => body }) as Response;
+  const today = new Date(2026, 11, 17, 15, 30);
+  const requested = (call: number) => String(fetchMock.mock.calls[call]?.[0]);
 
+  beforeEach(() => fetchMock.mockReset());
   afterAll(() => fetchMock.mockRestore());
 
-  it('asks for the last seven days when today has no list', async () => {
+  it('starts with today and follows the clock', () => {
+    expect(rateDateOf(null, today)).toEqual(new Date(2026, 11, 17));
+    expect(toDisplayDate(rateDateOf(null, today))).toBe('17.12.2026');
+    expect(chooseRateDate(new Date(2026, 11, 17, 8), today)).toBeNull();
+  });
+
+  it('keeps a chosen past date as a whole day', () => {
+    expect(chooseRateDate(new Date(2025, 11, 17, 22, 5), today)).toEqual(new Date(2025, 11, 17));
+    expect(toDateKey(new Date(2025, 0, 5))).toBe('2025-01-05');
+  });
+
+  it('asks the service for exactly the chosen date', async () => {
+    fetchMock.mockResolvedValueOnce(respond(200, rateFixture));
+    const result = await fetchExchangeRates(new Date(2026, 11, 16), today);
+    expect(requested(0)).toContain('StartDate=16.12.2026&EndDate=16.12.2026');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(result && isListFor(result.date, new Date(2026, 11, 16))).toBe(true);
+  });
+
+  it('falls back to the latest list before a date without its own list', async () => {
     fetchMock
       .mockResolvedValueOnce(respond(404, {}))
       .mockResolvedValueOnce(respond(200, rangeFixture));
-    const result = await fetchExchangeRates(new Date(2026, 11, 19));
-    expect(result.date).toBe('2026-12-14T00:00:00');
-    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
-      'StartDate=19.12.2026&EndDate=19.12.2026',
-    );
-    expect(String(fetchMock.mock.calls[1]?.[0])).toContain(
-      'StartDate=12.12.2026&EndDate=19.12.2026',
-    );
+    const chosen = new Date(2026, 11, 15);
+    const result = await fetchExchangeRates(chosen, today);
+    expect(requested(0)).toContain('StartDate=15.12.2026&EndDate=15.12.2026');
+    expect(requested(1)).toContain('StartDate=08.12.2026&EndDate=15.12.2026');
+    expect(result?.date).toBe('2026-12-14T00:00:00');
+    expect(result?.rates).toHaveLength(31);
+    expect(isListFor(result?.date ?? '', chosen)).toBe(false);
+  });
+
+  it('treats an empty answer like a missing list', async () => {
+    fetchMock
+      .mockResolvedValueOnce(respond(200, []))
+      .mockResolvedValueOnce(respond(200, rangeFixture));
+    const result = await fetchExchangeRates(new Date(2026, 11, 15), today);
+    expect(result?.date).toBe('2026-12-14T00:00:00');
+  });
+
+  it('reports no data instead of older rates when nothing was published', async () => {
+    fetchMock.mockResolvedValueOnce(respond(404, {})).mockResolvedValueOnce(respond(404, {}));
+    await expect(fetchExchangeRates(new Date(1990, 0, 1), today)).resolves.toBeNull();
+    expect(requested(1)).toContain('StartDate=25.12.1989&EndDate=01.01.1990');
+  });
+
+  it('blocks future dates without asking the service', async () => {
+    const tomorrow = new Date(2026, 11, 18);
+    expect(isFutureDate(tomorrow, today)).toBe(true);
+    expect(isFutureDate(new Date(2026, 11, 17, 23, 59), today)).toBe(false);
+    expect(chooseRateDate(tomorrow, today)).toBeNull();
+    await expect(fetchExchangeRates(tomorrow, today)).resolves.toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('does not hide server errors', async () => {
     fetchMock.mockResolvedValueOnce(respond(500, {}));
-    await expect(fetchExchangeRates(new Date(2026, 11, 16))).rejects.toThrow('500');
+    await expect(fetchExchangeRates(new Date(2026, 11, 16), today)).rejects.toThrow('500');
   });
 });
 

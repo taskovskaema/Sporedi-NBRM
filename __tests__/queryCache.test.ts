@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { createQueryClient, persistCache, restoreCache } from '@/api/queryCache';
+import { createQueryClient, doNotStore, persistCache, restoreCache } from '@/api/queryCache';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
   jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -41,6 +41,17 @@ describe('offline cache', () => {
     const restored = createQueryClient();
     await restoreCache(restored);
     expect(restored.getQueryData(['loans'])).toEqual(['good']);
+  });
+
+  it('does not store queries marked to stay in memory', async () => {
+    const client = createQueryClient();
+    const unsubscribe = persistCache(client);
+    await client.fetchQuery({ queryKey: ['kept'], queryFn: async () => 1 });
+    await client.fetchQuery({ queryKey: ['memory'], queryFn: async () => 2, meta: doNotStore });
+    unsubscribe();
+    const stored = await AsyncStorage.getAllKeys();
+    expect(stored.some((key) => key.includes('kept'))).toBe(true);
+    expect(stored.some((key) => key.includes('memory'))).toBe(false);
   });
 
   it('ignores corrupted entries', async () => {
