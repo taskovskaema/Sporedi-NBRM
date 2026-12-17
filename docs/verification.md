@@ -626,3 +626,70 @@ Emulator (Pixel 8):
 - Tapping ТТК Банка "Станбени" 3,30 % opened the details with "683,68 ЕУР", 120.000 ЕУР and 240 месеци already
   shown.
 - Going back kept 120.000, 240 and the 32 offers.
+
+## Change 18: Economic indicators and inflation (18.12.2026)
+
+New menu item "Економски показатели" (EN "Economic indicators"). It is built from the reference
+`EconomicIndicators-NBRM.zip` (found on the Desktop, not in `docs/design/`) and adapted to:
+- our colours, Montserrat, AppIcon, stack header and MK/EN texts
+- `react-native-svg` 15.16.0, added with `npx expo install`, since it was not in the project
+
+The price categories stay hidden: there is no NBRM source for them, so they are never filled with 0 or another
+source.
+
+Every value in the snapshot was checked against the official source on 18.12.2026:
+
+| Value | Source | App | Source value | Result |
+|---|---|---|---|---|
+| Inflation Q4 2025 (end of period, y/y) | Osnovni_makroek_indikatori_mak.xlsx, sheet MKD, row 11, BP | 4,2079580099588 | 4,2079580099588 | match |
+| Inflation Q1 2026 | row 11, BR | 3,7 | 3,7 | match |
+| Inflation Q2 2026 | row 11, BS | 4,6 | 4,6 | match |
+| Inflation Q3 2026 | row 11, BT | 2,5 | 2,5 | match |
+| Annual average 2020 | row 15, AR | 1,2 | 1,2 | match |
+| Annual average 2021 | row 15, AW | 3,2 | 3,2 | match |
+| Annual average 2022 | row 15, BB | 14,2 | 14,2 | match |
+| Annual average 2023 | row 15, BG | 9,4 | 9,4 | match |
+| Annual average 2024 | row 15, BL | 3,5 | 3,5 | match |
+| Annual average 2025 | row 15, BQ | 4,1 | 4,1 | match |
+| Projection 2026 | Makroekonomski_proekcii_noemvri_2026.pdf, page 1 | 3,6 | "се очекува да изнесува 3,6% (4% во април)" | match |
+| Projection 2027 | same | 3,4 | "3,4% во 2027 година" | match |
+| Projection 2028 | same | 2,2 | "2,2% во 2028 година" | match |
+| Projection 2029 | same | 2,0 | "просек од 2% во 2029 година" | match |
+| Base rate | nbrm.mk home page | 4,25 | "Благајнички записи 4,25 %" | match |
+| NBStat Aug 2026 (total loans/deposits, new loans/deposits) | NBStat API, tables 1 and 2 | 4,67 / 2,18 / 4,70 / 2,72 | same | match |
+| NBStat Sep 2026 | same | 4,68 / 2,19 / 4,94 / 2,70 | same | match |
+| NBStat Oct 2026 | same | 4,67 / 2,23 / 4,65 / 3,11 | same | match |
+
+The page 1 text was read from a rendered image, because the PDF's Cyrillic font has no text layer. In addition to
+the last 3 months, all 60 NBStat months (Nov 2021 – Oct 2026, four series) matched the snapshot exactly. No value had
+to be changed.
+
+NBStat live loading:
+- The reference adapter failed against the real API: the month column has type `t`, and the adapter accepted only
+  `d`.
+- With that fixed (`src/economy/nbstatApi.ts`), the JSON request works, so the app loads NBStat live through TanStack
+  Query. The last good answer is cached on the device.
+- If NBStat fails, the app shows the dated, verified snapshot with "Зачувани објавени податоци". There is no fallback
+  to any other source.
+- The real metadata and data responses of both tables are saved in `__tests__/fixtures/nbstat*.json`.
+
+Each section shows "Извор: НБРМ, …, состојба на …". The projections are labelled "Проекција" and come with "Ова се
+проекции, а не гаранции".
+
+Unit tests (`__tests__/economy.test.ts`, 12 tests):
+- the snapshot values above
+- 60 continuous months
+- the adapter run against the saved NBStat fixtures, giving exactly the snapshot
+- month-label parsing and rejection of broken series
+- the inflation calculator: 1.000 ден., 2026 → 2029 gives 1.077,9, which rounds to 1.078
+- no invented years
+
+Checks: tsc, jest and lint passed.
+
+Emulator (Pixel 8):
+- The screen opened from "Повеќе" and showed 2,5 % for Q3 2026, −2,1 п.п. against Q2, and the projections
+  3,6 / 3,4 / 2,2 / 2,0 %.
+- The inflation calculator showed 1.000 ден. (2026) → 1.034 → 1.057 → 1.078 ден. (2029).
+- On "Каматни стапки", the note read "Вчитано од НБСтат: 18.12.2026 00:11", so the live load worked.
+- The 12-month range showed ноември 2025 – октомври 2026, and 5 years showed ноември 2021 – октомври 2026.
+- Base rate 4,25 %.

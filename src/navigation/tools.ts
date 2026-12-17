@@ -14,6 +14,7 @@ export const toolList = (t: Texts): readonly Tool[] => [
   { title: t.offerAnalysis, icon: 'analysis', href: '/offer-analysis' },
   { title: t.reverseSearch, icon: 'reverse', href: '/reverse-search' },
   { title: t.exchangeRates, icon: 'exchange', href: '/exchange-rates' },
+  { title: t.economicIndicators, icon: 'chart', href: '/economic-indicators' },
   { title: t.map, icon: 'map', href: '/map' },
 ];
 

@@ -76,6 +76,7 @@ export default function RootLayout() {
                   <Stack.Screen name="offer-analysis" options={{ title: t.offerAnalysis }} />
                   <Stack.Screen name="reverse-search" options={{ title: t.reverseSearch }} />
                   <Stack.Screen name="exchange-rates" options={{ title: t.exchangeRates }} />
+                  <Stack.Screen name="economic-indicators" options={{ title: t.economicIndicators }} />
                   <Stack.Screen name="map" options={{ title: t.map }} />
                   <Stack.Screen name="saved-offers" options={{ title: t.savedOffers }} />
                   <Stack.Screen name="saved-comparisons" options={{ title: t.savedComparisons }} />
