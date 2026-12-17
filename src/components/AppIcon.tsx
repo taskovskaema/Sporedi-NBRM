@@ -37,6 +37,7 @@ const symbols = {
   descending: { ios: 'arrow.down', android: 'arrow_downward', web: 'arrow_downward' },
   fixedRate: { ios: 'lock', android: 'lock', web: 'lock' },
   insurance: { ios: 'checkmark.shield', android: 'verified_user', web: 'verified_user' },
+  swap: { ios: 'arrow.left.arrow.right', android: 'swap_horiz', web: 'swap_horiz' },
   calendar: { ios: 'calendar', android: 'calendar_month', web: 'calendar_month' },
   fees: { ios: 'doc.plaintext', android: 'receipt_long', web: 'receipt_long' },
   myLocation: { ios: 'location', android: 'my_location', web: 'my_location' },

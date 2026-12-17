@@ -1,5 +1,6 @@
 import { convert, denarRate } from '@/exchange/convert';
 import { fetchExchangeRates } from '@/exchange/exchangeApi';
+import { flagOf } from '@/exchange/flags';
 import { mapExchangeRates } from '@/exchange/mapExchangeRates';
 import type { ExchangeRate } from '@/exchange/types';
 import { formatNumber } from '@/format/format';
@@ -80,5 +81,25 @@ describe('weekend and holiday fallback', () => {
   it('does not hide server errors', async () => {
     fetchMock.mockResolvedValueOnce(respond(500, {}));
     await expect(fetchExchangeRates(new Date(2026, 11, 16))).rejects.toThrow('500');
+  });
+});
+
+describe('currency flags', () => {
+  it('shows a flag for every currency of the published list', () => {
+    for (const { code } of list?.rates ?? []) {
+      expect([code, flagOf(code)]).not.toEqual([code, null]);
+    }
+  });
+
+  it('uses the EU flag for the euro and North Macedonia for the denar', () => {
+    expect(flagOf('EUR')).toBe('🇪🇺');
+    expect(flagOf('MKD')).toBe('🇲🇰');
+    expect(flagOf('USD')).toBe('🇺🇸');
+  });
+
+  it('has no flag for a currency without a clear country', () => {
+    expect(flagOf('XBA')).toBeNull();
+    expect(flagOf('XDR')).toBeNull();
+    expect(flagOf('ABC')).toBeNull();
   });
 });

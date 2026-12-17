@@ -5,6 +5,7 @@ import { BottomSheet } from '@/components/BottomSheet';
 import { useTexts } from '@/i18n/language';
 import { colors, minTouchSize, spacing } from '@/theme';
 
+import { CurrencyFlag } from './CurrencyFlag';
 import type { ExchangeRate } from './types';
 
 type CurrencySheetProps = {
@@ -32,6 +33,7 @@ export function CurrencySheet(props: CurrencySheetProps) {
               onClose();
             }}
             style={[styles.row, code === selected && styles.selected]}>
+            <CurrencyFlag code={code} />
             <AppText variant="bodyStrong" style={styles.code}>
               {code}
             </AppText>

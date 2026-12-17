@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { RefreshControl, View } from 'react-native';
+import { RefreshControl, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { DataStatus } from '@/components/DataStatus';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { Screen } from '@/components/Screen';
 import { Converter } from '@/exchange/Converter';
-import { RateRow } from '@/exchange/RateRow';
+import { RateDateField } from '@/exchange/RateDateField';
+import { RateRow, RateTableHeader } from '@/exchange/RateRow';
 import { useExchangeRates } from '@/exchange/useExchangeRates';
 import { formatDataDate } from '@/format/format';
 import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
+import { spacing } from '@/theme';
 
 const SOURCE_URL = 'https://www.nbrm.mk/kursna_lista.nspx';
 
@@ -38,26 +40,26 @@ export default function ExchangeRatesScreen() {
     );
   }
 
+  const listDate = formatDataDate(data.date, t);
+
   return (
     <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}>
       <DataStatus updatedAt={dataUpdatedAt} isOffline={isError} />
+      <RateDateField chosenDate={listDate} listDate={listDate} />
+      {isToday(data.date) ? null : <AppText variant="caption">{t.noRatesToday}</AppText>}
       <Converter rates={data.rates} />
-      <View>
+      <View style={styles.titles}>
         <AppText variant="heading" accessibilityRole="header">
           {t.middleRate}
         </AppText>
-        <AppText variant="label">
-          {data.number === null
-            ? t.rateListFor(formatDataDate(data.date, t))
-            : t.numberedRateListFor(data.number, formatDataDate(data.date, t))}
-        </AppText>
-        {isToday(data.date) ? null : (
-          <AppText variant="caption">
-            {t.noRatesToday}
-          </AppText>
+        {data.number === null ? null : (
+          <AppText variant="label">{t.rateListNumber(data.number)}</AppText>
         )}
+      </View>
+      <View>
+        <RateTableHeader />
         {data.rates.map((rate) => (
-          <RateRow key={rate.code} rate={rate} />
+          <RateRow key={rate.code} rate={rate} listDate={listDate} />
         ))}
       </View>
       <AppText
@@ -70,3 +72,7 @@ export default function ExchangeRatesScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  titles: { gap: spacing.xs },
+});

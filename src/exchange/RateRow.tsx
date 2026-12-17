@@ -5,19 +5,25 @@ import { formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';
 import { colors, spacing, useLargeText } from '@/theme';
 
+import { CurrencyFlag } from './CurrencyFlag';
 import type { ExchangeRate } from './types';
 
 const RATE_DECIMALS = 4;
 
-export function RateRow({ rate }: { rate: ExchangeRate }) {
+type RateRowProps = { rate: ExchangeRate; listDate: string };
+
+export function RateRow({ rate, listDate }: RateRowProps) {
   const t = useTexts();
   const { code, name, country, units, middleRate } = rate;
   const largeText = useLargeText();
   return (
     <View accessible style={styles.row}>
-      <AppText variant="bodyStrong" color="navy" style={styles.code}>
-        {code}
-      </AppText>
+      <View style={styles.currency}>
+        <CurrencyFlag code={code} />
+        <AppText variant="bodyStrong" color="navy" style={styles.code}>
+          {code}
+        </AppText>
+      </View>
       <View style={styles.names}>
         <AppText variant="label">{name ?? code}</AppText>
         {country ? (
@@ -27,11 +33,27 @@ export function RateRow({ rate }: { rate: ExchangeRate }) {
         ) : null}
       </View>
       <View style={[styles.value, largeText && styles.wideValue]}>
-        <AppText variant="bodyStrong">{formatNumber(middleRate, t, RATE_DECIMALS)} {t.denar}</AppText>
+        <AppText variant="bodyStrong">
+          {formatNumber(middleRate, t, RATE_DECIMALS)} {t.denar}
+        </AppText>
         <AppText variant="caption" muted>
-          {t.perUnits(units, code)}
+          {units === 1 ? listDate : `${t.perUnits(units, code)} · ${listDate}`}
         </AppText>
       </View>
+    </View>
+  );
+}
+
+export function RateTableHeader() {
+  const t = useTexts();
+  return (
+    <View style={[styles.row, styles.header]} importantForAccessibility="no-hide-descendants">
+      <AppText variant="caption" muted style={styles.headerCurrency}>
+        {t.currency}
+      </AppText>
+      <AppText variant="caption" muted>
+        {t.middleRateColumn}
+      </AppText>
     </View>
   );
 }
@@ -46,8 +68,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.goldOlive,
   },
-  code: { minWidth: 44 },
-  names: { flexGrow: 1, flexShrink: 1 },
+  header: { paddingVertical: spacing.sm, borderBottomColor: colors.gold },
+  headerCurrency: { flex: 1 },
+  currency: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  code: { minWidth: 40 },
+  names: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   value: { alignItems: 'flex-end' },
   wideValue: { flexBasis: '100%' },
 });
