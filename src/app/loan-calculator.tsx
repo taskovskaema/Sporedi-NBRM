@@ -19,7 +19,6 @@ import { useTexts, type Texts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
 import { OfferCard } from '@/offers/OfferCard';
 import { OfferPicker } from '@/offers/OfferPicker';
-import { useBankDirectory } from '@/offers/useBankDirectory';
 
 type RateSource = 'offer' | 'manual';
 
@@ -34,7 +33,6 @@ export default function LoanCalculatorScreen() {
   const feed = useLoans();
   const { data: loans = [] } = feed;
   const { data: currencies = [] } = useCurrencies();
-  const { shortName } = useBankDirectory();
   const [offerId, setOfferId] = useState(params.offerId ?? null);
   const [rateSource, setRateSource] = useState<RateSource>('offer');
   const [amountText, setAmountText] = useState(params.amount ?? '');
@@ -75,7 +73,6 @@ export default function LoanCalculatorScreen() {
           {offer ? (
             <OfferCard
               offer={offer}
-              shortName={shortName(offer.bankName)}
               onPress={() => setPickerVisible(true)}
             />
           ) : null}

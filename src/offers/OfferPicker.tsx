@@ -48,7 +48,6 @@ export function OfferPicker<Item extends Offer>(props: OfferPickerProps<Item>) {
         renderItem={({ item }) => (
           <OfferCard
             offer={item}
-            shortName={shortName(item.bankName)}
             onPress={() => {
               onSelect(item);
               onClose();

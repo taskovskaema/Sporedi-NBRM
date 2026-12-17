@@ -17,7 +17,6 @@ import { formatMonths } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
-import { useBankDirectory } from '@/offers/useBankDirectory';
 
 export default function SavingsCalculatorScreen() {
   const t = useTexts();
@@ -27,7 +26,6 @@ export default function SavingsCalculatorScreen() {
   const { data: deposits, isPending, refetch } = feed;
   const { data: currencies = [] } = useCurrencies();
   const { data: deadlines = [] } = useDepositDeadlines();
-  const { shortName } = useBankDirectory();
   const [offerId, setOfferId] = useState(params.offerId ?? null);
   const [amountText, setAmountText] = useState('');
   const [selectedCurrency, setSelectedCurrency] = useState<string | null>(null);
@@ -94,7 +92,6 @@ export default function SavingsCalculatorScreen() {
         <SavingsCard
           key={result.deposit.id}
           result={result}
-          shortName={shortName(result.deposit.bankName)}
           onPress={() =>
             router.push({
               pathname: '/deposit/[id]',

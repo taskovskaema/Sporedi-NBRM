@@ -213,3 +213,21 @@ Checked on the Android 16 emulator: future days cannot be chosen in the calendar
 (DEM, FRF, ITL …) with "за 100" units, XBA in a neutral circle and the converter starting with USD because that list has
 no EUR; 01.01.1990 shows "Нема податок за избраниот датум" without any rates; "Денес" and a cold restart return to today;
 English. Lists for past dates are kept only in memory and are not written to the device.
+
+## Change 4 – Offer cards redesign (17.12.2026)
+
+Three cards compared with POST `/loan` and `/deposit` (body `{}`) on 17.12.2026:
+
+| Card | API | App |
+|---|---|---|
+| АЛТА банка, Потрошувачки-наменски | totalCostRate 0.28, nominal 0, maxAmount 4000 ЕУР, Фиксна, 2026-12-17 | 0,28 %, 0,00 %, 4.000 ЕУР, Фиксна · Податоци од 17.12.2026 |
+| Халкбанк, Станбени | totalCostRate 3.97, nominal 3, maxAmount 400000 ЕУР, Комбинирана, 2026-12-17 | 3,97 %, 3,00 %, 400.000 ЕУР, Комбинирана · Податоци од 17.12.2026 |
+| Штедилница Можности, deposit | not sight, МКД, nominal 4, 25 months, amount 1000, Фиксна, 2026-12-17 | Орочен депозит · МКД, 4,00 %, 25 месеци, 1.000 ден., Фиксна · Податоци од 17.12.2026 |
+
+Bank logos are bundled in `assets/banks/<bankId>.png` and mapped by bankId. Each one was downloaded from the bank's own
+website (the `baseUrl` from `/bank`): 1, 2, 3, 22, 23, 26, 32, 34, 35, 40, 43, 44, 45. Халкбанк (42) shows the neutral
+circle with its short name: its server blocked the image request, and the logo inside its page has no colour of its own.
+
+Checked on the Android 16 emulator: loans, deposits, savings calculator and reverse search show the new card; tapping
+the card opens the detail; "Додај во споредба" adds and removes as before. On a 720x1280 screen the values wrap to two
+rows; at font scale 1.5 the logo moves above the values and nothing is cut off.

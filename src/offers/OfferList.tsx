@@ -15,7 +15,6 @@ import { colors, spacing } from '@/theme';
 
 import { OfferCard } from './OfferCard';
 import type { SortOption, SortState } from './sorting';
-import { useBankDirectory } from './useBankDirectory';
 
 type OfferFeed = {
   isPending: boolean;
@@ -39,7 +38,6 @@ export function OfferList(props: OfferListProps) {
   const t = useTexts();
   const { feed, offers, sort, sortOptions, activeFilterCount } = props;
   const router = useRouter();
-  const { shortName } = useBankDirectory();
   const [refreshing, setRefreshing] = useState(false);
   const hasData = feed.dataUpdatedAt > 0;
   const sortLabel = sortOptions.find(({ key }) => key === sort.key)?.label ?? '';
@@ -113,9 +111,8 @@ export function OfferList(props: OfferListProps) {
       renderItem={({ item }) => (
         <OfferCard
           offer={item}
-          shortName={shortName(item.bankName)}
           onPress={() => openOffer(item)}
-          action={<CompareToggle offer={item} />}
+          action={<CompareToggle offer={item} compact />}
         />
       )}
     />

@@ -15,7 +15,6 @@ import { formatMonths } from '@/format/format';
 import { parseAmount, toAmountText } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
 import { nameChoices, toggle } from '@/offers/filterChoices';
-import { useBankDirectory } from '@/offers/useBankDirectory';
 import { ReverseCard } from '@/reverse/ReverseCard';
 import { reverseSearch } from '@/reverse/reverseSearch';
 import { colors, spacing } from '@/theme';
@@ -30,7 +29,6 @@ export default function ReverseSearchScreen() {
   const { data: currencies = [] } = useCurrencies();
   const { data: loanTypes } = useLoanTypes();
   const { data: deadlines = [] } = useLoanDeadlines();
-  const { shortName } = useBankDirectory();
   const [paymentText, setPaymentText] = useState(params.payment ?? '');
   const [neededText, setNeededText] = useState('');
   const [months, setMonths] = useState<number | null>(null);
@@ -123,7 +121,6 @@ export default function ReverseSearchScreen() {
       renderItem={({ item }) => (
         <ReverseCard
           match={item}
-          shortName={shortName(item.loan.bankName)}
           onOpen={() =>
             router.push({ pathname: '/loan/[id]', params: { id: String(item.loan.id) } })
           }

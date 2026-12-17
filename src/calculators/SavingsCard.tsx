@@ -12,16 +12,19 @@ import type { SavingsResult } from './savings';
 
 type SavingsCardProps = {
   result: SavingsResult;
-  shortName: string | null;
   onPress: () => void;
 };
 
-export function SavingsCard({ result, shortName, onPress }: SavingsCardProps) {
+export function SavingsCard({ result, onPress }: SavingsCardProps) {
   const t = useTexts();
   const { deposit, summary, isBelowMinimum } = result;
   return (
     <View style={{ gap: spacing.sm }}>
-      <OfferCard offer={deposit} shortName={shortName} onPress={onPress} action={<CompareToggle offer={deposit} />} />
+      <OfferCard
+        offer={deposit}
+        onPress={onPress}
+        action={<CompareToggle offer={deposit} compact />}
+      />
       {isBelowMinimum ? (
         <Notice
           message={t.amountTooLow(formatOfferAmount(deposit.minAmount, deposit.currency, t))}
