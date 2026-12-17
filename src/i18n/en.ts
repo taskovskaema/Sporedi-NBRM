@@ -1,7 +1,7 @@
 import type { Texts } from './mk';
 
 export const en: Texts = {
-  bankHeader: 'National Bank',
+  bankName: 'National Bank of the Republic of North Macedonia',
   language: 'Language',
   languageCode: 'EN',
   languageNames: { mk: 'Македонски', en: 'English' },

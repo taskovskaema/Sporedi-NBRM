@@ -46,6 +46,7 @@ export function LanguageSelector() {
 
 const styles = StyleSheet.create({
   button: {
+    flexShrink: 0,
     minWidth: minTouchSize,
     minHeight: minTouchSize,
     flexDirection: 'row',

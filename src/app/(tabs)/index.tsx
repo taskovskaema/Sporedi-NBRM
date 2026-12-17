@@ -3,12 +3,12 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
+import { BankHeader } from '@/components/BankHeader';
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
-import { LanguageSelector } from '@/i18n/LanguageSelector';
 import { educationTool, toolList } from '@/navigation/tools';
-import { colors, minTouchSize, radius, spacing, useLargeText } from '@/theme';
+import { colors, radius, spacing, useLargeText } from '@/theme';
 
 export default function HomeScreen() {
   const t = useTexts();
@@ -17,12 +17,7 @@ export default function HomeScreen() {
 
   return (
     <Screen padTop>
-      <View style={styles.header}>
-        <AppText variant="heading" color="navy">
-          {t.bankHeader}
-        </AppText>
-        <LanguageSelector />
-      </View>
+      <BankHeader />
 
       <AppText variant="title" accessibilityRole="header">
         {t.overview}
@@ -120,15 +115,6 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: {
-    minHeight: minTouchSize,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.md,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.gold,
-  },
   row: { flexDirection: 'row', gap: spacing.md },
   overviewCard: {
     flex: 1,

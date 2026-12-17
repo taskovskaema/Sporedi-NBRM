@@ -1,5 +1,5 @@
 export const mk = {
-  bankHeader: 'Народна банка',
+  bankName: 'Народна банка на Република Северна Македонија',
   language: 'Јазик',
   languageCode: 'МК',
   languageNames: { mk: 'Македонски', en: 'English' },
