@@ -73,9 +73,8 @@ export const mk = {
   nominalRateCard: 'Номинална стапка',
   annualNominalRate: 'Годишна номинална стапка',
   initialRate: 'Почетна каматна стапка',
-  totalCostRate: 'Стапка на вкупни трошоци (ГСТ)',
-  totalCostRateSort: 'Вкупни трошоци (ГСТ)',
-  totalCostRateCard: 'Стапка на вкупни трошоци (СКТ)',
+  totalCostRate: 'Стапка на вкупни трошоци (СКТ)',
+  totalCostRateSort: 'Вкупни трошоци (СКТ)',
   maxTerm: 'Максимален рок',
   maxAmount: 'Најголем износ',
   minAmount: 'Минимален износ',
@@ -212,7 +211,7 @@ export const mk = {
   offerDetails: 'Детали за понудата',
   costDifference: 'Разлика поради трошоци',
   costBelowNominal:
-    'Институцијата објавила ГСТ пониска од номиналната стапка. Проверете со институцијата.',
+    'Институцијата објавила СКТ пониска од номиналната стапка. Проверете со институцијата.',
   ratePeriods: 'Каматни периоди',
   importantTerms: 'Важни услови',
   analysisNotice: (date: string) =>

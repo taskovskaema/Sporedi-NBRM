@@ -49,7 +49,7 @@ describe('offer card content', () => {
       'Минимален износ',
     ]);
     expect(cardFacts(sight, mk)[1]?.value).toBe('По видување');
-    expect(cardFacts(term, en).map(({ label }) => label)).not.toContain(en.totalCostRateCard);
+    expect(cardFacts(term, en).map(({ label }) => label)).not.toContain(en.totalCostRate);
   });
 
   it('shows rate type and data date in the footer', () => {

@@ -24,7 +24,7 @@ export function cardTitle(offer: Offer, t: Texts): string {
 export function cardFacts(offer: Offer, t: Texts): CardFact[] {
   return offer.kind === 'loan'
     ? [
-        { label: t.totalCostRateCard, value: formatRate(offer.totalCostRate, t) },
+        { label: t.totalCostRate, value: formatRate(offer.totalCostRate, t) },
         { label: t.nominalRateCard, value: formatRate(offer.nominalRate, t) },
         { label: t.maxAmount, value: formatOfferAmount(offer.maxAmount, offer.currency, t) },
       ]
