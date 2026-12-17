@@ -1,4 +1,5 @@
 import type { Offer } from '@/api/types';
+import type { DepositCheck } from '@/calculators/depositCalculation';
 import type { CalculationCheck } from '@/calculators/offerCalculation';
 import { isIndicative } from '@/calculators/offerCalculation';
 import { formatDataDate, formatDateTime, formatMoney, formatMonths, formatOfferAmount, formatRate } from '@/format/format';
@@ -9,6 +10,21 @@ import { offerHeading } from './comparisons';
 import type { ExportTable } from './exportTable';
 
 export type ReadyCalculation = Extract<CalculationCheck, { status: 'ready' }>;
+export type ReadyDeposit = Extract<DepositCheck, { status: 'ready' }>;
+export type OfferCalculationResult =
+  | { kind: 'loan'; result: ReadyCalculation }
+  | { kind: 'deposit'; result: ReadyDeposit }
+  | null;
+
+function depositRows(calculation: ReadyDeposit, t: Texts): ExportTable['rows'] {
+  const money = (value: number) => formatMoney(value, calculation.currency, t);
+  return [
+    { label: t.depositAmount, cells: [formatOfferAmount(calculation.amount, calculation.currency, t)], changed: false },
+    { label: t.term, cells: [formatMonths(calculation.months, t)], changed: false },
+    { label: t.grossInterest, cells: [money(calculation.summary.interest)], changed: false },
+    { label: t.grossPayout, cells: [money(calculation.summary.payout)], changed: false },
+  ];
+}
 
 function calculationRows(offer: Offer, calculation: ReadyCalculation, t: Texts): ExportTable['rows'] {
   const indicative = offer.kind === 'loan' && isIndicative(offer);
@@ -28,12 +44,14 @@ function calculationRows(offer: Offer, calculation: ReadyCalculation, t: Texts):
 
 export function buildOfferExportTable(
   offer: Offer,
-  calculation: ReadyCalculation | null,
+  calculation: OfferCalculationResult,
   t: Texts,
   exportedAt: Date = new Date(),
 ): ExportTable {
   const heading = offerHeading(offer, t);
-  const ownCalculation = calculation !== null && calculation.offerId === offer.id && offer.kind === 'loan';
+  const own = calculation !== null && calculation.kind === offer.kind && calculation.result.offerId === offer.id;
+  const loanResult = own && calculation.kind === 'loan' ? calculation.result : null;
+  const depositResult = own && calculation.kind === 'deposit' ? calculation.result : null;
   const indicative = offer.kind === 'loan' && isIndicative(offer);
   return {
     title: heading,
@@ -41,8 +59,9 @@ export function buildOfferExportTable(
     infoLines: [
       t.exportedAt(formatDateTime(exportedAt.getTime())),
       `${t.dataDate}: ${formatDataDate(offer.timestamp, t)}`,
-      ...(ownCalculation ? [t.calculationExportNote] : []),
-      ...(ownCalculation && indicative ? [t.indicativeNotice] : []),
+      ...(loanResult ? [t.calculationExportNote] : []),
+      ...(loanResult && indicative ? [t.indicativeNotice] : []),
+      ...(depositResult ? [t.depositExportNote, t.grossNotice] : []),
     ],
     header: [t.exportField, heading],
     rows: [
@@ -51,7 +70,8 @@ export function buildOfferExportTable(
       ...offerDetailLines(offer, t).map(({ label, value }) => ({ label, cells: [value], changed: false })),
       { label: t.details, cells: [offer.details ?? t.noInformation], changed: false },
       { label: t.offerPage, cells: [offer.url ?? t.noData], changed: false },
-      ...(ownCalculation ? calculationRows(offer, calculation, t) : []),
+      ...(loanResult ? calculationRows(offer, loanResult, t) : []),
+      ...(depositResult ? depositRows(depositResult, t) : []),
     ],
     source: t.exportSource,
     note: t.exportNote,

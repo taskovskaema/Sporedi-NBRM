@@ -68,8 +68,8 @@ export default function RootLayout() {
                     contentStyle: { backgroundColor: colors.white },
                   }}>
                   <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.home }} />
-                  <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer }} />
-                  <Stack.Screen name="deposit/[id]" options={{ title: t.depositOffer }} />
+                  <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer, headerShown: false }} />
+                  <Stack.Screen name="deposit/[id]" options={{ title: t.depositOffer, headerShown: false }} />
                   <Stack.Screen name="budget" options={{ title: t.myBudget }} />
                   <Stack.Screen name="loan-calculator" options={{ title: t.loanCalculator }} />
                   <Stack.Screen name="savings-calculator" options={{ title: t.savings }} />

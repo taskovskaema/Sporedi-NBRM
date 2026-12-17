@@ -193,7 +193,11 @@ describe('single offer export', () => {
   });
 
   it('adds the applied calculation of the same offer only', () => {
-    const check = appliedFor(applyCalculation({}, offer, input('120000', '240')), offer);
+    const result = appliedFor(applyCalculation({}, offer, input('120000', '240')), offer);
+    if (!result) {
+      throw new Error('not applied');
+    }
+    const check = { kind: 'loan' as const, result };
     const table = buildOfferExportTable(offer, check, mk);
     expect(table.rows.find(({ label }) => label === mk.initialPayment)?.cells[0]).toContain('683,68');
     expect(table.infoLines).toContain(mk.indicativeNotice);

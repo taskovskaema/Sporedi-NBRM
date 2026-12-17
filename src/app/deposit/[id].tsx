@@ -5,5 +5,5 @@ import { OfferDetailScreen } from '@/offers/OfferDetailScreen';
 
 export default function DepositDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  return <OfferDetailScreen id={id} feed={useDeposits()} />;
+  return <OfferDetailScreen id={id} kind="deposit" feed={useDeposits()} />;
 }

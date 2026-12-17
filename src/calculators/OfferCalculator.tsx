@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import type { Loan } from '@/api/types';
-import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
 import { DetailRow } from '@/components/DetailRow';
 import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
 import { formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { useTexts, type Texts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
+import { AppliedCard, EntryCard } from './CalculationCard';
 import { rateChangeNotice, singleRepaymentNotice } from './loanNotices';
-import { LoanResult } from './LoanResult';
 import {
   checkCalculation,
   emptyInput,
@@ -26,6 +26,8 @@ import {
 import { useOfferCalculations } from './OfferCalculationsProvider';
 
 type OfferCalculatorProps = { offer: Loan };
+
+const TERM_YEARS = [5, 10, 15, 20, 25, 30] as const;
 
 const errorsOf = (check: CalculationCheck): CalculationError[] =>
   check.status === 'invalid' ? check.errors : [];
@@ -47,9 +49,9 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
   const t = useTexts();
   const calculations = useOfferCalculations();
   const [draft, setDraft] = useState<CalculationInput | null>(null);
+  const [infoVisible, setInfoVisible] = useState(false);
   const result = calculations.applied(offer);
   const indicative = isIndicative(offer);
-  const paymentLabel = indicative ? t.initialPayment : t.monthlyPayment;
   const notices = [singleRepaymentNotice(offer, t), rateChangeNotice(offer, t)].filter(
     (notice) => notice !== null,
   );
@@ -59,6 +61,9 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
   const hint = check === null ? null : statusHint(check, t);
   const maxAmount = formatOfferAmount(offer.maxAmount, offer.currency, t);
   const maxTerm = formatMonths(offer.maxTermMonths, t);
+  const termYears = TERM_YEARS.filter(
+    (years) => offer.maxTermMonths === null || years * 12 <= offer.maxTermMonths,
+  );
 
   const openEditor = () => setDraft(calculations.draft(offer));
   const discard = () => setDraft(null);
@@ -68,68 +73,58 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
       setDraft(null);
     }
   };
+  const update = (change: Partial<CalculationInput>) =>
+    setDraft((current) => ({ ...(current ?? emptyInput), ...change }));
   const amountError = errors.includes('amountTooHigh') ? t.amountTooHigh(maxAmount) : t.enterAmount;
   const monthsError = errors.includes('termTooLong') ? t.termTooLong(maxTerm) : t.enterMonths;
 
   return (
-    <View style={styles.container}>
+    <View>
       {result ? (
-        <View style={styles.box}>
-          <AppText variant="heading" accessibilityRole="header">
-            {t.yourCalculation}
-          </AppText>
-          <View>
-            <DetailRow
-              label={t.loanAmount}
-              value={formatOfferAmount(result.amount, result.currency, t)}
-              strong
-            />
-            <DetailRow label={t.repaymentTerm} value={formatMonths(result.months, t)} strong />
-          </View>
-          <LoanResult
-            terms={{ principal: result.amount, annualRate: result.annualRate, months: result.months }}
-            currency={result.currency}
-            paymentLabel={indicative ? t.initialPayment : undefined}
-          />
+        <AppliedCard
+          label={t.estimatedInitialPayment}
+          value={formatMoney(result.summary.monthlyPayment, result.currency, t)}
+          columns={[
+            { label: t.loanAmount, value: formatOfferAmount(result.amount, result.currency, t) },
+            { label: t.repaymentTerm, value: formatMonths(result.months, t) },
+          ]}
+          onInfo={() => setInfoVisible(true)}
+          onEdit={openEditor}
+          onClear={() => calculations.clear(offer.id)}>
           {indicative ? (
-            <AppText variant="caption" style={styles.indicative}>
-              {t.indicativeNotice}
+            <AppText variant="caption" muted>
+              {t.indicativeShort}
             </AppText>
           ) : null}
-          {notices.map(({ message, quotes }) => (
-            <Notice key={message} message={message} quotes={quotes} />
-          ))}
-          <View style={styles.actions}>
-            <Button title={t.changeCalculation} icon="edit" variant="secondary" onPress={openEditor} />
-            <Button
-              title={t.clear}
-              accessibilityLabel={t.clearCalculation}
-              variant="secondary"
-              onPress={() => calculations.clear(offer.id)}
+        </AppliedCard>
+      ) : (
+        <EntryCard title={t.calculateInstallment} hint={t.calculateInstallmentHint} onPress={openEditor} />
+      )}
+
+      <BottomSheet
+        visible={result !== null && infoVisible}
+        title={t.estimatedInitialPayment}
+        onClose={() => setInfoVisible(false)}>
+        {result ? (
+          <View>
+            <DetailRow label={t.totalPaid} value={formatMoney(result.summary.totalPaid, result.currency, t)} strong />
+            <DetailRow
+              label={t.totalInterest}
+              value={formatMoney(result.summary.totalInterest, result.currency, t)}
+              strong
             />
           </View>
-        </View>
-      ) : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t.calculateInstallment}
-          accessibilityHint={t.calculateInstallmentHint}
-          onPress={openEditor}
-          style={({ pressed }) => [styles.box, styles.entry, pressed && styles.pressed]}>
-          <View style={styles.tile}>
-            <AppIcon name="calculator" size={24} />
-          </View>
-          <View style={styles.entryText}>
-            <AppText variant="label" color="navy">
-              {t.calculateInstallment}
-            </AppText>
-            <AppText variant="caption" muted>
-              {t.calculateInstallmentHint}
-            </AppText>
-          </View>
-          <AppIcon name="chevronRight" size={20} />
-        </Pressable>
-      )}
+        ) : null}
+        <AppText>{t.loanResultNotice}</AppText>
+        {indicative ? (
+          <AppText variant="caption" style={styles.indicative}>
+            {t.indicativeNotice}
+          </AppText>
+        ) : null}
+        {notices.map(({ message, quotes }) => (
+          <Notice key={message} message={message} quotes={quotes} />
+        ))}
+      </BottomSheet>
 
       <BottomSheet
         visible={draft !== null}
@@ -147,7 +142,7 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
         <NumberField
           label={t.loanAmount}
           value={draft?.amountText ?? ''}
-          onChange={(amountText) => setDraft((current) => ({ ...(current ?? emptyInput), amountText }))}
+          onChange={(amountText) => update({ amountText })}
           isValid={!errors.includes('amountInvalid') && !errors.includes('amountTooHigh')}
           errorMessage={amountError}
           suffix={offer.currency ?? undefined}
@@ -155,12 +150,25 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
         <NumberField
           label={t.repaymentTermMonths}
           value={draft?.monthsText ?? ''}
-          onChange={(monthsText) => setDraft((current) => ({ ...(current ?? emptyInput), monthsText }))}
+          onChange={(monthsText) => update({ monthsText })}
           isValid={!errors.includes('monthsInvalid') && !errors.includes('termTooLong')}
           errorMessage={monthsError}
           suffix={t.monthsUnit}
           integer
         />
+        {termYears.length > 0 ? (
+          <View style={styles.years}>
+            {termYears.map((years) => (
+              <Chip
+                key={years}
+                label={t.yearsShort(years)}
+                accessibilityLabel={t.termInYears(years)}
+                selected={draft?.monthsText.trim() === String(years * 12)}
+                onPress={() => update({ monthsText: String(years * 12) })}
+              />
+            ))}
+          </View>
+        ) : null}
         {errors.includes('rateMissing') ? <Notice message={t.rateMissing} /> : null}
         {hint ? (
           <AppText muted accessibilityLiveRegion="polite">
@@ -169,10 +177,10 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
         ) : null}
         {check?.status === 'ready' ? (
           <View style={styles.preview} accessibilityLiveRegion="polite">
-            <AppText variant="label" color="white">
-              {paymentLabel}
+            <AppText variant="label" muted>
+              {t.estimatedInitialPayment}
             </AppText>
-            <AppText variant="title" color="gold">
+            <AppText variant="title" color="navy">
               {formatMoney(check.summary.monthlyPayment, check.currency, t)}
             </AppText>
           </View>
@@ -199,25 +207,7 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
 }
 
 const styles = StyleSheet.create({
-  container: { gap: spacing.md },
-  box: {
-    gap: spacing.md,
-    padding: spacing.lg,
-    borderRadius: radius.lg,
-    backgroundColor: colors.bgLight,
-  },
-  entry: { flexDirection: 'row', alignItems: 'center' },
-  entryText: { flex: 1, gap: spacing.xs },
-  tile: {
-    width: minTouchSize,
-    height: minTouchSize,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.md,
-    backgroundColor: colors.white,
-  },
-  pressed: { opacity: 0.7 },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  years: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   indicative: {
     padding: spacing.md,
     borderRadius: radius.sm,
@@ -229,6 +219,6 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    backgroundColor: colors.navyDeep,
+    backgroundColor: colors.bgLight,
   },
 });

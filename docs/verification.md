@@ -404,3 +404,70 @@ Checked on the Android 16 emulator in Expo Go (live data, ids of 17.12.2026):
   - ТТК: 300.000 ЕУР, 240, 3.3 %, СКТ 3.48 %
   - Стопанска: 300.000 МКД, 84, 5.5 %, 7.7 %, "Потоа променлива стапка 8.55%"
   - АЛТА: 4.000 ЕУР, 48, 0 %, 0.28 %
+
+## Change 16: Restyle offer details screens (17.12.2026)
+
+Loan and deposit details now use the white layout from `docs/design/LoanDetails/details-*.png`. The data, calculator
+rules, id matching and formulas are unchanged from Change 15.
+
+Layout:
+- Top bar: "‹ Кредити" / "‹ Депозити", share (the Change 11 PDF export) and the heart (the saved-offers store). The stack
+  header is hidden on these two routes.
+- Header: logo from the `/bank` linking, full bank name and offer type.
+- Calculation card, then "Финансиски услови":
+  - Loans: СКТ and nominal rate with info icons that open the glossary, then Најголем износ, Максимален рок and Тип на
+    камата.
+  - Deposits: nominal rate and term, then minimum amount, currency and interest type.
+- Two collapsible sections:
+  - "Услови за кредитот" / "Услови за депозитот". A missing value shows "Нема наведени информации".
+  - "Дополнителни информации": the quoted `additionalData` and "Анализа на понуда".
+- "Ажурирано на", and the source note.
+- Sticky "Додај во споредба" / "Во споредба" button, using the existing compare rules.
+- "Посети ја страницата на банката", shown only when the offer link is HTTPS and on a domain the bank lists in `/bank`
+  (`baseUrl`, `loanUrl`, `depositUrl`, with or without "www."). On 17.12.2026 this hides the ЦКБ `shorturl.at` links
+  and four deposits whose `urlDeposit` holds a product name instead of a link.
+
+Interest type note: only sentences from `additionalData` that state a fixed period ("првите 5 години") are shown,
+quoted literally, when the existing X-ray rate-period detection finds one. Nothing is worked out from the maximum term.
+
+Deposit estimate ("Пресметај проценета камата" → "Проценета камата"): the CLAUDE.md simple-interest formula. A number is
+shown only for a term deposit with a fixed rate, a nominal rate and a term. When interest is paid up front, the
+"антиципативна исплата" sentence is quoted. Sight, variable/combined, missing data and up-front interest show the
+reason instead. The amount must be at least the offer's minimum. The result is labelled as gross.
+
+Removed: the navy hero layout (`OfferDetail.tsx`), `CompareToggle`, the labelled save toggle, the `paymentLabel` prop
+added in Change 15, and six texts nothing uses any more.
+
+Unit tests (`__tests__/offerDetails.test.ts`, real fixture rows):
+- Deposit estimate rules and the reference value 100.000 @ 2,3 % / 36 m → 6.900,00.
+- Back, switching offers and clearing.
+- The deposit export.
+- The bank link check: accepted links, `shorturl.at`, plain HTTP, look-alike hosts, user-info.
+- The quoted interest type note.
+
+Checked on the Android 16 emulator in Expo Go (live data, ids of 17.12.2026):
+- **АЛТА 62316 (0 %):** layout as in the reference, the 0 % notice, СКТ 0,28 %.
+- **ТТК 62224:**
+  - No calculation. Entering 120000 and tapping "20 год." fills 240 and gives 683,68 ЕУР, then it was applied.
+  - The info icon shows total 164.083,77 and interest 44.083,77, the notes, and the quoted later-rate sentence.
+  - Change → 100000 + "Назад" kept 120.000. Change → 100000 + "Примени" gave 569,74. "Исчисти" restored the empty
+    card.
+  - Both sections expanded. X-ray opened. Compare toggled. The deposit gave the different-kind dialog.
+  - The share icon saved a PDF with the calculation rows and Cyrillic.
+  - The bank link opened Chrome.
+- **Deposits:**
+  - Комерцијална 96109: 500 → "Износот е помал од минималниот...". 100.000 → 600,00 ден. (gross 100.600,00). Then
+    applied, back without applying, clear, and PDF export.
+  - ФУЛМ 120272 (variable), АЛТА 120374 (sight, minimum "Нема податок") and Стопанска 120232 (up-front interest,
+    quoted; link hidden) show the reason and no number.
+- **720×1280 at font scale 1.5:** the bank name and type wrap after the hyphen, metrics and rows stack, nothing is cut
+  off, and the last content scrolls fully above the sticky footer.
+- **sporedi.nbrm.mk vs the app (17.12.2026):**
+  - Loans:
+    - ТТК: 300.000 ЕУР, 240, 3.3 %, 3.48 %
+    - Стопанска: 300.000 МКД, 84, 5.5 %, 7.7 %
+    - АЛТА: 4.000 ЕУР, 48, 0 %, 0.28 %
+  - Deposits:
+    - Комерцијална: 1.000 МКД, 12, Фиксна, 0.60 %
+    - Стопанска: 300.000 МКД, 25, Фиксна, 3.70 %, "антиципативна исплата"
+    - ФУЛМ: 2.000 МКД, 1, Варијабилна, 0.45 %

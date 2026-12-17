@@ -55,6 +55,9 @@ const symbols = {
   download: { ios: 'arrow.down.to.line', android: 'download', web: 'download' },
   bookmark: { ios: 'bookmark', android: 'bookmark_border', web: 'bookmark_border' },
   edit: { ios: 'pencil', android: 'edit', web: 'edit' },
+  info: { ios: 'info.circle', android: 'info', web: 'info' },
+  clock: { ios: 'clock', android: 'schedule', web: 'schedule' },
+  chevronUp: { ios: 'chevron.up', android: 'keyboard_arrow_up', web: 'keyboard_arrow_up' },
 } as const satisfies Record<string, PlatformSymbol>;
 
 export type IconName = keyof typeof symbols;

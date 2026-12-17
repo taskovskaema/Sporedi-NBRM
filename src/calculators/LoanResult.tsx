@@ -12,9 +12,9 @@ import { colors, radius, spacing } from '@/theme';
 
 import { AmortizationTable } from './AmortizationTable';
 
-type LoanResultProps = { terms: LoanTerms; currency: string | null; paymentLabel?: string };
+type LoanResultProps = { terms: LoanTerms; currency: string | null };
 
-export function LoanResult({ terms, currency, paymentLabel }: LoanResultProps) {
+export function LoanResult({ terms, currency }: LoanResultProps) {
   const t = useTexts();
   const [tableVisible, setTableVisible] = useState(false);
   const summary = summarizeLoan(terms);
@@ -25,15 +25,9 @@ export function LoanResult({ terms, currency, paymentLabel }: LoanResultProps) {
   return (
     <View style={styles.container}>
       <View style={styles.hero}>
-        {paymentLabel ? (
-          <AppText variant="label" color="white">
-            {paymentLabel}
-          </AppText>
-        ) : (
-          <Term variant="label" color="white">
-            {t.monthlyPayment}
-          </Term>
-        )}
+        <Term variant="label" color="white">
+          {t.monthlyPayment}
+        </Term>
         <AppText variant="title" color="gold">
           {formatMoney(summary.monthlyPayment, currency, t)}
         </AppText>
