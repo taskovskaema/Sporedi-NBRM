@@ -417,6 +417,11 @@ export const mk = {
   visitBankPage: 'Посети ја страницата на банката',
   noEstimateInAdvance:
     'Понудата наведува антиципативна (однапред) исплата на камата, а оваа пресметка важи само за камата исплатена на крајот на рокот.',
+  saveAllOffers: 'Зачувај ги сите понуди',
+  savedAllOffers: (added: number, skipped: number) =>
+    `${added === 1 ? 'Зачувана е 1 понуда' : `Зачувани се ${added} понуди`} во „Зачувани понуди“.${
+      skipped > 0 ? ` ${skipped === 1 ? '1 веќе беше зачувана' : `${skipped} веќе беа зачувани`}.` : ''
+    }`,
 };
 
 export type Texts = typeof mk;

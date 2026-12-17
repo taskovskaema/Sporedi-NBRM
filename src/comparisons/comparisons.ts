@@ -46,10 +46,22 @@ export function createComparison(
   };
 }
 
+function uniqueId(list: readonly SavedComparison[], id: string): string {
+  const taken = new Set(list.map((item) => item.id));
+  let candidate = id;
+  for (let copy = 2; taken.has(candidate); copy += 1) {
+    candidate = `${id}-${copy}`;
+  }
+  return candidate;
+}
+
 export const addComparison = (
   list: readonly SavedComparison[],
   comparison: SavedComparison,
-): SavedComparison[] => [comparison, ...list.filter(({ id }) => id !== comparison.id)];
+): SavedComparison[] => [{ ...comparison, id: uniqueId(list, comparison.id) }, ...list];
+
+export const newestFirst = (list: readonly SavedComparison[]): SavedComparison[] =>
+  [...list].sort((first, second) => Date.parse(second.savedAt) - Date.parse(first.savedAt));
 
 export function renameComparison(
   list: readonly SavedComparison[],

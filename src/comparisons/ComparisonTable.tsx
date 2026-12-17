@@ -6,7 +6,7 @@ import { Notice } from '@/components/Notice';
 import { breakAfterHyphens } from '@/format/format';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, fonts, radius, spacing } from '@/theme';
 
 import { cellText, type ComparisonView } from './comparisons';
 
@@ -32,7 +32,7 @@ export function ComparisonTable({ view }: { view: ComparisonView }) {
             key={`${heading}-${index}`}
             variant="bodyStrong"
             color={current ? 'navy' : 'text'}
-            style={styles.column}>
+            style={[styles.column, index > 0 && styles.divided]}>
             {breakAfterHyphens(heading)}
           </AppText>
         ))}
@@ -49,7 +49,7 @@ export function ComparisonTable({ view }: { view: ComparisonView }) {
               return `${offer?.heading ?? ''}: ${text.replace(/\.$/, '')}`;
             })
             .join('. ')}`}>
-          <Term variant="caption" muted style={styles.label}>
+          <Term variant="label" color="navy" style={styles.label}>
             {row.label}
           </Term>
           {row.changed ? (
@@ -65,7 +65,7 @@ export function ComparisonTable({ view }: { view: ComparisonView }) {
                 <AppText
                   key={`${row.label}-${index}`}
                   variant={cell.changed ? 'cellStrong' : 'cell'}
-                  style={styles.column}>
+                  style={[styles.column, index > 0 && styles.divided]}>
                   {offer ? breakAfterHyphens(cellText(cell, view, offer, t)) : t.noData}
                 </AppText>
               );
@@ -79,14 +79,22 @@ export function ComparisonTable({ view }: { view: ComparisonView }) {
 
 const styles = StyleSheet.create({
   container: { gap: spacing.sm },
-  headings: { flexDirection: 'row', gap: spacing.md, paddingTop: spacing.sm },
+  headings: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    paddingTop: spacing.sm,
+    paddingHorizontal: spacing.sm,
+    paddingBottom: spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.goldOlive,
+  },
   column: { flex: 1, minWidth: 0 },
   row: {
     gap: spacing.xs,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.goldOlive,
   },
   changedRow: {
     borderLeftWidth: 4,
@@ -94,7 +102,12 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     backgroundColor: colors.bgLight,
   },
-  label: { textAlign: 'left' },
+  label: { textAlign: 'left', fontFamily: fonts.semiBold },
+  divided: {
+    paddingLeft: spacing.sm,
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderLeftColor: colors.goldOlive,
+  },
   badge: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  cells: { flexDirection: 'row', gap: spacing.md },
+  cells: { flexDirection: 'row', gap: spacing.sm },
 });

@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
-import { formatSavedAt, offerHeading, type SavedComparison } from '@/comparisons/comparisons';
+import { formatSavedAt, newestFirst, offerHeading, type SavedComparison } from '@/comparisons/comparisons';
 import { useComparisons } from '@/comparisons/ComparisonsProvider';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
@@ -47,7 +47,7 @@ export default function SavedComparisonsScreen() {
         {comparisons.length === 0 ? (
           <MessageView icon="bookmark" title={t.noSavedComparisons} message={t.savedComparisonsHelp} />
         ) : (
-          comparisons.map((comparison) => (
+          newestFirst(comparisons).map((comparison) => (
             <View key={comparison.id} style={styles.card}>
               <AppText variant="heading" color="navy">
                 {comparison.name}

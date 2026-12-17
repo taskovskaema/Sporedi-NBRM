@@ -416,4 +416,9 @@ export const en: Texts = {
   visitBankPage: "Visit the bank's page",
   noEstimateInAdvance:
     'The offer states that interest is paid in advance, and this calculation applies only to interest paid at the end of the term.',
+  saveAllOffers: 'Save all offers',
+  savedAllOffers: (added, skipped) =>
+    `${added === 1 ? '1 offer was' : `${added} offers were`} added to "Saved offers".${
+      skipped > 0 ? ` ${skipped === 1 ? '1 was' : `${skipped} were`} already saved.` : ''
+    }`,
 };

@@ -3,7 +3,7 @@ import { createContext, use, useEffect, useState, type ReactNode } from 'react';
 
 import type { Offer } from '@/api/types';
 
-import { isSaved, parseSaved, toggleSaved, type SavedOffer } from './saved';
+import { isSaved, parseSaved, saveAllOffers, toggleSaved, type SavedOffer } from './saved';
 
 const STORAGE_KEY = 'sporedi.saved.v1';
 
@@ -12,6 +12,7 @@ type SavedContextValue = {
   isSaved: (offer: Offer) => boolean;
   toggle: (offer: Offer) => void;
   remove: (entry: SavedOffer) => void;
+  saveAll: (offers: readonly Offer[]) => { added: number; skipped: number };
 };
 
 const SavedContext = createContext<SavedContextValue | null>(null);
@@ -41,6 +42,13 @@ export function SavedProvider({ children }: { children: ReactNode }) {
         isSaved: (offer) => isSaved(saved, offer),
         toggle: (offer) => update(toggleSaved(saved, offer)),
         remove: (entry) => update(saved.filter((item) => item !== entry)),
+        saveAll: (offers) => {
+          const result = saveAllOffers(saved, offers);
+          if (result.added > 0) {
+            update(result.saved);
+          }
+          return { added: result.added, skipped: result.skipped };
+        },
       }}>
       {children}
     </SavedContext>

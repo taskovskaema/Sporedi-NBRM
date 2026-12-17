@@ -471,3 +471,29 @@ Checked on the Android 16 emulator in Expo Go (live data, ids of 17.12.2026):
     - Комерцијална: 1.000 МКД, 12, Фиксна, 0.60 %
     - Стопанска: 300.000 МКД, 25, Фиксна, 3.70 %, "антиципативна исплата"
     - ФУЛМ: 2.000 МКД, 1, Варијабилна, 0.45 %
+
+## Change 12: Saved comparisons and compare table (17.12.2026)
+
+Checked against what Change 11 already provided:
+- "Зачувај споредба" already created a new entry each time, with the time in the id. Two saves in the same millisecond
+  could still share an id and replace each other. `addComparison` now makes the id unique and never removes an
+  earlier comparison. The compare screen links to the id that was actually stored.
+- "Зачувани споредби" already listed the offers compared and the save date, with open, rename and delete. The list is
+  now sorted by save date, newest first, instead of relying on storage order.
+- Opening a comparison already used live data and marked changed values. That is unchanged.
+- New: "Зачувај ги сите понуди" on an opened comparison. It adds each offer (the current data, or the saved snapshot if
+  the offer is gone) to the existing saved-offers store and skips offers already saved. A notice says how many were
+  added and how many were already saved.
+
+Table styling (compare screen, opened saved comparison and PDF):
+- Row headings are navy `#0D3D73` in Montserrat SemiBold; values are regular `#1A2342`. Contrast on white is above
+  10:1 for both.
+- A thin `#AEA35F` line (the palette's goldOlive) separates rows and offer columns. It replaces `#EBEFF5`, which was
+  almost invisible on white.
+- The lowest value (compare screen) and changed values (saved comparison) stay bold, as set in Changes 7 and 11.
+
+Unit tests (`__tests__/comparisons.test.ts`): three saves of the same comparison keep three entries with distinct ids,
+newest-first order, save-all with skipping and the confirmation text, and the PDF table style.
+
+As requested, this step was checked with tsc, jest and lint only. The emulator, large-text and sporedi.nbrm.mk checks
+are left for the final full test.

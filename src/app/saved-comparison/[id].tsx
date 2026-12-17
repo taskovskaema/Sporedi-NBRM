@@ -14,9 +14,11 @@ import { Button } from '@/components/Button';
 import { DataStatus } from '@/components/DataStatus';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
+import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
 import { SourceNote } from '@/components/SourceNote';
 import { useTexts } from '@/i18n/language';
+import { useSaved } from '@/saved/SavedProvider';
 
 export default function SavedComparisonScreen() {
   const t = useTexts();
@@ -28,6 +30,8 @@ export default function SavedComparisonScreen() {
   const feed = comparison?.kind === 'deposit' ? deposits : loans;
   const [exporting, setExporting] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const { saveAll } = useSaved();
+  const [savedAllMessage, setSavedAllMessage] = useState<string | null>(null);
 
   if (!comparison) {
     return (
@@ -60,6 +64,16 @@ export default function SavedComparisonScreen() {
             {t.savedComparisonDataNote}
           </AppText>
           <ComparisonTable view={view} />
+          <Button
+            title={t.saveAllOffers}
+            icon="heart"
+            variant="secondary"
+            onPress={() => {
+              const result = saveAll(view.offers.map(({ current, snapshot }) => current ?? snapshot));
+              setSavedAllMessage(t.savedAllOffers(result.added, result.skipped));
+            }}
+          />
+          {savedAllMessage ? <Notice message={savedAllMessage} /> : null}
           <Button title={t.exportComparison} icon="share" onPress={() => setExporting(true)} />
           <SourceNote />
           <ExportSheet

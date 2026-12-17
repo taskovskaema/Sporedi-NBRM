@@ -21,6 +21,21 @@ export function toggleSaved(
     : [...saved, { ...toComparedOffer(offer), savedAt: now.toISOString() }];
 }
 
+export function saveAllOffers(
+  saved: readonly SavedOffer[],
+  offers: readonly Offer[],
+  now: Date = new Date(),
+): { saved: readonly SavedOffer[]; added: number; skipped: number } {
+  const next: SavedOffer[] = [...saved];
+  for (const offer of offers) {
+    if (!isSaved(next, offer)) {
+      next.push({ ...toComparedOffer(offer), savedAt: now.toISOString() });
+    }
+  }
+  const added = next.length - saved.length;
+  return { saved: next, added, skipped: offers.length - added };
+}
+
 export const savedOfKind = (
   saved: readonly SavedOffer[],
   kind: Offer['kind'],

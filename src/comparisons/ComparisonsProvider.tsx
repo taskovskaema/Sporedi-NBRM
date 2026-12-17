@@ -13,7 +13,7 @@ const STORAGE_KEY = 'sporedi.comparisons.v1';
 
 type ComparisonsContextValue = {
   comparisons: readonly SavedComparison[];
-  add: (comparison: SavedComparison) => void;
+  add: (comparison: SavedComparison) => string;
   rename: (id: string, name: string) => void;
   remove: (id: string) => void;
 };
@@ -42,7 +42,11 @@ export function ComparisonsProvider({ children }: { children: ReactNode }) {
     <ComparisonsContext
       value={{
         comparisons,
-        add: (comparison) => update(addComparison(comparisons, comparison)),
+        add: (comparison) => {
+          const next = addComparison(comparisons, comparison);
+          update(next);
+          return next[0]?.id ?? comparison.id;
+        },
         rename: (id, name) => update(renameComparison(comparisons, id, name)),
         remove: (id) => update(deleteComparison(comparisons, id)),
       }}>

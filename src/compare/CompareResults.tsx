@@ -5,7 +5,7 @@ import { AppText } from '@/components/AppText';
 import { Term } from '@/glossary/Term';
 import { breakAfterHyphens } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, fonts, radius, spacing } from '@/theme';
 
 import { differs, type CompareRow } from './compareRows';
 
@@ -90,18 +90,18 @@ export function CompareRowList({ rows, names, onlyDifferences }: CompareRowListP
     <View>
       {shown.map((row) => (
         <View key={row.label} style={styles.row}>
-          <Term variant="caption" muted style={styles.centered}>
+          <Term variant="label" color="navy" style={[styles.centered, styles.rowHeading]}>
             {row.label}
           </Term>
           <View
             accessible
             accessibilityLabel={`${row.label}. ${row.cells.map(({ text }, index) => `${names[index] ?? ''}: ${text}`).join('. ')}`}
-            style={styles.columns}>
+            style={styles.cellColumns}>
             {row.cells.map(({ text, isLowest }, index) => (
               <AppText
                 key={`${names[index] ?? ''}-${index}`}
                 variant={isLowest ? 'cellStrong' : 'cell'}
-                style={[styles.column, styles.centered]}>
+                style={[styles.column, styles.centered, index > 0 && styles.divided]}>
                 {breakAfterHyphens(text)}
               </AppText>
             ))}
@@ -129,6 +129,13 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     paddingVertical: spacing.md,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.goldOlive,
+  },
+  rowHeading: { fontFamily: fonts.semiBold },
+  cellColumns: { flexDirection: 'row', gap: spacing.sm },
+  divided: {
+    paddingLeft: spacing.sm,
+    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderLeftColor: colors.goldOlive,
   },
 });

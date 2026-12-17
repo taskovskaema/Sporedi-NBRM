@@ -199,8 +199,7 @@ export default function CompareScreen() {
                 onPress={() => {
                   const comparison = createComparison(offers, t);
                   if (comparison) {
-                    addComparison(comparison);
-                    setSavedNotice({ id: comparison.id, offerKey });
+                    setSavedNotice({ id: addComparison(comparison), offerKey });
                   }
                 }}
               />

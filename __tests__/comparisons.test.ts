@@ -9,6 +9,7 @@ import {
   createComparison,
   deleteComparison,
   liveView,
+  newestFirst,
   parseComparisons,
   renameComparison,
   viewComparison,
@@ -16,6 +17,7 @@ import {
 import { buildExportTable, exportFileName, tableLines, toCsv, toHtml, toXlsxBase64 } from '@/comparisons/exportTable';
 import { en } from '@/i18n/en';
 import { mk } from '@/i18n/mk';
+import { saveAllOffers, toggleSaved } from '@/saved/saved';
 
 import depositFixture from './fixtures/deposit.json';
 import loanFixture from './fixtures/loan.json';
@@ -156,5 +158,43 @@ describe('comparison export', () => {
     expect(exportFileName('Стопанска / ТТК: "А"', 'pdf', new Date(2026, 11, 17, 9, 5))).toBe(
       'Стопанска_ТТК_А_2026-12-17_0905.pdf',
     );
+  });
+});
+
+describe('Change 12: saving comparisons', () => {
+  it('adds every save as a new comparison and never overwrites one', () => {
+    const comparison = saved();
+    const once = addComparison([], comparison);
+    const twice = addComparison(once, comparison);
+    const thrice = addComparison(twice, comparison);
+    expect(thrice).toHaveLength(3);
+    expect(new Set(thrice.map(({ id }) => id)).size).toBe(3);
+    expect(thrice.map(({ offers }) => offers.length)).toEqual([2, 2, 2]);
+  });
+
+  it('lists saved comparisons newest first', () => {
+    const older = createComparison([first, second], mk, new Date(Date.UTC(2026, 11, 1)));
+    const newer = createComparison([second, third], mk, new Date(Date.UTC(2026, 11, 17)));
+    if (!older || !newer) throw new Error('not created');
+    const list = [older, newer];
+    expect(newestFirst(list).map(({ id }) => id)).toEqual([newer.id, older.id]);
+  });
+
+  it('saves all offers of a comparison and skips ones already saved', () => {
+    const start = toggleSaved([], second, savedAt);
+    const result = saveAllOffers(start, [first, second, third], savedAt);
+    expect(result.added).toBe(2);
+    expect(result.skipped).toBe(1);
+    expect(result.saved).toHaveLength(3);
+    const again = saveAllOffers(result.saved, [first, second, third], savedAt);
+    expect(again.added).toBe(0);
+    expect(mk.savedAllOffers(2, 1)).toBe('Зачувани се 2 понуди во „Зачувани понуди“. 1 веќе беше зачувана.');
+  });
+
+  it('styles row headings darker than values in the PDF table', () => {
+    const html = toHtml(buildExportTable(liveView([first, second], mk), 'Т', mk, savedAt), mk);
+    expect(html).toContain('tbody th{background:#F0F4FA;color:#0D3D73;font-weight:600');
+    expect(html).toContain('td{font-weight:400;color:#1A2342}');
+    expect(html).toContain('th,td{border:1px solid #AEA35F;');
   });
 });
