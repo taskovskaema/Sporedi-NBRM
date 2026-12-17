@@ -1,6 +1,5 @@
 import { View } from 'react-native';
 
-import { CompareToggle } from '@/compare/CompareToggle';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { DetailRow } from '@/components/DetailRow';
@@ -25,7 +24,6 @@ export function ReverseCard({ match, onOpen, onCalculate }: ReverseCardProps) {
       <OfferCard
         offer={loan}
         onPress={onOpen}
-        action={<CompareToggle offer={loan} compact />}
       />
       <View>
         <DetailRow label={t.possibleLoan} value={formatMoney(principal, loan.currency, t)} strong />

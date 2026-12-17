@@ -32,7 +32,7 @@ describe('offer card content', () => {
     expect(cardTitle(loan, mk)).toBe(raw?.loanTypeDescription);
     expect(cardFacts(loan, mk).map(({ label }) => label)).toEqual([
       'Стапка на вкупни трошоци (СКТ)',
-      'Номинална стапка',
+      'Номинална каматна стапка',
       'Најголем износ',
     ]);
     expect(cardFacts(loan, mk)[0]?.value).toContain(String(raw?.totalCostRate).replace('.', ','));
@@ -44,7 +44,7 @@ describe('offer card content', () => {
     expect(cardTitle(term, mk)).toBe(`Орочен депозит · ${term.currency}`);
     expect(cardTitle(sight, mk)).toBe(`Депозит по видување · ${sight.currency}`);
     expect(cardFacts(term, mk).map(({ label }) => label)).toEqual([
-      'Номинална стапка',
+      'Номинална каматна стапка',
       'Рок',
       'Минимален износ',
     ]);
@@ -52,10 +52,21 @@ describe('offer card content', () => {
     expect(cardFacts(term, en).map(({ label }) => label)).not.toContain(en.totalCostRate);
   });
 
-  it('shows rate type and data date in the footer', () => {
+  it('shows the rate type chip and the maximum term for loans', () => {
     const loan = firstLoan();
-    const [year, month, day] = (loan.timestamp ?? '').slice(0, 10).split('-');
-    expect(cardFooter(loan, mk)).toBe(`${loan.rateType} · Податоци од ${day}.${month}.${year}`);
+    const footer = cardFooter(loan, mk);
+    expect(footer.rateType).toBe(`${loan.rateType} камата`);
+    expect(footer.isFixed).toBe(loan.rateType === 'Фиксна');
+    expect(footer.detail).toBe(`До ${mk.months(loan.maxTermMonths ?? 0)}`);
+    expect(cardFooter({ ...loan, rateType: 'Фиксна' }, mk).isFixed).toBe(true);
+    expect(cardFooter({ ...loan, rateType: 'Варијабилна' }, mk).isFixed).toBe(false);
+  });
+
+  it('shows the data date in the deposit footer and keeps the published rate type in English', () => {
+    const deposit = firstDeposit(false);
+    const [year, month, day] = (deposit.timestamp ?? '').slice(0, 10).split('-');
+    expect(cardFooter(deposit, mk).detail).toBe(`Податоци од ${day}.${month}.${year}`);
+    expect(cardFooter(deposit, en).rateType).toBe(deposit.rateType);
   });
 
   it('shows "Нема податок" for missing values and keeps the offer', () => {
@@ -65,11 +76,17 @@ describe('offer card content', () => {
       maxAmount: null,
       rateType: null,
       timestamp: null,
+      maxTermMonths: null,
     };
     const values = cardFacts(loan, mk).map(({ value }) => value);
     expect(values[0]).toBe(mk.noData);
     expect(values[2]).toBe(mk.noData);
-    expect(cardFooter(loan, mk)).toBe(`${mk.noData} · Податоци од ${mk.noData}`);
+    expect(cardFooter(loan, mk)).toEqual({
+      rateType: `${mk.rateType}: ${mk.noData}`,
+      isFixed: false,
+      detail: `${mk.maxTerm}: ${mk.noData}`,
+    });
+    expect(cardFooter({ ...loan, maxTermMonths: 0 }, mk).detail).toBe(`${mk.maxTerm}: ${mk.noData}`);
   });
 });
 

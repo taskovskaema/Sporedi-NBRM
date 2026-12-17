@@ -1,6 +1,5 @@
 import { View } from 'react-native';
 
-import { CompareToggle } from '@/compare/CompareToggle';
 import { DetailRow } from '@/components/DetailRow';
 import { Notice } from '@/components/Notice';
 import { formatMoney, formatOfferAmount } from '@/format/format';
@@ -23,7 +22,6 @@ export function SavingsCard({ result, onPress }: SavingsCardProps) {
       <OfferCard
         offer={deposit}
         onPress={onPress}
-        action={<CompareToggle offer={deposit} compact />}
       />
       {isBelowMinimum ? (
         <Notice

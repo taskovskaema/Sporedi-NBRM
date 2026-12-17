@@ -6,14 +6,12 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { Button } from '@/components/Button';
-import { formatDataDate, formatMonths, formatRate } from '@/format/format';
-import { useTexts, type Texts } from '@/i18n/language';
+import { useTexts } from '@/i18n/language';
 import { BankLogo } from '@/offers/BankLogo';
-import { cardTitle, depositTerm } from '@/offers/labels';
+import { OfferCard } from '@/offers/OfferCard';
 import { useBankDirectory } from '@/offers/useBankDirectory';
 import { savedBankName, savedOfKind } from '@/saved/saved';
 import { useSaved } from '@/saved/SavedProvider';
-import { SaveToggle } from '@/saved/SaveToggle';
 import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
 
 import { countByBank, matchesCategory, type CompareCategory } from './categories';
@@ -58,7 +56,6 @@ export function OfferPickerSheet(props: OfferPickerSheetProps) {
             )}
             conflictOf={conflictOf}
             onChoose={onChoose}
-            showBank={false}
           />
         </>
       )}
@@ -131,10 +128,9 @@ type OfferListProps = {
   offers: readonly Offer[];
   conflictOf: (offer: Offer) => SlotConflict | null;
   onChoose: (offer: Offer) => void;
-  showBank: boolean;
 };
 
-function OfferList({ offers, conflictOf, onChoose, showBank }: OfferListProps) {
+function OfferList({ offers, conflictOf, onChoose }: OfferListProps) {
   const t = useTexts();
   if (offers.length === 0) {
     return <AppText muted>{t.noOffersInCategory}</AppText>;
@@ -147,77 +143,29 @@ function OfferList({ offers, conflictOf, onChoose, showBank }: OfferListProps) {
           offer={offer}
           conflict={conflictOf(offer)}
           onChoose={() => onChoose(offer)}
-          showBank={showBank}
         />
       ))}
     </View>
   );
 }
 
-function offerStats(offer: Offer, t: Texts) {
-  return offer.kind === 'loan'
-    ? [
-        { label: t.nominalRateCard, value: formatRate(offer.nominalRate, t) },
-        { label: t.totalCostRate, value: formatRate(offer.totalCostRate, t) },
-        { label: t.maxTerm, value: formatMonths(offer.maxTermMonths, t) },
-      ]
-    : [
-        { label: t.nominalRateCard, value: formatRate(offer.nominalRate, t) },
-        { label: t.currency, value: offer.currency ?? t.noData },
-        { label: t.term, value: depositTerm(offer, t) },
-      ];
-}
-
 type OfferRowProps = {
   offer: Offer;
   conflict: SlotConflict | null;
   onChoose: () => void;
-  showBank: boolean;
 };
 
-function OfferRow({ offer, conflict, onChoose, showBank }: OfferRowProps) {
+function OfferRow({ offer, conflict, onChoose }: OfferRowProps) {
   const t = useTexts();
-  const heading = showBank
-    ? (offer.bankName ?? t.noData)
-    : `${offer.rateType ?? t.noData} · ${offer.currency ?? t.noData}`;
-  const detail =
-    conflict === 'sameOffer'
-      ? t.alreadyChosen
-      : conflict === 'otherKind'
-        ? t.comparisonOtherKind
-        : showBank
-          ? cardTitle(offer, t)
-          : t.dataFrom(formatDataDate(offer.timestamp, t));
-  const stats = offerStats(offer, t);
-
+  const reason =
+    conflict === 'sameOffer' ? t.alreadyChosen : conflict === 'otherKind' ? t.comparisonOtherKind : null;
   return (
-    <View style={styles.offerRow}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: conflict !== null }}
-        accessibilityLabel={[heading, detail, ...stats.map(({ label, value }) => `${label}: ${value}`)].join(', ')}
-        disabled={conflict !== null}
-        onPress={onChoose}
-        style={({ pressed }) => [styles.grow, conflict !== null && styles.disabled, pressed && styles.pressed]}>
-        <AppText variant="bodyStrong">{heading}</AppText>
-        <AppText variant="caption" muted>
-          {detail}
-        </AppText>
-        <View style={styles.stats}>
-          {stats.map(({ label, value }) => (
-            <View key={label} style={styles.stat}>
-              <AppText variant="caption" muted>
-                {label}
-              </AppText>
-              <AppText variant="bodyStrong" color="navy">
-                {value}
-              </AppText>
-            </View>
-          ))}
-        </View>
-      </Pressable>
-      <SaveToggle offer={offer} />
-    </View>
+    <OfferCard
+      offer={offer}
+      onPress={onChoose}
+      accessibilityHint={t.chooseOfferHint}
+      disabledReason={reason}
+    />
   );
 }
 
@@ -242,7 +190,6 @@ function SavedList({ kind, offers, conflictOf, onChoose }: SavedListProps) {
             offer={offer}
             conflict={conflictOf(offer)}
             onChoose={() => onChoose(offer)}
-            showBank
           />
         ) : (
           <View key={`${entry.kind}-${entry.id}`} style={styles.goneRow}>
@@ -290,16 +237,6 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   grow: { flex: 1, gap: 2 },
-  offerRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.sm,
-    paddingVertical: spacing.md,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
-  },
-  stats: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, rowGap: spacing.xs, marginTop: spacing.sm },
-  stat: { flexGrow: 1, flexBasis: 80, gap: 2 },
   goneRow: {
     gap: spacing.xs,
     paddingVertical: spacing.md,

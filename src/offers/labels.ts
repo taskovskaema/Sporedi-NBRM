@@ -1,3 +1,4 @@
+import { publishedRateTypes } from '@/api/rateTypes';
 import type { Deposit, Offer } from '@/api/types';
 import { formatDataDate, formatMonths, formatOfferAmount, formatRate } from '@/format/format';
 import type { Texts } from '@/i18n/language';
@@ -25,18 +26,29 @@ export function cardFacts(offer: Offer, t: Texts): CardFact[] {
   return offer.kind === 'loan'
     ? [
         { label: t.totalCostRate, value: formatRate(offer.totalCostRate, t) },
-        { label: t.nominalRateCard, value: formatRate(offer.nominalRate, t) },
+        { label: t.nominalRate, value: formatRate(offer.nominalRate, t) },
         { label: t.maxAmount, value: formatOfferAmount(offer.maxAmount, offer.currency, t) },
       ]
     : [
-        { label: t.nominalRateCard, value: formatRate(offer.nominalRate, t) },
+        { label: t.nominalRate, value: formatRate(offer.nominalRate, t) },
         { label: t.term, value: depositTerm(offer, t) },
         { label: t.minAmount, value: formatOfferAmount(offer.minAmount, offer.currency, t) },
       ];
 }
 
-export const cardFooter = (offer: Offer, t: Texts): string =>
-  `${offer.rateType ?? t.noData} · ${t.dataFrom(formatDataDate(offer.timestamp, t))}`;
+export type CardFooter = { rateType: string; isFixed: boolean; detail: string };
+
+export function cardFooter(offer: Offer, t: Texts): CardFooter {
+  const rateType = offer.rateType === null ? `${t.rateType}: ${t.noData}` : t.rateChip(offer.rateType);
+  const isFixed = offer.rateType === publishedRateTypes.fixed;
+  if (offer.kind === 'deposit') {
+    return { rateType, isFixed, detail: t.dataFrom(formatDataDate(offer.timestamp, t)) };
+  }
+  const months = offer.maxTermMonths;
+  const detail =
+    months !== null && months > 0 ? t.upToMonths(formatMonths(months, t)) : `${t.maxTerm}: ${t.noData}`;
+  return { rateType, isFixed, detail };
+}
 
 export function yesNo(value: boolean | null, t: Texts): string {
   if (value === null) {

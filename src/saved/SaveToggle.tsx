@@ -20,14 +20,13 @@ export function SaveToggle({ offer, withLabel = false }: SaveToggleProps) {
 
   return (
     <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked: saved }}
-      accessibilityLabel={t.saveOffer}
+      accessibilityRole="button"
+      accessibilityState={{ selected: saved }}
+      accessibilityLabel={saved ? t.unsaveOffer : t.saveOffer}
       onPress={() => toggle(offer)}
-      hitSlop={withLabel ? undefined : spacing.xs}
       style={({ pressed }) => [withLabel ? styles.row : styles.icon, pressed && styles.pressed]}>
       <View style={[styles.badge, saved && styles.badgeSaved]}>
-        <AppIcon name={saved ? 'heartFilled' : 'heart'} size={20} color={saved ? colors.white : colors.navy} />
+        <AppIcon name={saved ? 'heartFilled' : 'heart'} size={24} color={saved ? colors.white : colors.navy} />
       </View>
       {withLabel ? (
         <AppText variant="label" color="navy" style={styles.label}>
@@ -40,8 +39,8 @@ export function SaveToggle({ offer, withLabel = false }: SaveToggleProps) {
 
 const styles = StyleSheet.create({
   icon: {
-    width: minTouchSize - spacing.sm,
-    height: minTouchSize - spacing.sm,
+    width: minTouchSize,
+    height: minTouchSize,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -50,8 +49,8 @@ const styles = StyleSheet.create({
     height: minTouchSize - spacing.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 999,
-    backgroundColor: colors.bgLight,
+    borderRadius: (minTouchSize - spacing.sm) / 2,
+    backgroundColor: 'transparent',
   },
   badgeSaved: { backgroundColor: colors.navy },
   row: {
@@ -62,6 +61,6 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.gold,
   },
-  pressed: { opacity: 0.7 },
+  pressed: { opacity: 0.55 },
   label: { flex: 1 },
 });

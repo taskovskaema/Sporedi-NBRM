@@ -47,7 +47,7 @@ export const glossary: readonly GlossaryEntry[] = [
       { brochure: 'home', page: 10 },
       { brochure: 'savings', page: 1 },
     ],
-    labels: ['nominalRate', 'nominalRateCard', 'annualNominalRate'],
+    labels: ['nominalRate', 'annualNominalRate'],
   },
   {
     id: 'totalCostRate',

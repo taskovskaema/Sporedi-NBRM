@@ -1,82 +1,141 @@
-import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Offer } from '@/api/types';
+import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
+import { breakAfterHyphens } from '@/format/format';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
 import { SaveToggle } from '@/saved/SaveToggle';
-import { colors, fonts, radius, spacing, useLargeText } from '@/theme';
+import { colors, fonts, radius, spacing } from '@/theme';
 
 import { BankLogo } from './BankLogo';
 import { cardFacts, cardFooter, cardTitle } from './labels';
 import { useBankDirectory } from './useBankDirectory';
 
+const NARROW_WIDTH = 340;
+const STACKED_FONT_SCALE = 1.35;
+
 type OfferCardProps = {
   offer: Offer;
   onPress: () => void;
-  action?: ReactNode;
+  accessibilityHint?: string;
+  disabledReason?: string | null;
 };
 
-export function OfferCard({ offer, onPress, action }: OfferCardProps) {
+export function OfferCard({ offer, onPress, accessibilityHint, disabledReason = null }: OfferCardProps) {
   const t = useTexts();
-  const largeText = useLargeText();
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = width < NARROW_WIDTH || fontScale > STACKED_FONT_SCALE;
   const { findBank } = useBankDirectory();
   const bank = findBank(offer.bankName);
   const bankName = offer.bankName ?? t.noData;
   const title = cardTitle(offer, t);
   const facts = cardFacts(offer, t);
   const footer = cardFooter(offer, t);
-  const summary = [bankName, title, ...facts.map(({ label, value }) => `${label}: ${value}`), footer].join(
-    ', ',
-  );
+  const disabled = disabledReason !== null;
+  const summary = [
+    `${bankName}, ${title}`,
+    ...facts.map(({ label, value }) => `${label}: ${value}`),
+    footer.rateType,
+    footer.detail,
+    ...(disabledReason === null ? [] : [disabledReason]),
+  ]
+    .map((part) => part.replace(/\.$/, ''))
+    .join('. ');
 
   return (
     <View style={styles.card}>
-      <View style={largeText ? styles.topStacked : styles.top}>
-        <Pressable
-          onPress={onPress}
-          accessible={false}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={({ pressed }) => [styles.bankName, pressed && styles.pressed]}>
-          <AppText variant="caption" muted>
-            {bankName}
-          </AppText>
-        </Pressable>
-        <View style={styles.actions}>
-          <SaveToggle offer={offer} />
-          {action}
-        </View>
-      </View>
       <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={summary}
-        accessibilityHint={t.openDetailsHint}
         onPress={onPress}
-        style={({ pressed }) => pressed && styles.pressed}>
-        <AppText variant="heading" color="navy" style={[styles.bold, styles.title]}>
-          {title}
-        </AppText>
-        <View style={largeText ? styles.middleStacked : styles.middle}>
-          <View style={[styles.facts, largeText ? styles.factsStacked : styles.factsRow]}>
+        disabled={disabled}
+        accessibilityRole="button"
+        accessibilityState={{ disabled }}
+        accessibilityLabel={summary}
+        accessibilityHint={accessibilityHint ?? t.openDetailsHint}
+        style={({ pressed }) => [styles.content, disabled && styles.disabled, pressed && styles.pressed]}>
+        <View style={styles.header}>
+          <BankLogo bankId={bank?.id} fallbackName={bank?.shortName ?? bankName} size="row" />
+          <View style={styles.bankText}>
+            <AppText variant="heading" color="navy" style={styles.bold}>
+              {bankName}
+            </AppText>
+            <AppText variant="caption" muted>
+              {breakAfterHyphens(title)}
+            </AppText>
+          </View>
+        </View>
+
+        {disabledReason === null ? null : (
+          <AppText variant="label" color="navy" style={styles.reason}>
+            {disabledReason}
+          </AppText>
+        )}
+
+        {stacked ? (
+          <View style={styles.stackedMetrics}>
             {facts.map(({ label, value }) => (
-              <View key={label} style={styles.fact}>
+              <View key={label} style={styles.stackedMetric}>
                 <Term variant="caption" muted>
                   {label}
                 </Term>
-                <AppText variant="heading" color="navy" style={styles.bold}>
+                <AppText variant="title" color="navy" style={styles.value}>
                   {value}
                 </AppText>
               </View>
             ))}
           </View>
-          <BankLogo bankId={bank?.id} fallbackName={bank?.shortName ?? bankName} />
-        </View>
+        ) : (
+          <View style={styles.metrics}>
+            <View style={styles.metricRow}>
+              {facts.map(({ label }) => (
+                <View key={label} style={styles.column}>
+                  <Term variant="caption" muted>
+                    {label}
+                  </Term>
+                </View>
+              ))}
+            </View>
+            <View style={styles.metricRow}>
+              {facts.map(({ label, value }) => (
+                <View key={label} style={styles.column}>
+                  <AppText
+                    variant="title"
+                    color="navy"
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.6}
+                    style={styles.value}>
+                    {value}
+                  </AppText>
+                </View>
+              ))}
+            </View>
+          </View>
+        )}
+
+        <View style={styles.divider} />
+
         <View style={styles.footer}>
-          <AppText variant="caption">{footer}</AppText>
+          <View style={styles.footerInfo}>
+            <View style={styles.rateChip}>
+              {footer.isFixed ? <AppIcon name="fixedRate" size={16} color={colors.text} /> : null}
+              <AppText variant="caption" style={styles.footerText}>
+                {footer.rateType}
+              </AppText>
+            </View>
+            <View style={styles.dot} />
+            <AppText variant="caption" style={styles.footerText}>
+              {footer.detail}
+            </AppText>
+          </View>
+          <AppIcon name="chevronRight" size={22} color={colors.text} />
         </View>
       </Pressable>
+
+      <View style={styles.save}>
+        <SaveToggle offer={offer} />
+      </View>
     </View>
   );
 }
@@ -89,45 +148,58 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.white,
   },
-  pressed: { opacity: 0.8 },
-  top: {
+  content: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.md,
+  },
+  pressed: { backgroundColor: colors.bgLight },
+  disabled: { opacity: 0.5 },
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    paddingTop: spacing.md,
-    paddingHorizontal: spacing.lg,
+    paddingRight: 44,
   },
-  topStacked: { gap: spacing.xs, paddingTop: spacing.md, paddingHorizontal: spacing.lg },
-  bankName: { flexGrow: 1, flexShrink: 1 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  title: { paddingHorizontal: spacing.lg, paddingTop: spacing.xs },
+  bankText: { flex: 1, minWidth: 0 },
   bold: { fontFamily: fonts.bold },
-  middle: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.md,
-    padding: spacing.lg,
-    paddingTop: spacing.md,
+  reason: { marginTop: spacing.sm },
+  save: { position: 'absolute', top: spacing.xs, right: spacing.xs },
+  metrics: { marginTop: spacing.lg, gap: spacing.xs },
+  metricRow: { flexDirection: 'row', gap: spacing.sm },
+  column: { flex: 1, minWidth: 0 },
+  value: { fontFamily: fonts.bold, fontVariant: ['tabular-nums'] },
+  stackedMetrics: { marginTop: spacing.md, gap: spacing.sm },
+  stackedMetric: { gap: 2 },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.border,
+    marginTop: spacing.md,
+    marginBottom: spacing.sm,
   },
-  middleStacked: {
-    flexDirection: 'column-reverse',
-    alignItems: 'flex-start',
-    gap: spacing.md,
-    padding: spacing.lg,
-    paddingTop: spacing.md,
-  },
-  factsRow: { flex: 1 },
-  factsStacked: { alignSelf: 'stretch' },
-  facts: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    columnGap: spacing.lg,
-    rowGap: spacing.md,
-  },
-  fact: { flexGrow: 1, flexBasis: 88, gap: 2 },
   footer: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  footerInfo: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  rateChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    maxWidth: '100%',
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
     backgroundColor: colors.bgLight,
   },
+  dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: colors.text },
+  footerText: { flexShrink: 1 },
 });

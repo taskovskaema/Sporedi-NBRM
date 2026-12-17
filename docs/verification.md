@@ -259,3 +259,26 @@ Checked on the Android 16 emulator (Expo Go):
 
 Saved offers are stored only on the device (AsyncStorage key `sporedi.saved.v1`). An offer that is no longer in the
 live data is shown as no longer available, with a button to remove it, instead of its old numbers.
+
+## Change 8 – Unify offer card design (17.12.2026)
+
+Cards checked against POST `/loan` and `/deposit` (body `{}`) and against sporedi.nbrm.mk with the same filters on
+17.12.2026:
+
+| Card | API | sporedi.nbrm.mk | App card |
+|---|---|---|---|
+| АЛТА банка, Потрошувачки-наменски, loan 62316 | Фиксна, ЕУР, 4000, 48 m, nominal 0, totalCostRate 0.28 | Фиксна, ЕУР, 48 месеци, Не: 4.000,00, 48, 0%, 0.28% | СКТ 0,28 %, 0,00 %, 4.000 ЕУР, Фиксна камата · До 48 месеци |
+| АЛТА банка, Потрошувачки-ненаменски, loan 62318 | Фиксна, МКД, 50000000, 360 m, nominal 1, totalCostRate 1.11 | – | СКТ 1,11 %, 1,00 %, 50.000.000 ден., Фиксна камата · До 360 месеци |
+| М Банка, term deposit 120305 | Фиксна, МКД, 60000, 12 m, 3.1 | МКД, 12 месеци, Фиксна: 60.000,00, 12, 3.10% | 3,10 %, 12 месеци, 60.000 ден., Фиксна камата · Податоци од 17.12.2026 |
+| ТТК Банка, term deposit 120234 | Фиксна, МКД, 3000, 15 m, 3.6 | МКД, 15 месеци, Фиксна: 3.000,00, 15, 3.60% | 3,60 %, 15 месеци, 3.000 ден., Фиксна камата · Податоци од 17.12.2026 |
+
+The two АЛТА 0,28 % cards that look the same are loans 62316 and 62317; they differ only in where the salary is
+paid ("Банката" / "Друга банка"), which the card does not show.
+
+Checked on the Android 16 emulator (Expo Go), with the same card in every place:
+- Saving and unsaving work from the loan list, the deposit list, the compare picker, the saved-offers list, the offer
+  detail, reverse search, the savings calculator and the offer picker of the offer analysis.
+- In the compare picker, an offer already in another slot is greyed out with "Веќе избрана".
+- 720x1280 screen: the three values stay in one row. Font scale 1.5: the values stack under each other and the heart
+  can still be tapped.
+- After force-stopping and reopening Expo Go, the saved loan still shows the filled heart.
