@@ -9,7 +9,6 @@ export const MAX_AMOUNT_DIGITS = 12;
 const PREFERRED_CURRENCIES = ['МКД', 'ЕУР'];
 
 export type LoanFilters = {
-  termText: string;
   rateType: string | null;
   banks: readonly string[];
   incomeSource: string | null;
@@ -23,7 +22,6 @@ export type DepositFilters = {
 };
 
 export const emptyLoanFilters: LoanFilters = {
-  termText: '',
   rateType: null,
   banks: [],
   incomeSource: null,
@@ -35,7 +33,12 @@ export const emptyDepositFilters: DepositFilters = { rateType: null, banks: [] }
 
 export type LoanCategory = { kind: 'all' } | { kind: 'type'; loanType: string } | { kind: 'saved' };
 
-export type LoanQuery = { currency: string; category: LoanCategory; amount: number | null };
+export type LoanQuery = {
+  currency: string;
+  category: LoanCategory;
+  amount: number | null;
+  termMonths: number | null;
+};
 
 export type DepositQuery = {
   currency: string;
@@ -80,11 +83,14 @@ export function preferredCurrency(options: readonly string[], housing: boolean):
   return wanted.find((code) => options.includes(code)) ?? options[0] ?? null;
 }
 
-export const loanFilterTerm = (filters: LoanFilters): number | null => parseMonths(filters.termText);
+export const MAX_TERM_DIGITS = 3;
+
+export const cleanTermDigits = (text: string): string => text.replace(/\D/g, '').slice(0, MAX_TERM_DIGITS);
+
+export const parseTermDigits = (digits: string): number | null => (digits === '' ? null : parseMonths(digits));
 
 export function countLoanFilters(filters: LoanFilters): number {
   return [
-    loanFilterTerm(filters) !== null,
     filters.rateType !== null,
     filters.banks.length > 0,
     filters.incomeSource !== null,
@@ -113,7 +119,7 @@ export function filterLoans(
   filters: LoanFilters,
   isSaved: IsSaved,
 ): Loan[] {
-  const term = loanFilterTerm(filters);
+  const term = query.termMonths;
   return loans.filter(
     (loan) =>
       loan.currency === query.currency &&

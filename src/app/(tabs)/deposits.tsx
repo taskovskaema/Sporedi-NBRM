@@ -34,6 +34,7 @@ import { FilterChips, type ActiveFilter } from '@/offers/list/FilterChips';
 import { OffersHeading } from '@/offers/list/OffersHeading';
 import { PickerSheet } from '@/offers/list/PickerSheet';
 import { SelectButton } from '@/offers/list/SelectButton';
+import { useDebouncedValue } from '@/offers/list/useDebouncedValue';
 import { OfferList } from '@/offers/OfferList';
 import { useSaved } from '@/saved/SavedProvider';
 import { colors, minTouchSize, radius, spacing, useLargeText } from '@/theme';
@@ -44,7 +45,6 @@ const ALL_TERMS = -1;
 
 type Sheet = 'category' | 'filters' | 'sort' | 'term' | null;
 type Category = 'all' | 'saved';
-type Applied = { amount: number | null; termMonths: number | null };
 type EstimateDetail = { deposit: Deposit; amount: number; summary: DepositSummary };
 
 const termLabel = (months: number | null, t: Texts): string => {
@@ -68,8 +68,6 @@ export default function DepositsScreen() {
   const [category, setCategory] = useState<Category>('all');
   const [amountDigits, setAmountDigits] = useState('');
   const [termMonths, setTermMonths] = useState<number | null>(null);
-  const [applied, setApplied] = useState<Applied | null>(null);
-  const [showError, setShowError] = useState(false);
   const [filters, setFilters] = useState<DepositFilters>(emptyDepositFilters);
   const [sort, setSort] = useState<DepositSort>('highestRate');
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -85,6 +83,7 @@ export default function DepositsScreen() {
   const termOptions = depositTermOptions(deadlines, deposits, currency);
   const amount = parseDigits(amountDigits);
   const amountInvalid = amountDigits !== '' && amount === null;
+  const filterAmount = useDebouncedValue(amount);
 
   const matching = sortDeposits(
     filterDeposits(
@@ -92,8 +91,8 @@ export default function DepositsScreen() {
       {
         currency,
         savedOnly: category === 'saved',
-        amount: applied?.amount ?? null,
-        termMonths: applied?.termMonths ?? null,
+        amount: filterAmount,
+        termMonths,
       },
       filters,
       isSaved,
@@ -118,8 +117,6 @@ export default function DepositsScreen() {
   const clearMain = () => {
     setAmountDigits('');
     setTermMonths(null);
-    setApplied(null);
-    setShowError(false);
     resetPaging();
   };
 
@@ -130,27 +127,17 @@ export default function DepositsScreen() {
     }
   };
 
-  const applyMain = () => {
-    Keyboard.dismiss();
-    if (amountInvalid) {
-      setShowError(true);
-      return;
-    }
-    setApplied({ amount, termMonths });
-    resetPaging();
-  };
-
   const changeFilters = (next: DepositFilters) => {
     setFilters(next);
     resetPaging();
   };
 
   const estimateFor = (deposit: Deposit): EstimateDetail | null => {
-    if (applied === null || applied.amount === null) {
+    if (filterAmount === null) {
       return null;
     }
-    const summary = depositEstimate(deposit, applied.amount, applied.termMonths);
-    return summary === null ? null : { deposit, amount: applied.amount, summary };
+    const summary = depositEstimate(deposit, filterAmount, termMonths);
+    return summary === null ? null : { deposit, amount: filterAmount, summary };
   };
 
   const activeFilters: ActiveFilter[] = [
@@ -197,9 +184,9 @@ export default function DepositsScreen() {
             currency={currency}
             onChange={(digits) => {
               setAmountDigits(digits);
-              setApplied(null);
-              setShowError(false);
+              resetPaging();
             }}
+            errorMessage={amountInvalid ? t.enterAmount : null}
           />
         </View>
         <View style={styles.field}>
@@ -217,29 +204,22 @@ export default function DepositsScreen() {
         </View>
       </View>
 
-      {showError && amountInvalid ? (
-        <AppText variant="caption" accessibilityRole="alert">
-          {t.enterAmount}
-        </AppText>
-      ) : null}
-
-      <View style={styles.applyRow}>
-        <View style={styles.apply}>
-          <Button title={t.showOffers} onPress={applyMain} />
+      {amountDigits !== '' || termMonths !== null ? (
+        <View style={styles.clearRow}>
+          {amount === null ? <View /> : (
+            <AppText variant="caption" muted style={styles.note}>
+              {t.amountAppliedNote}
+            </AppText>
+          )}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t.clearInputs}
+            onPress={clearMain}
+            style={({ pressed }) => [styles.clear, pressed && styles.clearPressed]}>
+            <AppIcon name="close" size={22} color={colors.navy} />
+          </Pressable>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t.clearInputs}
-          onPress={clearMain}
-          style={({ pressed }) => [styles.clear, pressed && styles.clearPressed]}>
-          <AppIcon name="close" size={22} color={colors.navy} />
-        </Pressable>
-      </View>
-      {applied === null || applied.amount === null ? null : (
-        <AppText variant="caption" muted>
-          {`${t.depositAmount}: ${formatMoney(applied.amount, currency, t, 0)}. ${t.amountAppliedNote}`}
-        </AppText>
-      )}
+      ) : null}
 
       <FilterChips
         filters={activeFilters}
@@ -339,7 +319,7 @@ export default function DepositsScreen() {
         selected={termMonths ?? ALL_TERMS}
         onSelect={(months) => {
           setTermMonths(months === ALL_TERMS ? null : months);
-          setApplied(null);
+          resetPaging();
         }}
         onClose={() => setSheet(null)}
       />
@@ -400,8 +380,8 @@ const styles = StyleSheet.create({
   fields: { flexDirection: 'row', gap: spacing.md },
   stackedFields: { flexDirection: 'column' },
   field: { flex: 1, minWidth: 0, gap: spacing.xs },
-  applyRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'stretch' },
-  apply: { flex: 1 },
+  clearRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  note: { flex: 1 },
   clear: {
     width: minTouchSize,
     minHeight: minTouchSize,

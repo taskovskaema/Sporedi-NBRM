@@ -580,3 +580,49 @@ One emulator check (Pixel 8, Android):
   without pressing "Прикажи понуди".
 - Result: the details opened with "Проценета почетна месечна рата 683,68 ЕУР", 120.000 ЕУР and 240 месеци.
 - Going back kept the amount, the term chip and the scroll position.
+
+## Change 17: Automatic filtering by amount and term (18.12.2026)
+
+The step number repeats the earlier "Change 17: Carry the entered amount into offer details" (`fe9e7f1`). The title
+was used as given.
+
+Loans list:
+- "Рок на отплата (месеци)" now sits next to "Износ на кредитот". It was removed from the Filters sheet, its chip
+  and the filter count.
+- For "Станбени", the property value and own contribution stay side by side, followed by "Потребен кредит". The term
+  field is on its own row below them.
+- Both fields are optional. Each has its own X and a numeric keyboard, and the amount shows thousands separators.
+
+Both lists:
+- "Прикажи понуди" under the fields is gone. The list filters by itself 400 ms after typing stops
+  (`useDebouncedValue`). The count reads "Пронајдени N понуди", and the existing empty state is shown when nothing
+  matches.
+- Amount filter: maximum amount ≥ entered amount, only in the selected currency, with no conversion. Unknown values
+  are hidden only while an amount is entered.
+- Term filter: maximum term ≥ entered months. Unknown values are hidden only while a term is entered. An invalid term
+  (0 or over 600) shows an error and does not filter.
+- For housing loans, the calculated amount (value minus contribution) is used.
+- The Filters sheet keeps its apply button, now labelled "Прикажи понуди (N)". The other filters and sorting are
+  unchanged.
+
+Deposits list:
+- The amount filters automatically. The term picker still uses `/depositDeadlineMonths`, and the clear X for both
+  fields stays.
+- The estimated interest on the cards appears once an amount and an exact term are set.
+
+Carrying into details: unchanged from the earlier Change 17. The lists now pass the values in the fields, and the
+term comes from the new term field.
+
+Unit tests:
+- `offerLists.test.ts` covers the amount filter, the term filter, both together, both empty, unknown values, the
+  currency rule, the term field parsing and the housing amount.
+- `carryCalculation.test.ts` covers every details case, including 120.000 EUR, 240 months, 3,30 % → 683,68 EUR.
+
+Checks: tsc, jest (297 tests) and lint passed.
+
+Emulator (Pixel 8):
+- Loans list in ЕУР showed "Пронајдени 47 понуди". Typing 120000 with no button changed it to 35, and typing 240
+  changed it to 32.
+- Tapping ТТК Банка "Станбени" 3,30 % opened the details with "683,68 ЕУР", 120.000 ЕУР and 240 месеци already
+  shown.
+- Going back kept 120.000, 240 and the 32 offers.

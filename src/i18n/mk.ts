@@ -464,6 +464,10 @@ export const mk = {
   amountAppliedNote: 'Износот се споредува само со понуди во избраната валута, без конверзија.',
   carriedAmount: (amount: string) => `Износ од листата со понуди: ${amount}`,
   carriedAmountAndTerm: (amount: string, term: string) => `Од листата со понуди: ${amount}, ${term}`,
+  clearField: (label: string) => `Исчисти: ${label}`,
+  foundOffers: (count: number) =>
+    count % 10 === 1 && count % 100 !== 11 ? `Пронајдена ${count} понуда` : `Пронајдени ${count} понуди`,
+  showOffersCount: (count: number) => `Прикажи понуди (${count})`,
 };
 
 export type Texts = typeof mk;

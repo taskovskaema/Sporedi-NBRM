@@ -1,11 +1,10 @@
 import { useIncomeTypes, useInterestRateTypes } from '@/api/hooks';
 import { ChoiceGroup } from '@/components/ChoiceGroup';
-import { NumberField } from '@/components/NumberField';
 import { useTexts } from '@/i18n/language';
 
 import { BankChoices } from './BankChoices';
 import { nameChoices, toggle, yesNoChoices } from './filterChoices';
-import { emptyLoanFilters, loanFilterTerm, type LoanFilters } from './filters';
+import { emptyLoanFilters, type LoanFilters } from './filters';
 import { FilterSheet } from './FilterSheet';
 
 type LoanFilterSheetProps = {
@@ -28,15 +27,6 @@ export function LoanFilterSheet(props: LoanFilterSheetProps) {
       resultCount={resultCount}
       onClear={() => onChange(emptyLoanFilters)}
       onClose={onClose}>
-      <NumberField
-        label={t.loanTermFilter}
-        value={filters.termText}
-        onChange={(termText) => onChange({ ...filters, termText: termText.replace(/\D/g, '').slice(0, 3) })}
-        isValid={loanFilterTerm(filters) !== null}
-        errorMessage={t.enterValidTerm}
-        suffix={t.monthsUnit}
-        integer
-      />
       <ChoiceGroup
         title={t.rateType}
         choices={nameChoices(rateTypes)}

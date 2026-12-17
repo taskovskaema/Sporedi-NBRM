@@ -1,22 +1,22 @@
 import { useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Keyboard, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useLoans, useLoanTypes } from '@/api/hooks';
 import { useOfferCalculations } from '@/calculators/OfferCalculationsProvider';
-import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
-import { Button } from '@/components/Button';
-import { formatMoney, formatMonths, formatNumber } from '@/format/format';
+import { InputField } from '@/components/InputField';
+import { formatMoney, formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
 import {
+  cleanTermDigits,
   countLoanFilters,
   currencyOptions,
   emptyLoanFilters,
   filterLoans,
   HOUSING_LOAN_TYPE,
-  loanFilterTerm,
   parseDigits,
+  parseTermDigits,
   preferredCurrency,
   requiredLoan,
   sortLoans,
@@ -31,9 +31,10 @@ import { FilterChips, type ActiveFilter } from '@/offers/list/FilterChips';
 import { OffersHeading } from '@/offers/list/OffersHeading';
 import { PickerSheet } from '@/offers/list/PickerSheet';
 import { SelectButton } from '@/offers/list/SelectButton';
+import { useDebouncedValue } from '@/offers/list/useDebouncedValue';
 import { OfferList } from '@/offers/OfferList';
 import { useSaved } from '@/saved/SavedProvider';
-import { colors, minTouchSize, radius, spacing, useLargeText } from '@/theme';
+import { colors, radius, spacing, useLargeText } from '@/theme';
 
 const STACK_WIDTH = 360;
 
@@ -57,8 +58,7 @@ export default function LoansScreen() {
   const [amountDigits, setAmountDigits] = useState('');
   const [priceDigits, setPriceDigits] = useState('');
   const [ownDigits, setOwnDigits] = useState('');
-  const [appliedAmount, setAppliedAmount] = useState<number | null>(null);
-  const [showError, setShowError] = useState(false);
+  const [termDigits, setTermDigits] = useState('');
   const [filters, setFilters] = useState<LoanFilters>(emptyLoanFilters);
   const [sort, setSort] = useState<LoanSort>('totalCostRate');
   const [sheet, setSheet] = useState<Sheet>(null);
@@ -72,10 +72,13 @@ export default function LoansScreen() {
   const housing = category.kind === 'type' && category.loanType === HOUSING_LOAN_TYPE;
   const required = requiredLoan(priceDigits, ownDigits);
   const plainAmount = parseDigits(amountDigits);
-  const plainInvalid = amountDigits !== '' && plainAmount === null;
+  const enteredAmount = housing ? (required.status === 'ready' ? required.amount : null) : plainAmount;
+  const enteredTerm = parseTermDigits(termDigits);
+  const filterAmount = useDebouncedValue(enteredAmount);
+  const filterTerm = useDebouncedValue(enteredTerm);
 
   const offers = sortLoans(
-    filterLoans(loans, { currency, category, amount: appliedAmount }, filters, isSaved),
+    filterLoans(loans, { currency, category, amount: filterAmount, termMonths: filterTerm }, filters, isSaved),
     sort,
   );
 
@@ -99,18 +102,16 @@ export default function LoansScreen() {
     categoryOptions.find(({ key }) => key === categoryKey(category))?.label ??
     (category.kind === 'type' ? category.loanType : t.allLoans);
 
-  const clearMain = () => {
+  const clearAmounts = () => {
     setAmountDigits('');
     setPriceDigits('');
     setOwnDigits('');
-    setAppliedAmount(null);
-    setShowError(false);
   };
 
   const chooseCurrency = (code: string) => {
     if (code !== currency) {
       setChosenCurrency(code);
-      clearMain();
+      clearAmounts();
     }
   };
 
@@ -119,50 +120,25 @@ export default function LoansScreen() {
     if (categoryKey(next) === categoryKey(category)) {
       return;
     }
-    clearMain();
+    clearAmounts();
     setCategory(next);
     const nextHousing = next.kind === 'type' && next.loanType === HOUSING_LOAN_TYPE;
     setChosenCurrency(preferredCurrency(currencies, nextHousing));
   };
 
-  const mainError = (() => {
-    if (housing) {
-      if (required.status !== 'error') {
-        return null;
-      }
-      return {
-        priceMissing: t.priceMissing,
-        invalidAmounts: t.invalidAmounts,
-        contributionTooHigh: t.contributionTooHigh,
-      }[required.error];
-    }
-    return showError && plainInvalid ? t.enterAmount : null;
-  })();
-
-  const applyMain = () => {
-    Keyboard.dismiss();
-    if (housing) {
-      if (required.status === 'error') {
-        return;
-      }
-      setAppliedAmount(required.status === 'ready' ? required.amount : null);
-      return;
-    }
-    if (plainInvalid) {
-      setShowError(true);
-      return;
-    }
-    setAppliedAmount(plainAmount);
-  };
-
-  const enteredAmount = housing ? (required.status === 'ready' ? required.amount : null) : plainAmount;
+  const housingError =
+    housing && required.status === 'error'
+      ? {
+          priceMissing: t.priceMissing,
+          invalidAmounts: t.invalidAmounts,
+          contributionTooHigh: t.contributionTooHigh,
+        }[required.error]
+      : null;
+  const amountError = !housing && amountDigits !== '' && plainAmount === null ? t.enterAmount : null;
+  const termError = termDigits !== '' && enteredTerm === null ? t.enterValidTerm : null;
 
   const yesNo = (value: boolean) => (value ? t.yes : t.no);
-  const term = loanFilterTerm(filters);
   const activeFilters: ActiveFilter[] = [
-    ...(term === null
-      ? []
-      : [{ key: 'term', label: formatMonths(term, t), onRemove: () => setFilters({ ...filters, termText: '' }) }]),
     ...(filters.rateType === null
       ? []
       : [{ key: 'rateType', label: t.rateChip(filters.rateType), onRemove: () => setFilters({ ...filters, rateType: null }) }]),
@@ -200,6 +176,19 @@ export default function LoansScreen() {
         ]),
   ];
   const filterCount = countLoanFilters(filters);
+
+  const termField = (
+    <InputField
+      label={t.loanTermFilter}
+      value={termDigits}
+      onChange={(text) => setTermDigits(cleanTermDigits(text))}
+      inputMode="numeric"
+      suffix={t.monthsUnit}
+      errorMessage={termError}
+      onClear={() => setTermDigits('')}
+      clearLabel={t.clearField(t.loanTermFilter)}
+    />
+  );
 
   const header = (
     <View style={styles.header}>
@@ -260,35 +249,31 @@ export default function LoansScreen() {
               {t.requiredLoanNote}
             </AppText>
           </View>
+          {housingError ? (
+            <AppText variant="caption" accessibilityRole="alert">
+              {housingError}
+            </AppText>
+          ) : null}
+          {termField}
         </>
       ) : (
-        <AmountField label={t.loanAmount} digits={amountDigits} currency={currency} onChange={(digits) => {
-          setAmountDigits(digits);
-          setShowError(false);
-        }} />
+        <View style={[styles.fields, stacked && styles.stackedFields]}>
+          <View style={styles.field}>
+            <AmountField
+              label={t.loanAmount}
+              digits={amountDigits}
+              currency={currency}
+              onChange={setAmountDigits}
+              errorMessage={amountError}
+            />
+          </View>
+          <View style={styles.field}>{termField}</View>
+        </View>
       )}
 
-      {mainError ? (
-        <AppText variant="caption" accessibilityRole="alert" style={styles.error}>
-          {mainError}
-        </AppText>
-      ) : null}
-
-      <View style={styles.applyRow}>
-        <View style={styles.apply}>
-          <Button title={t.showOffers} onPress={applyMain} disabled={housing && required.status === 'error'} />
-        </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t.clearInputs}
-          onPress={clearMain}
-          style={({ pressed }) => [styles.clear, pressed && styles.clearPressed]}>
-          <AppIcon name="close" size={22} color={colors.navy} />
-        </Pressable>
-      </View>
-      {appliedAmount === null ? null : (
+      {enteredAmount === null ? null : (
         <AppText variant="caption" muted>
-          {`${t.loanAmount}: ${formatMoney(appliedAmount, currency, t, 0)}. ${t.amountAppliedNote}`}
+          {t.amountAppliedNote}
         </AppText>
       )}
 
@@ -311,13 +296,12 @@ export default function LoansScreen() {
         offers={offers}
         header={header}
         emptyTitle={category.kind === 'saved' ? t.noSavedInList : undefined}
-        onOpen={(loan) =>
-          calculations.carry(loan, { currency, amount: enteredAmount, months: loanFilterTerm(filters) })
-        }
         onClearFilters={() => {
           setFilters(emptyLoanFilters);
-          clearMain();
+          clearAmounts();
+          setTermDigits('');
         }}
+        onOpen={(loan) => calculations.carry(loan, { currency, amount: enteredAmount, months: enteredTerm })}
       />
       <PickerSheet
         visible={sheet === 'category'}
@@ -365,16 +349,4 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.sm,
   },
-  error: { color: colors.text },
-  applyRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'stretch' },
-  apply: { flex: 1 },
-  clear: {
-    width: minTouchSize,
-    minHeight: minTouchSize,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.md,
-    backgroundColor: colors.bgLight,
-  },
-  clearPressed: { backgroundColor: colors.border },
 });

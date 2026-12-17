@@ -3,6 +3,7 @@ import { publishedRateTypes } from '@/api/rateTypes';
 import type { Deposit, Loan } from '@/api/types';
 import {
   cleanDigits,
+  cleanTermDigits,
   countDepositFilters,
   countLoanFilters,
   currencyOptions,
@@ -13,6 +14,7 @@ import {
   filterDeposits,
   filterLoans,
   parseDigits,
+  parseTermDigits,
   preferredCurrency,
   requiredLoan,
   SIGHT_TERM,
@@ -33,7 +35,7 @@ const rawLoans = loanFixture.data;
 const rawDeposits = depositFixture.data;
 const notSaved = () => false;
 
-const euroLoans: LoanQuery = { currency: 'ЕУР', category: { kind: 'all' }, amount: null };
+const euroLoans: LoanQuery = { currency: 'ЕУР', category: { kind: 'all' }, amount: null, termMonths: null };
 const denarDeposits: DepositQuery = { currency: 'МКД', savedOnly: false, amount: null, termMonths: null };
 
 const ids = (offers: readonly { id: number }[]) => offers.map(({ id }) => id).sort();
@@ -84,19 +86,57 @@ describe('loan list filters', () => {
     expect(filterLoans([unknown], { ...euroLoans, amount: 1 }, emptyLoanFilters, notSaved)).toEqual([]);
   });
 
-  it('keeps offers whose maximum term covers the term, and ignores an invalid term', () => {
-    const result = filterLoans(loans, euroLoans, { ...emptyLoanFilters, termText: '240' }, notSaved);
+  it('keeps offers whose maximum term covers the entered term', () => {
+    const result = filterLoans(loans, { ...euroLoans, termMonths: 240 }, emptyLoanFilters, notSaved);
     const expected = rawLoans
       .filter((raw) => raw.currencyDescription === 'ЕУР' && raw.deadlineMonths >= 240)
       .map((raw) => raw.loanId)
       .sort();
     expect(ids(result)).toEqual(expected);
     const unknownTerm: Loan = { ...firstLoan(), id: -2, maxTermMonths: null };
-    expect(filterLoans([unknownTerm], euroLoans, { ...emptyLoanFilters, termText: '12' }, notSaved)).toEqual([]);
+    expect(filterLoans([unknownTerm], { ...euroLoans, termMonths: 12 }, emptyLoanFilters, notSaved)).toEqual([]);
     expect(filterLoans([unknownTerm], euroLoans, emptyLoanFilters, notSaved)).toHaveLength(1);
-    expect(filterLoans(loans, euroLoans, { ...emptyLoanFilters, termText: '0' }, notSaved)).toHaveLength(
-      filterLoans(loans, euroLoans, emptyLoanFilters, notSaved).length,
+  });
+
+  it('filters by amount and term together, and by neither when both fields are empty', () => {
+    const both = filterLoans(loans, { ...euroLoans, amount: 120000, termMonths: 240 }, emptyLoanFilters, notSaved);
+    const expected = rawLoans
+      .filter((raw) => raw.currencyDescription === 'ЕУР' && raw.maxAmount >= 120000 && raw.deadlineMonths >= 240)
+      .map((raw) => raw.loanId)
+      .sort();
+    expect(both.length).toBeGreaterThan(0);
+    expect(ids(both)).toEqual(expected);
+    expect(both.map(({ id }) => id)).toContain(61894);
+    const neither = filterLoans(loans, euroLoans, emptyLoanFilters, notSaved);
+    expect(neither.length).toBe(rawLoans.filter((raw) => raw.currencyDescription === 'ЕУР').length);
+  });
+
+  it('reads the term field: empty means no filter, invalid terms are ignored', () => {
+    expect(cleanTermDigits('240 месеци')).toBe('240');
+    expect(cleanTermDigits('12345')).toBe('123');
+    expect(parseTermDigits('')).toBeNull();
+    expect(parseTermDigits('0')).toBeNull();
+    expect(parseTermDigits('601')).toBeNull();
+    expect(parseTermDigits('240')).toBe(240);
+  });
+
+  it('filters by the calculated housing loan amount, not the property value', () => {
+    const required = requiredLoan('400000', '100000');
+    const amount = required.status === 'ready' ? required.amount : null;
+    expect(amount).toBe(300000);
+    const housing = filterLoans(
+      loans,
+      { ...euroLoans, category: { kind: 'type', loanType: 'Станбени' }, amount },
+      emptyLoanFilters,
+      notSaved,
     );
+    const expected = rawLoans
+      .filter(
+        (raw) => raw.currencyDescription === 'ЕУР' && raw.loanTypeDescription === 'Станбени' && raw.maxAmount >= 300000,
+      )
+      .map((raw) => raw.loanId)
+      .sort();
+    expect(ids(housing)).toEqual(expected);
   });
 
   it.each([
@@ -158,15 +198,13 @@ describe('loan list filters', () => {
     expect(countLoanFilters(emptyLoanFilters)).toBe(0);
     expect(
       countLoanFilters({
-        termText: '60',
         rateType: 'Фиксна',
         banks: ['a', 'b'],
         incomeSource: 'Банката',
         isSecured: false,
         hasCurrencyClause: true,
       }),
-    ).toBe(6);
-    expect(countLoanFilters({ ...emptyLoanFilters, termText: '0' })).toBe(0);
+    ).toBe(5);
     expect(countDepositFilters({ rateType: 'Фиксна', banks: ['a'] })).toBe(2);
     expect(countDepositFilters(emptyDepositFilters)).toBe(0);
   });

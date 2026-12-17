@@ -36,7 +36,7 @@ export function OffersHeading({ count, sortLabel, onSort, updatedAt, isOffline }
       </AppText>
       {count === null ? null : (
         <AppText variant="label" accessibilityLiveRegion="polite">
-          {t.offerCount(count)}
+          {t.foundOffers(count)}
         </AppText>
       )}
       <DataStatus updatedAt={updatedAt} isOffline={isOffline} />

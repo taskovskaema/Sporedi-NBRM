@@ -23,7 +23,7 @@ export function FilterSheet(props: FilterSheetProps) {
       footer={
         <>
           <Button title={t.clear} variant="secondary" onPress={onClear} />
-          <Button title={t.show(resultCount)} onPress={onClose} />
+          <Button title={t.showOffersCount(resultCount)} onPress={onClose} />
         </>
       }>
       {children}

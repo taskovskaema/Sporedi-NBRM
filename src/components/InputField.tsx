@@ -1,9 +1,10 @@
 import { useId, useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Term } from '@/glossary/Term';
 import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
 
+import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
 
 type InputFieldProps = {
@@ -15,6 +16,8 @@ type InputFieldProps = {
   inputMode?: TextInputProps['inputMode'];
   maxLength?: number;
   accessibilityLabel?: string;
+  onClear?: () => void;
+  clearLabel?: string;
 };
 
 export function InputField({
@@ -26,6 +29,8 @@ export function InputField({
   inputMode = 'text',
   maxLength,
   accessibilityLabel,
+  onClear,
+  clearLabel,
 }: InputFieldProps) {
   const labelId = useId();
   const [focused, setFocused] = useState(false);
@@ -53,6 +58,16 @@ export function InputField({
             {suffix}
           </AppText>
         ) : null}
+        {onClear && value !== '' ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={clearLabel ?? label}
+            hitSlop={spacing.sm}
+            onPress={onClear}
+            style={styles.clear}>
+            <AppIcon name="close" size={18} color={colors.navy} />
+          </Pressable>
+        ) : null}
       </View>
       {errorMessage ? (
         <AppText variant="caption" accessibilityLiveRegion="polite">
@@ -77,6 +92,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   active: { borderColor: colors.gold, borderWidth: 2 },
+  clear: {
+    width: 32,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 16,
+    backgroundColor: colors.bgLight,
+  },
   input: {
     ...typography.bodyStrong,
     lineHeight: undefined,

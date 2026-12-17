@@ -11,9 +11,18 @@ type AmountFieldProps = {
   onChange: (digits: string) => void;
   errorMessage?: string | null;
   accessibilityLabel?: string;
+  clearLabel?: string;
 };
 
-export function AmountField({ label, digits, currency, onChange, errorMessage, accessibilityLabel }: AmountFieldProps) {
+export function AmountField({
+  label,
+  digits,
+  currency,
+  onChange,
+  errorMessage,
+  accessibilityLabel,
+  clearLabel,
+}: AmountFieldProps) {
   const t = useTexts();
   return (
     <InputField
@@ -24,6 +33,8 @@ export function AmountField({ label, digits, currency, onChange, errorMessage, a
       suffix={currency}
       errorMessage={errorMessage}
       accessibilityLabel={accessibilityLabel}
+      onClear={() => onChange('')}
+      clearLabel={clearLabel ?? t.clearField(label)}
     />
   );
 }

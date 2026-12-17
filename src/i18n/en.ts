@@ -463,4 +463,7 @@ export const en: Texts = {
   amountAppliedNote: 'The amount is compared only with offers in the chosen currency, without conversion.',
   carriedAmount: (amount) => `Amount from the offer list: ${amount}`,
   carriedAmountAndTerm: (amount, term) => `From the offer list: ${amount}, ${term}`,
+  clearField: (label) => `Clear: ${label}`,
+  foundOffers: (count) => (count === 1 ? 'Found 1 offer' : `Found ${count} offers`),
+  showOffersCount: (count) => `Show offers (${count})`,
 };
