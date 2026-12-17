@@ -71,10 +71,8 @@ export default function RootLayout() {
                   <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer, headerShown: false }} />
                   <Stack.Screen name="deposit/[id]" options={{ title: t.depositOffer, headerShown: false }} />
                   <Stack.Screen name="budget" options={{ title: t.myBudget }} />
-                  <Stack.Screen name="loan-calculator" options={{ title: t.loanCalculator }} />
-                  <Stack.Screen name="savings-calculator" options={{ title: t.savings }} />
+                  <Stack.Screen name="calculator" options={{ title: t.calculator }} />
                   <Stack.Screen name="offer-analysis" options={{ title: t.offerAnalysis }} />
-                  <Stack.Screen name="reverse-search" options={{ title: t.reverseSearch }} />
                   <Stack.Screen name="exchange-rates" options={{ title: t.exchangeRates }} />
                   <Stack.Screen name="economic-indicators" options={{ title: t.economicIndicators }} />
                   <Stack.Screen name="map" options={{ title: t.map }} />

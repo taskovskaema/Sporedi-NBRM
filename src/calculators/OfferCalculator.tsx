@@ -15,6 +15,7 @@ import { useTexts, type Texts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
 import { AppliedCard, EntryCard } from './CalculationCard';
+import { calculationErrorTexts } from './calculationTexts';
 import { rateChangeNotice, singleRepaymentNotice } from './loanNotices';
 import {
   checkCalculation,
@@ -46,28 +47,13 @@ function statusHint(check: CalculationCheck, t: Texts): string | null {
   return null;
 }
 
-function errorMessages(errors: readonly CalculationError[], offer: Loan, t: Texts): string[] {
-  const maxAmount = formatOfferAmount(offer.maxAmount, offer.currency, t);
-  const maxTerm = formatMonths(offer.maxTermMonths, t);
-  return errors.map(
-    (error) =>
-      ({
-        amountInvalid: t.enterAmount,
-        monthsInvalid: t.enterMonths,
-        amountTooHigh: t.amountTooHigh(maxAmount),
-        termTooLong: t.termTooLong(maxTerm),
-        rateMissing: t.rateMissing,
-      })[error],
-  );
-}
-
 function pendingHint(input: CalculationInput, offer: Loan, t: Texts): string {
   const amount = formatOfferAmount(parseAmount(input.amountText), offer.currency, t);
   const months = parseMonths(input.monthsText);
   const check = checkCalculation(offer, input);
   const carried =
     months === null ? t.carriedAmount(amount) : t.carriedAmountAndTerm(amount, formatMonths(months, t));
-  const messages = check.status === 'needsMonths' ? [t.enterTermToo] : errorMessages(errorsOf(check), offer, t);
+  const messages = check.status === 'needsMonths' ? [t.enterTermToo] : calculationErrorTexts(errorsOf(check), offer, t);
   return [carried, ...messages].join('\n');
 }
 

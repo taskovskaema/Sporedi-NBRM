@@ -13,7 +13,6 @@ export const mk = {
   compareBanks: 'Спореди банки',
   versus: 'VS',
   tools: 'Алатки',
-  loanCalculator: 'Кредитен калкулатор',
   savings: 'Штедење',
   offerAnalysis: 'Анализа на понуда',
   reverseSearch: 'Обратно пребарување',
@@ -94,7 +93,6 @@ export const mk = {
   depositTermMonths: 'Рок на орочување во месеци',
   repaymentTerm: 'Рок на отплата',
   repaymentTermMonths: 'Рок на отплата во месеци',
-  termHint: 'Понуди со максимален рок еднаков или подолг од избраниот',
   institution: 'Финансиска институција',
   institutionHint: 'Може да изберете повеќе институции',
 
@@ -182,11 +180,7 @@ export const mk = {
   grossPayout: 'Бруто износ за исплата',
   grossNotice:
     'Бруто износ, пред евентуален данок и надоместоци; точниот износ го пресметува банката.',
-  interestRate: 'Каматна стапка',
-  fromOffer: 'Од понуда',
-  enterManually: 'Внеси рачно',
   loanAmount: 'Износ на кредитот',
-  chooseOfferOrRate: 'Изберете понуда или внесете стапка, па внесете износ и рок.',
   enterAmountAndTerm: 'Внесете износ и рок за пресметка.',
   loanResultNotice:
     'Пресметка со еднакви месечни рати и објавената номинална стапка, без провизии и осигурување. Точниот износ го пресметува банката.',
@@ -205,21 +199,13 @@ export const mk = {
   paymentWillChange: 'Ратата ќе се промени по истекот на фиксниот период',
   singleRepayment:
     'Понудата наведува еднократно враќање на главницата. Пресметката со еднакви месечни рати не важи за таков начин на отплата.',
-  savingsAmount: 'Износ за штедење',
-  showAllOffers: 'Прикажи ги сите понуди',
   enterSavingsAmount: 'Внесете износ за пресметка.',
-  enterSavingsAmountAndTerm: 'Внесете износ и изберете рок за пресметка.',
-  noOffersForCurrencyAndTerm: 'Нема понуди за избраната валута и рок',
 
-  reverseIntro:
-    'Внесете месечна рата што можете да ја плаќате и погледнете до кој износ на кредит води таа.',
   neededAmount: 'Потребен износ (незадолжително)',
   reverseRateNotice:
     'Пресметката ја користи почетната номинална стапка; кај комбинирани и варијабилни кредити ратата подоцна се менува.',
-  enterPaymentAndTerm: 'Внесете месечна рата и изберете рок за пресметка.',
   skippedOffers: (count: number) =>
     `Понуди што не се пресметани, бидејќи главницата се враќа еднократно или нема стапка: ${count}`,
-  noOffersForCriteria: 'Нема понуди за избраните услови',
   possibleLoan: 'Можен износ на кредит',
   cappedAmount: 'Износот е ограничен на најголемиот износ на понудата.',
   openInCalculator: 'Отвори во калкулатор',
@@ -532,6 +518,53 @@ export const mk = {
     'јули', 'август', 'септември', 'октомври', 'ноември', 'декември',
   ],
   monthShortNames: ['јан.', 'фев.', 'мар.', 'апр.', 'мај', 'јун.', 'јул.', 'авг.', 'сеп.', 'окт.', 'ное.', 'дек.'],
+  calculator: 'Калкулатор',
+  loanTab: 'Кредитен',
+  depositTab: 'Депозитен',
+  howMuchWillIPay: 'Колку ќе плаќам?',
+  howMuchCanIBorrow: 'Колку можам да позајмам?',
+  howMuchWillIEarn: 'Колку ќе заработам?',
+  howMuchToDeposit: 'Колку треба да вложам?',
+  youPayMonthly: 'Секој месец ќе плаќате',
+  youRepayTotal: 'Вкупно ќе вратите',
+  ofWhichInterest: 'Од нив камата',
+  youCanBorrow: 'Најмногу можете да позајмите',
+  youWillEarn: 'Ќе заработите',
+  youWillHave: 'На крај ќе имате',
+  youNeedToDeposit: 'Треба да вложите',
+  affordablePayment: 'Рата што можам да ја плаќам месечно',
+  wantedInterest: 'Камата што сакам да ја заработам',
+  termMonthsLabel: 'Рок (месеци)',
+  termInYearsHint: (months: number) => {
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const yearText = `${years} ${years === 1 ? 'година' : 'години'}`;
+    if (years === 0) {
+      return '';
+    }
+    return rest === 0 ? yearText : `${yearText} и ${rest} ${rest % 10 === 1 && rest !== 11 ? 'месец' : 'месеци'}`;
+  },
+  decrease: (label: string) => `Намали: ${label}`,
+  increase: (label: string) => `Зголеми: ${label}`,
+  approximateCalculation: 'Приближна пресметка. Провизии и осигурување не се вклучени.',
+  rateDoesNotChange: 'Каматата не се менува',
+  changeShort: 'Смени',
+  ownRateTitle: 'Без избрана понуда',
+  ownRateHint: 'Внесете каматна стапка или изберете понуда од банка.',
+  saveShort: 'Зачувај',
+  savedShort: 'Зачувано',
+  compareShort: 'Спореди',
+  enterPaymentAndMonths: 'Внесете месечна рата и рок за да ја видите пресметката.',
+  enterInterestAndMonths: 'Внесете камата и рок за да ја видите пресметката.',
+  enterAmountAndMonths: 'Внесете износ и рок за да ја видите пресметката.',
+  enterRateFirst: 'Внесете каматна стапка или изберете понуда.',
+  offersWhereItWorks: (count: number) => `Понуди каде ова е можно: ${count}`,
+  depositMatchRule: 'Само понуди со фиксна камата и токму овој рок; каматата се исплаќа на крајот на рокот.',
+  depositTermExact: (term: string) => `Оваа понуда е само со рок од ${term}. Пресметката важи само за тој рок.`,
+  zeroRateNoInterest: 'Со стапка од 0 % не се заработува камата.',
+  minimumDepositNote: (limit: string) => `Најмал износ за оваа понуда: ${limit}`,
+  calculateWithOffer: 'Пресметај со оваа понуда',
+  noMatchingOffers: 'Нема понуди што одговараат на внесените податоци.',
 };
 
 export type Texts = typeof mk;

@@ -693,3 +693,33 @@ Emulator (Pixel 8):
 - On "Каматни стапки", the note read "Вчитано од НБСтат: 18.12.2026 00:11", so the live load worked.
 - The 12-month range showed ноември 2025 – октомври 2026, and 5 years showed ноември 2021 – октомври 2026.
 - Base rate 4,25 %.
+
+## Change 19: One calculator with reverse search (18.12.2026)
+
+The reference images `docs/design/calculator-loan.png` and `calculator-deposit.png` were not in the repository,
+so the screen uses a simple layout built from the existing components.
+
+Unit tests (`__tests__/calculator.test.ts`, 27 tests):
+- loan payment with a typed rate, all four CLAUDE.md reference rows (300.000 / 5,5 % / 84 → 4.311,01;
+  362.125,07; 62.125,07, and the other three)
+- the same 4.311,01 for the real 5,5 % offer 61867 through the same check the offer details screen uses
+- reverse: 5.000 / 5,5 % / 84 → 347.946,08 for a typed rate and for offer 61867; the payment round-trips to 5.000,00
+- term over the offer maximum and single-payment loans are refused
+- deposit: 100.000 @ 2,6 % / 36 → 7.800,00; 100.000 @ 1,1 % / 12 → 1.100,00; 50.000 @ 0,3 % / 3 → 37,50
+- deposit inverse P = I / (a/100 · months/12): the same three rows backwards, plus four round trips through the
+  simple-interest formula; 0 % gives no result
+- only fixed-rate offers with the exact term are calculated; minimum amounts are marked
+- the "Мојот буџет" link opens `/calculator` on the loan tab in borrow mode with the leftover amount in denars;
+  the old routes map to the same screen; the menu has one calculator item
+
+Checks: tsc, jest (335 tests) and lint passed.
+
+Emulator (Pixel 8):
+- Кредитен, "Колку ќе плаќам?": 5,5 %, 300000, 84 showed 4.311,01 ден., 362.125,07 ден., 62.125,07 ден., "7 години".
+- Кредитен, "Колку можам да позајмам?", opened through the old `/reverse-search?payment=5000,00&currency=МКД` route:
+  the payment field was 5000,00, borrow mode was selected; with 5,5 % and 84 the result was 347.946,08 ден.
+  and the list showed 81 real offers.
+- Депозитен, "Колку ќе заработам?": 2,6 %, 100000, 36 showed 7.800,00 ден. and 107.800,00 ден.
+- Депозитен, "Колку треба да вложам?": 7800 at 2,6 % / 36 showed 100.000,00 ден. Choosing the 4,00 % fixed offer
+  of Штедилница Можности from the list showed 65.000,00 ден. (7.800 / 0,12), the lock with
+  "Каматата не се менува", and the Зачувај / Спореди buttons.

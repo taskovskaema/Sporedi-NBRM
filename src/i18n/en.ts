@@ -15,7 +15,6 @@ export const en: Texts = {
   compareBanks: 'Compare banks',
   versus: 'VS',
   tools: 'Tools',
-  loanCalculator: 'Loan calculator',
   savings: 'Savings',
   offerAnalysis: 'Offer analysis',
   reverseSearch: 'Reverse search',
@@ -94,7 +93,6 @@ export const en: Texts = {
   depositTermMonths: 'Deposit term in months',
   repaymentTerm: 'Repayment term',
   repaymentTermMonths: 'Repayment term in months',
-  termHint: 'Offers with a maximum term equal to or longer than the chosen one',
   institution: 'Financial institution',
   institutionHint: 'You can choose more than one institution',
 
@@ -181,11 +179,7 @@ export const en: Texts = {
   grossInterest: 'Gross interest',
   grossPayout: 'Gross payout',
   grossNotice: 'Gross amount, before any tax and fees; the bank calculates the exact amount.',
-  interestRate: 'Interest rate',
-  fromOffer: 'From an offer',
-  enterManually: 'Enter manually',
   loanAmount: 'Loan amount',
-  chooseOfferOrRate: 'Choose an offer or enter a rate, then enter an amount and a term.',
   enterAmountAndTerm: 'Enter an amount and a term to calculate.',
   loanResultNotice:
     'Calculated with equal monthly payments and the published nominal rate, without fees and insurance. The bank calculates the exact amount.',
@@ -204,20 +198,13 @@ export const en: Texts = {
   paymentWillChange: 'The payment will change after the fixed period ends',
   singleRepayment:
     'The offer states that the principal is repaid at once. The calculation with equal monthly payments does not apply to this kind of repayment.',
-  savingsAmount: 'Amount to save',
-  showAllOffers: 'Show all offers',
   enterSavingsAmount: 'Enter an amount to calculate.',
-  enterSavingsAmountAndTerm: 'Enter an amount and choose a term to calculate.',
-  noOffersForCurrencyAndTerm: 'No offers for the chosen currency and term',
 
-  reverseIntro: 'Enter a monthly payment you can make and see what loan amount it leads to.',
   neededAmount: 'Amount needed (optional)',
   reverseRateNotice:
     'The calculation uses the initial nominal rate; the payment changes later for combined and variable loans.',
-  enterPaymentAndTerm: 'Enter a monthly payment and choose a term to calculate.',
   skippedOffers: (count) =>
     `Offers not calculated because the principal is repaid at once or the rate is missing: ${count}`,
-  noOffersForCriteria: 'No offers for the chosen conditions',
   possibleLoan: 'Possible loan amount',
   cappedAmount: 'The amount is limited to the maximum of the offer.',
   openInCalculator: 'Open in calculator',
@@ -530,4 +517,51 @@ export const en: Texts = {
     'July', 'August', 'September', 'October', 'November', 'December',
   ],
   monthShortNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  calculator: 'Calculator',
+  loanTab: 'Loan',
+  depositTab: 'Deposit',
+  howMuchWillIPay: 'How much will I pay?',
+  howMuchCanIBorrow: 'How much can I borrow?',
+  howMuchWillIEarn: 'How much will I earn?',
+  howMuchToDeposit: 'How much do I need to deposit?',
+  youPayMonthly: 'You will pay each month',
+  youRepayTotal: 'You will repay in total',
+  ofWhichInterest: 'Of which interest',
+  youCanBorrow: 'You can borrow up to',
+  youWillEarn: 'You will earn',
+  youWillHave: 'At the end you will have',
+  youNeedToDeposit: 'You need to deposit',
+  affordablePayment: 'Monthly payment I can afford',
+  wantedInterest: 'Interest I want to earn',
+  termMonthsLabel: 'Term (months)',
+  termInYearsHint: (months) => {
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    const yearText = `${years} ${years === 1 ? 'year' : 'years'}`;
+    if (years === 0) {
+      return '';
+    }
+    return rest === 0 ? yearText : `${yearText} and ${rest} ${rest === 1 ? 'month' : 'months'}`;
+  },
+  decrease: (label) => `Decrease: ${label}`,
+  increase: (label) => `Increase: ${label}`,
+  approximateCalculation: 'Approximate calculation. Fees and insurance are not included.',
+  rateDoesNotChange: 'The rate does not change',
+  changeShort: 'Change',
+  ownRateTitle: 'No offer selected',
+  ownRateHint: 'Enter an interest rate or choose an offer from a bank.',
+  saveShort: 'Save',
+  savedShort: 'Saved',
+  compareShort: 'Compare',
+  enterPaymentAndMonths: 'Enter a monthly payment and a term to see the calculation.',
+  enterInterestAndMonths: 'Enter the interest and a term to see the calculation.',
+  enterAmountAndMonths: 'Enter an amount and a term to see the calculation.',
+  enterRateFirst: 'Enter an interest rate or choose an offer.',
+  offersWhereItWorks: (count) => `Offers where this works: ${count}`,
+  depositMatchRule: 'Only fixed-rate offers with exactly this term; interest is paid at the end of the term.',
+  depositTermExact: (term) => `This offer only has a term of ${term}. The calculation is valid only for that term.`,
+  zeroRateNoInterest: 'A 0 % rate earns no interest.',
+  minimumDepositNote: (limit) => `Minimum amount for this offer: ${limit}`,
+  calculateWithOffer: 'Calculate with this offer',
+  noMatchingOffers: 'No offers match the entered values.',
 };

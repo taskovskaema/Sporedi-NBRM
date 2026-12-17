@@ -17,7 +17,7 @@ export type ReverseMatch = {
   summary: LoanSummary;
 };
 
-function matchLoan(loan: Loan, payment: number, months: number): ReverseMatch | null {
+export function reverseMatch(loan: Loan, payment: number, months: number): ReverseMatch | null {
   if (loan.nominalRate === null || hasSingleRepayment(loan)) {
     return null;
   }
@@ -43,7 +43,7 @@ export function reverseSearch(
       loan.maxTermMonths >= months,
   );
   const calculated = candidates
-    .map((loan) => matchLoan(loan, payment, months))
+    .map((loan) => reverseMatch(loan, payment, months))
     .filter((match) => match !== null);
   return {
     matches: calculated

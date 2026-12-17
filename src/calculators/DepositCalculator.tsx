@@ -9,29 +9,19 @@ import { DetailRow } from '@/components/DetailRow';
 import { NumberField } from '@/components/NumberField';
 import { formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
-import { useTexts, type Texts } from '@/i18n/language';
+import { useTexts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
 import { AppliedCard, EntryCard } from './CalculationCard';
+import { depositUnavailableText } from './calculationTexts';
 import {
   checkDepositCalculation,
   depositUnavailable,
   paidInAdvanceQuotes,
-  type DepositUnavailable,
 } from './depositCalculation';
 import { useOfferCalculations } from './OfferCalculationsProvider';
 
 type DepositCalculatorProps = { offer: Deposit };
-
-const unavailableText = (reason: DepositUnavailable, t: Texts): string =>
-  ({
-    sightDeposit: t.noEstimateSight,
-    rateTypeMissing: t.noEstimateRateType,
-    notFixedRate: t.noEstimateNotFixed,
-    rateMissing: t.noEstimateRate,
-    termMissing: t.noEstimateTerm,
-    paidInAdvance: t.noEstimateInAdvance,
-  })[reason];
 
 export function DepositCalculator({ offer }: DepositCalculatorProps) {
   const t = useTexts();
@@ -62,7 +52,7 @@ export function DepositCalculator({ offer }: DepositCalculatorProps) {
 
   if (reason !== null) {
     const quotes = reason === 'paidInAdvance' ? paidInAdvanceQuotes(offer).map((quote) => t.quoted(quote)) : [];
-    return <EntryCard title={t.estimateInterest} hint={[unavailableText(reason, t), ...quotes].join('\n')} />;
+    return <EntryCard title={t.estimateInterest} hint={[depositUnavailableText(reason, t), ...quotes].join('\n')} />;
   }
 
   return (

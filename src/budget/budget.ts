@@ -1,3 +1,4 @@
+import { borrowCalculatorLink } from '@/calculator/calculatorModel';
 import { DENAR } from '@/format/format';
 import { parseAmount, toAmountText } from '@/format/parseInput';
 
@@ -51,10 +52,8 @@ export function parsePayment(input: string, moneyLeft: number): number | null {
     : null;
 }
 
-export const reverseSearchLink = (payment: number) => ({
-  pathname: '/reverse-search' as const,
-  params: { payment: toAmountText(payment), currency: BUDGET_CURRENCY },
-});
+export const reverseSearchLink = (payment: number) =>
+  borrowCalculatorLink(toAmountText(payment), BUDGET_CURRENCY);
 
 function isExpense(value: unknown): value is Expense {
   if (typeof value !== 'object' || value === null) {

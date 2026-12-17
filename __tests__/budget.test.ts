@@ -89,13 +89,13 @@ describe('hand-off to the reverse search', () => {
     expect(parsePayment('1', -500)).toBeNull();
   });
 
-  it('opens the reverse search with the same amount in denars', () => {
+  it('opens the loan tab of the calculator in borrow mode with the same amount in denars', () => {
     expect(reverseSearchLink(5000)).toEqual({
-      pathname: '/reverse-search',
-      params: { payment: '5000,00', currency: 'МКД' },
+      pathname: '/calculator',
+      params: { tab: 'loan', mode: 'borrow', payment: '5000,00', currency: 'МКД' },
     });
     for (const payment of [5000, 0.3, 21299.5, 1234567.89]) {
-      expect(parseAmount(reverseSearchLink(payment).params.payment)).toBe(payment);
+      expect(parseAmount(reverseSearchLink(payment).params.payment ?? '')).toBe(payment);
     }
   });
 });

@@ -13,7 +13,7 @@ import {
 import { isoDate, monthLabel, percent } from '@/economy/economyFormat';
 import { InflationCalculator, type InflationInput } from '@/economy/InflationCalculator';
 import { LineChart, type ChartPoint } from '@/economy/LineChart';
-import { Segmented } from '@/economy/Segmented';
+import { Segmented } from '@/components/Segmented';
 import { useEconomyRates } from '@/economy/useEconomyRates';
 import { formatDateTime, formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';

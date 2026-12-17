@@ -23,17 +23,3 @@ export function calculateSavings(deposit: Deposit, amount: number): SavingsResul
       : null,
   };
 }
-
-export function rankSavings(
-  deposits: readonly Deposit[],
-  amount: number,
-  currency: string | null,
-  termMonths: number | null,
-): SavingsResult[] {
-  return deposits
-    .filter((deposit) => deposit.currency === currency && deposit.termMonths === termMonths)
-    .map((deposit) => calculateSavings(deposit, amount))
-    .sort(
-      (first, second) => (second.summary?.interest ?? -1) - (first.summary?.interest ?? -1),
-    );
-}
