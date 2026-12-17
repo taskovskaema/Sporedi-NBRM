@@ -540,3 +540,43 @@ where no number may be shown.
 
 As requested, this step was checked with tsc, jest and lint only. The emulator, the large-text check and the
 sporedi.nbrm.mk checks, including the new check of the deposit minimum, are left for the final full test.
+
+## Change 17: Carry the entered amount into offer details (17.12.2026)
+
+When an offer is tapped on the loans or deposits list, the list hands what was entered there to the existing
+`OfferCalculationsProvider` for that offer id. Opening from the list replaces any earlier calculation for that offer
+with the list's values. The list's own state is not touched, so editing or clearing on the details screen does not
+change it.
+
+What is carried:
+- Loans:
+  - The entered amount. For "Станбени" this is the calculated loan amount (property value minus own contribution),
+    passed as is and never subtracted again.
+  - The filter term in months, if one is set.
+- Deposits: the entered amount, plus the chosen term, which must equal the offer's term.
+
+When nothing is carried:
+- The list currency differs from the offer currency. There is no conversion.
+- No amount was entered. A term alone is not carried.
+
+What the details screen shows:
+- Amount and term both carried and within the offer's limits: the installment is applied right away, using the same
+  `checkCalculation` / `summarizeLoan` as the standalone calculator.
+- Only the amount carried: the card shows the amount and "Внесете го и рокот на отплата." The term is never filled in.
+- Amount or term above the offer's limits: the card keeps the values and shows the existing error. The calculation is
+  blocked until it is edited.
+- Deposits: the estimate is applied right away when the CLAUDE.md conditions hold (fixed rate, the offer's exact term,
+  simple interest, not paid in advance). An amount below the minimum is kept with the existing error.
+
+Unit tests (`__tests__/carryCalculation.test.ts`, 15 tests) cover every case above with real fixture offers. This
+includes ТТК 61894 at 120.000 EUR, 240 months and 3,30 %, which gives 683,68 EUR (about 684), identical to the
+standalone calculation. They also cover the housing amount, the currency mismatch, the CLAUDE.md deposit reference
+value 7800.00 and the deposit cases with no estimate.
+
+Checks: tsc, jest (294 tests) and lint passed.
+
+One emulator check (Pixel 8, Android):
+- Steps: loans list, ЕУР, 120000 entered, term filter 240 (38 offers), then tapped ТТК Банка "Станбени" 3,30 %
+  without pressing "Прикажи понуди".
+- Result: the details opened with "Проценета почетна месечна рата 683,68 ЕУР", 120.000 ЕУР and 240 месеци.
+- Going back kept the amount, the term chip and the scroll position.

@@ -27,11 +27,12 @@ type OfferListProps<Item extends Offer> = {
   emptyTitle?: string;
   onClearFilters: () => void;
   renderExtra?: (offer: Item) => ReactNode;
+  onOpen?: (offer: Item) => void;
 };
 
 export function OfferList<Item extends Offer>(props: OfferListProps<Item>) {
   const t = useTexts();
-  const { feed, offers, header, footer, emptyTitle, renderExtra } = props;
+  const { feed, offers, header, footer, emptyTitle, renderExtra, onOpen } = props;
   const router = useRouter();
   const [refreshing, setRefreshing] = useState(false);
   const hasData = feed.dataUpdatedAt > 0;
@@ -42,11 +43,13 @@ export function OfferList<Item extends Offer>(props: OfferListProps<Item>) {
     setRefreshing(false);
   };
 
-  const openOffer = ({ kind, id }: Offer) =>
+  const openOffer = (offer: Item) => {
+    onOpen?.(offer);
     router.push({
-      pathname: kind === 'loan' ? '/loan/[id]' : '/deposit/[id]',
-      params: { id: String(id) },
+      pathname: offer.kind === 'loan' ? '/loan/[id]' : '/deposit/[id]',
+      params: { id: String(offer.id) },
     });
+  };
 
   const renderEmpty = () => {
     if (feed.isPending) {

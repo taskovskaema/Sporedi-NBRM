@@ -462,6 +462,8 @@ export const mk = {
   shownOfTotal: (shown: number, total: number) => `Прикажани ${shown} од ${total}`,
   noSavedInList: 'Немате зачувани понуди во оваа валута.',
   amountAppliedNote: 'Износот се споредува само со понуди во избраната валута, без конверзија.',
+  carriedAmount: (amount: string) => `Износ од листата со понуди: ${amount}`,
+  carriedAmountAndTerm: (amount: string, term: string) => `Од листата со понуди: ${amount}, ${term}`,
 };
 
 export type Texts = typeof mk;

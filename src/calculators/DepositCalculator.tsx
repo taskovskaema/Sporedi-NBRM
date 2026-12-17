@@ -8,6 +8,7 @@ import { Button } from '@/components/Button';
 import { DetailRow } from '@/components/DetailRow';
 import { NumberField } from '@/components/NumberField';
 import { formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
+import { parseAmount } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
@@ -39,11 +40,18 @@ export function DepositCalculator({ offer }: DepositCalculatorProps) {
   const [infoVisible, setInfoVisible] = useState(false);
   const reason = depositUnavailable(offer);
   const result = calculations.appliedDeposit(offer);
+  const pending = result ? null : calculations.pendingDeposit(offer);
   const check = draft === null ? null : checkDepositCalculation(offer, draft);
   const errors = check?.status === 'invalid' ? check.errors : [];
   const minAmount = formatOfferAmount(offer.minAmount, offer.currency, t);
+  const pendingErrors = (amountText: string): string[] => {
+    const carried = checkDepositCalculation(offer, amountText);
+    return carried.status === 'invalid'
+      ? carried.errors.map((error) => (error === 'belowMinimum' ? t.amountTooLow(minAmount) : t.enterAmount))
+      : [];
+  };
 
-  const openEditor = () => setDraft(calculations.depositDraft(offer));
+  const openEditor = () => setDraft(pending ?? calculations.depositDraft(offer));
   const discard = () => setDraft(null);
   const applyDraft = () => {
     if (draft !== null && check?.status === 'ready') {
@@ -74,6 +82,15 @@ export function DepositCalculator({ offer }: DepositCalculatorProps) {
             {t.grossNotice}
           </AppText>
         </AppliedCard>
+      ) : pending ? (
+        <EntryCard
+          title={t.estimateInterest}
+          hint={[
+            t.carriedAmount(formatOfferAmount(parseAmount(pending), offer.currency, t)),
+            ...pendingErrors(pending),
+          ].join('\n')}
+          onPress={openEditor}
+        />
       ) : (
         <EntryCard title={t.estimateInterest} hint={t.estimateInterestHint} onPress={openEditor} />
       )}
@@ -137,7 +154,17 @@ export function DepositCalculator({ offer }: DepositCalculatorProps) {
           {t.grossNotice}
         </AppText>
         {draft ? (
-          <Button title={t.clear} accessibilityLabel={t.clearInputs} variant="secondary" onPress={() => setDraft('')} />
+          <Button
+            title={t.clear}
+            accessibilityLabel={t.clearInputs}
+            variant="secondary"
+            onPress={() => {
+              setDraft('');
+              if (pending !== null) {
+                calculations.clearDeposit(offer.id);
+              }
+            }}
+          />
         ) : null}
         <AppText variant="caption" muted>
           {t.calculationApplyHint}

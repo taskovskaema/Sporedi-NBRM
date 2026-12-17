@@ -143,3 +143,46 @@ export function appliedFor(
 
 export const draftFor = (calculations: AppliedCalculations, offer: CalculationOffer): CalculationInput =>
   appliedFor(calculations, offer) ? (calculations[calculationKey(offer.id)]?.input ?? emptyInput) : emptyInput;
+
+export type ListValues = { currency: string; amount: number | null; months: number | null };
+
+export type PendingInputs = Readonly<Record<string, CalculationInput>>;
+
+export function carriedInput(offer: CalculationOffer, values: ListValues): CalculationInput {
+  if (values.amount === null || offer.currency === null || values.currency !== offer.currency) {
+    return emptyInput;
+  }
+  return {
+    amountText: String(values.amount),
+    monthsText: values.months === null ? '' : String(values.months),
+  };
+}
+
+const withoutKey = <Value>(record: Readonly<Record<string, Value>>, key: string): Readonly<Record<string, Value>> =>
+  key in record ? Object.fromEntries(Object.entries(record).filter(([entry]) => entry !== key)) : record;
+
+export function carryFromList(
+  calculations: AppliedCalculations,
+  pending: PendingInputs,
+  offer: CalculationOffer,
+  values: ListValues,
+): { calculations: AppliedCalculations; pending: PendingInputs } {
+  const key = calculationKey(offer.id);
+  const input = carriedInput(offer, values);
+  const cleared = clearCalculation(calculations, offer.id);
+  const rest = withoutKey(pending, key);
+  const check = checkCalculation(offer, input);
+  if (check.status === 'ready') {
+    return { calculations: applyCalculation(cleared, offer, input), pending: rest };
+  }
+  if (check.status === 'empty') {
+    return { calculations: cleared, pending: rest };
+  }
+  return { calculations: cleared, pending: { ...rest, [key]: input } };
+}
+
+export const pendingFor = (pending: PendingInputs, offer: CalculationOffer): CalculationInput | null =>
+  pending[calculationKey(offer.id)] ?? null;
+
+export const dropPending = (pending: PendingInputs, offerId: number): PendingInputs =>
+  withoutKey(pending, calculationKey(offerId));

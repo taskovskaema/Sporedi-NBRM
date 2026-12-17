@@ -3,6 +3,7 @@ import { Keyboard, Pressable, StyleSheet, useWindowDimensions, View } from 'reac
 
 import { useDepositDeadlines, useDeposits } from '@/api/hooks';
 import type { Deposit } from '@/api/types';
+import { useOfferCalculations } from '@/calculators/OfferCalculationsProvider';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
@@ -58,6 +59,7 @@ export default function DepositsScreen() {
   const feed = useDeposits();
   const { data: deadlines = [] } = useDepositDeadlines();
   const { isSaved } = useSaved();
+  const calculations = useOfferCalculations();
   const largeText = useLargeText();
   const { width } = useWindowDimensions();
   const stacked = largeText || width < STACK_WIDTH;
@@ -285,6 +287,7 @@ export default function DepositsScreen() {
         header={header}
         footer={footer}
         emptyTitle={category === 'saved' ? t.noSavedInList : undefined}
+        onOpen={(deposit) => calculations.carryDeposit(deposit, { currency, amount, termMonths })}
         onClearFilters={() => {
           changeFilters(emptyDepositFilters);
           clearMain();

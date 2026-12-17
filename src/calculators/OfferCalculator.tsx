@@ -10,6 +10,7 @@ import { DetailRow } from '@/components/DetailRow';
 import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
 import { formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
+import { parseAmount, parseMonths } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
 import { colors, radius, spacing } from '@/theme';
 
@@ -45,12 +46,38 @@ function statusHint(check: CalculationCheck, t: Texts): string | null {
   return null;
 }
 
+function errorMessages(errors: readonly CalculationError[], offer: Loan, t: Texts): string[] {
+  const maxAmount = formatOfferAmount(offer.maxAmount, offer.currency, t);
+  const maxTerm = formatMonths(offer.maxTermMonths, t);
+  return errors.map(
+    (error) =>
+      ({
+        amountInvalid: t.enterAmount,
+        monthsInvalid: t.enterMonths,
+        amountTooHigh: t.amountTooHigh(maxAmount),
+        termTooLong: t.termTooLong(maxTerm),
+        rateMissing: t.rateMissing,
+      })[error],
+  );
+}
+
+function pendingHint(input: CalculationInput, offer: Loan, t: Texts): string {
+  const amount = formatOfferAmount(parseAmount(input.amountText), offer.currency, t);
+  const months = parseMonths(input.monthsText);
+  const check = checkCalculation(offer, input);
+  const carried =
+    months === null ? t.carriedAmount(amount) : t.carriedAmountAndTerm(amount, formatMonths(months, t));
+  const messages = check.status === 'needsMonths' ? [t.enterTermToo] : errorMessages(errorsOf(check), offer, t);
+  return [carried, ...messages].join('\n');
+}
+
 export function OfferCalculator({ offer }: OfferCalculatorProps) {
   const t = useTexts();
   const calculations = useOfferCalculations();
   const [draft, setDraft] = useState<CalculationInput | null>(null);
   const [infoVisible, setInfoVisible] = useState(false);
   const result = calculations.applied(offer);
+  const pending = result ? null : calculations.pending(offer);
   const indicative = isIndicative(offer);
   const notices = [singleRepaymentNotice(offer, t), rateChangeNotice(offer, t)].filter(
     (notice) => notice !== null,
@@ -65,7 +92,7 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
     (years) => offer.maxTermMonths === null || years * 12 <= offer.maxTermMonths,
   );
 
-  const openEditor = () => setDraft(calculations.draft(offer));
+  const openEditor = () => setDraft(pending ?? calculations.draft(offer));
   const discard = () => setDraft(null);
   const applyDraft = () => {
     if (draft !== null && check?.status === 'ready') {
@@ -97,6 +124,8 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
             </AppText>
           ) : null}
         </AppliedCard>
+      ) : pending ? (
+        <EntryCard title={t.calculateInstallment} hint={pendingHint(pending, offer, t)} onPress={openEditor} />
       ) : (
         <EntryCard title={t.calculateInstallment} hint={t.calculateInstallmentHint} onPress={openEditor} />
       )}
@@ -195,7 +224,12 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
             title={t.clear}
             accessibilityLabel={t.clearInputs}
             variant="secondary"
-            onPress={() => setDraft(emptyInput)}
+            onPress={() => {
+              setDraft(emptyInput);
+              if (pending) {
+                calculations.clear(offer.id);
+              }
+            }}
           />
         ) : null}
         <AppText variant="caption" muted>

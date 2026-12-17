@@ -461,4 +461,6 @@ export const en: Texts = {
   shownOfTotal: (shown, total) => `Showing ${shown} of ${total}`,
   noSavedInList: 'You have no saved offers in this currency.',
   amountAppliedNote: 'The amount is compared only with offers in the chosen currency, without conversion.',
+  carriedAmount: (amount) => `Amount from the offer list: ${amount}`,
+  carriedAmountAndTerm: (amount, term) => `From the offer list: ${amount}, ${term}`,
 };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useLoans, useLoanTypes } from '@/api/hooks';
+import { useOfferCalculations } from '@/calculators/OfferCalculationsProvider';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -46,6 +47,7 @@ export default function LoansScreen() {
   const feed = useLoans();
   const { data: loanTypes } = useLoanTypes();
   const { isSaved } = useSaved();
+  const calculations = useOfferCalculations();
   const largeText = useLargeText();
   const { width } = useWindowDimensions();
   const stacked = largeText || width < STACK_WIDTH;
@@ -152,6 +154,8 @@ export default function LoansScreen() {
     }
     setAppliedAmount(plainAmount);
   };
+
+  const enteredAmount = housing ? (required.status === 'ready' ? required.amount : null) : plainAmount;
 
   const yesNo = (value: boolean) => (value ? t.yes : t.no);
   const term = loanFilterTerm(filters);
@@ -307,6 +311,9 @@ export default function LoansScreen() {
         offers={offers}
         header={header}
         emptyTitle={category.kind === 'saved' ? t.noSavedInList : undefined}
+        onOpen={(loan) =>
+          calculations.carry(loan, { currency, amount: enteredAmount, months: loanFilterTerm(filters) })
+        }
         onClearFilters={() => {
           setFilters(emptyLoanFilters);
           clearMain();

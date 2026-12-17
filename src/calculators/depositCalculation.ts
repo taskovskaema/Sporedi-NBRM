@@ -152,3 +152,44 @@ export function appliedDepositFor(
 
 export const depositDraftFor = (applied: AppliedDeposits, offer: DepositCalculationOffer): string =>
   appliedDepositFor(applied, offer) ? (applied[depositKey(offer.id)]?.amountText ?? '') : '';
+
+export type DepositListValues = { currency: string; amount: number | null; termMonths: number | null };
+
+export type PendingDeposits = Readonly<Record<string, string>>;
+
+export function carriedDepositAmount(offer: DepositCalculationOffer, values: DepositListValues): string {
+  const termMatches = values.termMonths === null || (!offer.isSightDeposit && values.termMonths === offer.termMonths);
+  if (values.amount === null || offer.currency === null || values.currency !== offer.currency || !termMatches) {
+    return '';
+  }
+  return String(values.amount);
+}
+
+const withoutDeposit = (pending: PendingDeposits, key: string): PendingDeposits =>
+  key in pending ? Object.fromEntries(Object.entries(pending).filter(([entry]) => entry !== key)) : pending;
+
+export function carryDepositFromList(
+  applied: AppliedDeposits,
+  pending: PendingDeposits,
+  offer: DepositCalculationOffer,
+  values: DepositListValues,
+): { applied: AppliedDeposits; pending: PendingDeposits } {
+  const key = depositKey(offer.id);
+  const amountText = carriedDepositAmount(offer, values);
+  const cleared = clearDepositCalculation(applied, offer.id);
+  const rest = withoutDeposit(pending, key);
+  const check = checkDepositCalculation(offer, amountText);
+  if (check.status === 'ready') {
+    return { applied: applyDepositCalculation(cleared, offer, amountText), pending: rest };
+  }
+  if (check.status === 'invalid') {
+    return { applied: cleared, pending: { ...rest, [key]: amountText } };
+  }
+  return { applied: cleared, pending: rest };
+}
+
+export const pendingDepositFor = (pending: PendingDeposits, offer: DepositCalculationOffer): string | null =>
+  pending[depositKey(offer.id)] ?? null;
+
+export const dropPendingDeposit = (pending: PendingDeposits, offerId: number): PendingDeposits =>
+  withoutDeposit(pending, depositKey(offerId));
