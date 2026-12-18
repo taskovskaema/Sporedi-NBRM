@@ -5,7 +5,7 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { Chip } from '@/components/Chip';
-import { minTouchSize, spacing } from '@/theme';
+import { colors, minTouchSize, spacing } from '@/theme';
 
 import { changeLanguage, languages, useLanguage, useTexts } from './language';
 
@@ -21,11 +21,11 @@ export function LanguageSelector() {
         accessibilityLabel={`${t.language}: ${t.languageNames[selected]}`}
         onPress={() => setVisible(true)}
         style={styles.button}>
-        <AppIcon name="language" size={18} />
-        <AppText variant="label" color="navy">
+        <AppIcon name="language" size={18} color={colors.white} />
+        <AppText variant="label" color="white">
           {t.languageCode}
         </AppText>
-        <AppIcon name="chevronDown" size={18} />
+        <AppIcon name="chevronDown" size={18} color={colors.white} />
       </Pressable>
       <BottomSheet visible={visible} title={t.language} onClose={() => setVisible(false)}>
         {languages.map((language) => (
