@@ -78,9 +78,6 @@ export default function HomeScreen() {
                 {home.headline}
               </AppText>
             </View>
-            <AppText color="white" style={styles.intro}>
-              {home.intro}
-            </AppText>
             <View style={styles.mainCards}>
               <MainCard
                 title={t.loans}
@@ -156,7 +153,6 @@ const styles = themed(() =>
     padded: { paddingHorizontal: spacing.lg },
     headlineRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
     headline: { flex: 1, fontFamily: fonts.semiBold, fontSize: 20, lineHeight: 27 },
-    intro: { fontFamily: fonts.medium, marginTop: spacing.xs },
     mainCards: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
     mainCard: {
       flex: 1,

@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { HeaderBack } from '@/chrome/HeaderBack';
 import { HeaderBackground } from '@/chrome/HeaderBackground';
 import { HeaderEmblem } from '@/chrome/HeaderEmblem';
 import { ScreenFrame } from '@/chrome/ScreenFrame';
@@ -26,6 +27,7 @@ export default function TabLayout() {
 
   return (
     <Tabs
+      backBehavior="history"
       screenLayout={({ children, options }) => (
         <ScreenFrame curve={options.headerShown !== false}>{children}</ScreenFrame>
       )}
@@ -33,6 +35,7 @@ export default function TabLayout() {
         headerTitleStyle: { fontFamily: fonts.bold, fontSize: 24, color: colors.white },
         headerStyle: { backgroundColor: HERO_TOP_COLOR },
         headerBackground: () => <HeaderBackground />,
+        headerLeft: () => <HeaderBack />,
         headerRight: () => <HeaderEmblem />,
         headerTintColor: colors.white,
         headerShadowVisible: false,
