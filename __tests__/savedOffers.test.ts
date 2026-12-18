@@ -100,7 +100,7 @@ describe('saved offers list', () => {
     );
   });
 
-  it('sorts by СКТ, nominal rate, amount and date saved', () => {
+  it('sorts by СВТ, nominal rate, amount and date saved', () => {
     const rows = resolveSaved(saved, offers);
     const order = (key: 'totalCostRate' | 'nominalRate' | 'amount' | 'savedAt', direction: 'asc' | 'desc') =>
       sortSaved(rows, { key, direction }).map(({ offer }) => offer);

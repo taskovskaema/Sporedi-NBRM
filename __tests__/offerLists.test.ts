@@ -280,7 +280,7 @@ describe('currency choices', () => {
 });
 
 describe('list sorting', () => {
-  it('sorts loans by lowest СКТ, lowest nominal rate and longest term, unknown values last', () => {
+  it('sorts loans by lowest СВТ, lowest nominal rate and longest term, unknown values last', () => {
     const unknown: Loan = { ...firstLoan(), id: -5, totalCostRate: null, nominalRate: null, maxTermMonths: null };
     const list = [unknown, ...loans];
     const byCost = sortLoans(list, 'totalCostRate');

@@ -1,3 +1,3 @@
-import { TermsScreen } from "@/terms/TermsScreen";
+import { TermsScreen } from '@/terms/TermsScreen';
 
 export default TermsScreen;

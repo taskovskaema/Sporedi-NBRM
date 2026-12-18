@@ -1,15 +1,15 @@
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppIcon } from "@/components/AppIcon";
-import { AppText } from "@/components/AppText";
-import { useLanguage, useTexts } from "@/i18n/language";
-import { openLink } from "@/navigation/openLink";
-import { colors, fonts, minTouchSize } from "@/theme";
+import { AppIcon } from '@/components/AppIcon';
+import { AppText } from '@/components/AppText';
+import { useLanguage, useTexts } from '@/i18n/language';
+import { openLink } from '@/navigation/openLink';
+import { colors, fonts, minTouchSize } from '@/theme';
 
-import { terms, termsMeta, type TermsSource } from "./termsContent";
+import { terms, termsMeta, type TermsSource } from './termsContent';
 
-const MUTED = "#4A5876";
-const LINE = "#DCE3ED";
+const MUTED = '#4A5876';
+const LINE = '#DCE3ED';
 
 function SourceLink({ source }: { source: TermsSource }) {
   return (
@@ -17,8 +17,7 @@ function SourceLink({ source }: { source: TermsSource }) {
       accessibilityRole="link"
       accessibilityLabel={source.label}
       onPress={() => openLink(source.url)}
-      style={styles.link}
-    >
+      style={styles.link}>
       <AppText style={styles.linkText}>{source.label}</AppText>
       <AppIcon name="openArrow" size={17} color={colors.navy} />
     </Pressable>
@@ -35,12 +34,8 @@ export function TermsScreen() {
         <AppText accessibilityRole="header" style={styles.title}>
           {termsMeta.title}
         </AppText>
-        <AppText style={styles.meta}>
-          {t.termsStatus(termsMeta.status, termsMeta.revision)}
-        </AppText>
-        {language !== "mk" ? (
-          <AppText style={styles.meta}>{t.termsContentLanguage}</AppText>
-        ) : null}
+        <AppText style={styles.meta}>{t.termsStatus(termsMeta.status, termsMeta.revision)}</AppText>
+        {language !== 'mk' ? <AppText style={styles.meta}>{t.termsContentLanguage}</AppText> : null}
       </View>
       <View style={styles.main}>
         <View style={styles.notice}>
@@ -53,13 +48,7 @@ export function TermsScreen() {
               {`${index + 1}. ${section.title}`}
             </AppText>
             {section.paragraphs.map((paragraph, paragraphIndex) => (
-              <AppText
-                key={paragraphIndex}
-                style={[
-                  styles.body,
-                  paragraphIndex > 0 && styles.nextParagraph,
-                ]}
-              >
+              <AppText key={paragraphIndex} style={[styles.body, paragraphIndex > 0 && styles.nextParagraph]}>
                 {paragraph}
               </AppText>
             ))}
@@ -94,8 +83,8 @@ const styles = StyleSheet.create({
   meta: { fontSize: 13, lineHeight: 19, color: MUTED },
   main: { paddingHorizontal: 22, paddingTop: 20 },
   notice: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     gap: 10,
     padding: 14,
     borderLeftWidth: 3,
@@ -125,8 +114,8 @@ const styles = StyleSheet.create({
   body: { fontSize: 15, lineHeight: 24, color: MUTED },
   nextParagraph: { marginTop: 10 },
   link: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
     minHeight: minTouchSize,
     paddingTop: 9,
@@ -138,6 +127,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
     color: colors.navy,
-    textDecorationLine: "underline",
+    textDecorationLine: 'underline',
   },
 });

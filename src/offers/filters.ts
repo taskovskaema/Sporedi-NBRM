@@ -6,7 +6,7 @@ import { parseMonths } from '@/format/parseInput';
 export const SIGHT_TERM = 0;
 export const HOUSING_LOAN_TYPE = 'Станбени';
 export const MAX_AMOUNT_DIGITS = 12;
-const PREFERRED_CURRENCIES = ['МКД', 'ЕУР'];
+const PREFERRED_CURRENCIES = ['МКД', 'ЕУР', 'УСД'];
 
 export type LoanFilters = {
   rateType: string | null;

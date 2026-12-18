@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { AppText, type AppTextProps } from '@/components/AppText';
 import { breakAfterHyphens } from '@/format/format';
 import { useTexts } from '@/i18n/language';
+import { colors, fonts } from '@/theme';
 
 import { GlossaryContext } from './glossaryContext';
 import { findTerm } from './terms';
@@ -31,12 +32,13 @@ export function Term({ children, style, ...rest }: TermProps) {
       accessibilityHint={t.explainTermHint}
       onPress={() => openEntry(entry)}
       suppressHighlighting
-      style={[style, styles.term]}>
+      style={style}>
       {shown}
+      <AppText style={styles.mark}>*</AppText>
     </AppText>
   );
 }
 
 const styles = StyleSheet.create({
-  term: { textDecorationLine: 'underline', textDecorationStyle: 'dotted' },
+  mark: { color: colors.navy, fontFamily: fonts.bold },
 });

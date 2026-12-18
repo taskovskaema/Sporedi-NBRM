@@ -71,8 +71,8 @@ export const en: Texts = {
   nominalRateShort: 'Nominal rate',
   annualNominalRate: 'Annual nominal rate',
   initialRate: 'Initial interest rate',
-  totalCostRate: 'Total cost rate (СКТ)',
-  totalCostRateSort: 'Total cost (СКТ)',
+  totalCostRate: 'Total cost rate (СВТ)',
+  totalCostRateSort: 'Total cost (СВТ)',
   maxTerm: 'Maximum term',
   maxAmount: 'Maximum amount',
   minAmount: 'Minimum amount',
@@ -271,7 +271,7 @@ export const en: Texts = {
   perUnits: (units, code) => `for ${units} ${code}`,
 
   educationIntro:
-    'Explanations of terms from the educational materials of the National Bank. You can tap terms with a dotted line on the screens.',
+    'Explanations of terms from the educational materials of the National Bank. You can tap terms marked with a star (*) on the screens.',
   glossaryTerms: 'Terms',
   brochures: 'Brochures of the National Bank',
   allMaterials: 'All educational materials',
@@ -427,7 +427,7 @@ export const en: Texts = {
   offersHeading: 'Offers',
   sortOffers: 'Sort',
   sortOffersTitle: 'Sort offers',
-  sortLowestTotalCost: 'Lowest total cost rate (СКТ)',
+  sortLowestTotalCost: 'Lowest total cost rate (СВТ)',
   sortLowestNominal: 'Lowest nominal interest rate',
   sortLongestTerm: 'Longest maximum term',
   sortHighestRate: 'Highest interest rate',

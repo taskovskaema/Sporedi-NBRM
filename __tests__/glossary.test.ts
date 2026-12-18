@@ -15,7 +15,7 @@ describe('glossary', () => {
   it('assigns each label to one term', () => {
     const labels = glossary.flatMap(labelsOf);
     expect(new Set(labels).size).toBe(labels.length);
-    expect(findTerm('Стапка на вкупни трошоци (СКТ)')?.id).toBe('totalCostRate');
+    expect(findTerm('Стапка на вкупни трошоци (СВТ)')?.id).toBe('totalCostRate');
     expect(findTerm('Monthly payment')?.id).toBe('annuity');
     expect(findTerm('Банка')).toBeUndefined();
   });

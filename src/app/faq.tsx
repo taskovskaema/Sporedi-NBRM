@@ -1,3 +1,3 @@
-import { FaqScreen } from "@/faq/FaqScreen";
+import { FaqScreen } from '@/faq/FaqScreen';
 
 export default FaqScreen;

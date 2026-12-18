@@ -1,74 +1,48 @@
-import { useMemo, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from "react-native";
+import { useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { AppIcon } from "@/components/AppIcon";
-import { AppText } from "@/components/AppText";
-import { useLanguage, useTexts } from "@/i18n/language";
-import { openLink } from "@/navigation/openLink";
-import { colors, fonts, minTouchSize } from "@/theme";
+import { AppIcon } from '@/components/AppIcon';
+import { AppText } from '@/components/AppText';
+import { useLanguage, useTexts } from '@/i18n/language';
+import { openLink } from '@/navigation/openLink';
+import { colors, fonts, minTouchSize } from '@/theme';
 
-import { enabledFeatures, faq } from "./faqData";
-import {
-  selectFaq,
-  topics,
-  type DisplayTopic,
-  type FaqFilter,
-} from "./faqSearch";
+import { enabledFeatures, faq } from './faqData';
+import { selectFaq, topics, type DisplayTopic, type FaqFilter } from './faqSearch';
 
-const CONTACT_URL = "https://www.nbrm.mk/kontakt1.nspx";
-const MUTED = "#4A5876";
-const LINE = "#DCE3ED";
-const quickTabs: readonly FaqFilter[] = ["all", "loans", "deposits"];
+const CONTACT_URL = 'https://www.nbrm.mk/kontakt1.nspx';
+const MUTED = '#4A5876';
+const LINE = '#DCE3ED';
+const quickTabs: readonly FaqFilter[] = ['all', 'loans', 'deposits'];
 
 export function FaqScreen() {
   const t = useTexts();
   const language = useLanguage();
-  const [filter, setFilter] = useState<FaqFilter>("all");
-  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<FaqFilter>('all');
+  const [query, setQuery] = useState('');
   const [topicMenu, setTopicMenu] = useState(false);
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(
-    () => new Set(),
-  );
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
 
   const topicLabel = (topic: DisplayTopic) => t.faqTopicLabels[topic];
-  const filterLabel = (value: FaqFilter) =>
-    value === "all" ? t.faqAll : topicLabel(value);
+  const filterLabel = (value: FaqFilter) => (value === 'all' ? t.faqAll : topicLabel(value));
   const entries = useMemo(
-    () =>
-      selectFaq(
-        faq,
-        filter,
-        query,
-        enabledFeatures,
-        (topic) => t.faqTopicLabels[topic],
-      ),
+    () => selectFaq(faq, filter, query, enabledFeatures, (topic) => t.faqTopicLabels[topic]),
     [filter, query, t],
   );
-  const isSearch = query.trim() !== "";
-  const allOpen =
-    entries.length > 0 && entries.every(({ id }) => expanded.has(id));
+  const isSearch = query.trim() !== '';
+  const allOpen = entries.length > 0 && entries.every(({ id }) => expanded.has(id));
   const topicChosen = !isSearch && !quickTabs.includes(filter);
-  const heading = isSearch
-    ? t.faqSearchResults
-    : filter === "all"
-      ? t.faqAllQuestions
-      : topicLabel(filter);
+  const heading = isSearch ? t.faqSearchResults : filter === 'all' ? t.faqAllQuestions : topicLabel(filter);
 
   const choose = (next: FaqFilter) => {
     setFilter(next);
-    setQuery("");
+    setQuery('');
     setExpanded(new Set());
     setTopicMenu(false);
   };
   const search = (value: string) => {
     setQuery(value);
-    setFilter("all");
+    setFilter('all');
     setExpanded(new Set());
     setTopicMenu(false);
   };
@@ -82,21 +56,19 @@ export function FaqScreen() {
       }
       return next;
     });
-  const toggleAll = () =>
-    setExpanded(allOpen ? new Set() : new Set(entries.map(({ id }) => id)));
+  const toggleAll = () => setExpanded(allOpen ? new Set() : new Set(entries.map(({ id }) => id)));
 
   return (
     <ScrollView
       style={styles.screen}
       contentContainerStyle={styles.scroll}
       keyboardShouldPersistTaps="handled"
-      keyboardDismissMode="on-drag"
-    >
+      keyboardDismissMode="on-drag">
       <View style={styles.header}>
         <AppText accessibilityRole="header" style={styles.title}>
           {t.faqTitle}
         </AppText>
-        {language !== "mk" ? (
+        {language !== 'mk' ? (
           <AppText variant="label" style={styles.muted}>
             {t.faqContentLanguage}
           </AppText>
@@ -117,9 +89,8 @@ export function FaqScreen() {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t.faqClearSearch}
-              onPress={() => search("")}
-              style={styles.clear}
-            >
+              onPress={() => search('')}
+              style={styles.clear}>
               <AppIcon name="close" size={22} color={colors.navy} />
             </Pressable>
           ) : null}
@@ -135,13 +106,8 @@ export function FaqScreen() {
               accessibilityRole="tab"
               accessibilityState={{ selected }}
               onPress={() => choose(tab)}
-              style={[styles.tab, selected && styles.selectedTab]}
-            >
-              <AppText
-                style={[styles.tabText, selected && styles.selectedText]}
-              >
-                {filterLabel(tab)}
-              </AppText>
+              style={[styles.tab, selected && styles.selectedTab]}>
+              <AppText style={[styles.tabText, selected && styles.selectedText]}>{filterLabel(tab)}</AppText>
             </Pressable>
           );
         })}
@@ -150,22 +116,15 @@ export function FaqScreen() {
           accessibilityLabel={t.faqAllTopics}
           accessibilityState={{ expanded: topicMenu, selected: topicChosen }}
           onPress={() => setTopicMenu((open) => !open)}
-          style={[styles.tab, styles.more, topicChosen && styles.selectedTab]}
-        >
-          <AppText style={[styles.tabText, topicChosen && styles.selectedText]}>
-            {t.faqTopics}
-          </AppText>
-          <AppIcon
-            name={topicMenu ? "chevronUp" : "chevronDown"}
-            size={16}
-            color={colors.navy}
-          />
+          style={[styles.tab, styles.more, topicChosen && styles.selectedTab]}>
+          <AppText style={[styles.tabText, topicChosen && styles.selectedText]}>{t.faqTopics}</AppText>
+          <AppIcon name={topicMenu ? 'chevronUp' : 'chevronDown'} size={16} color={colors.navy} />
         </Pressable>
       </View>
 
       {topicMenu ? (
         <View style={styles.topicMenu}>
-          {(["all", ...topics] as const).map((topic) => {
+          {(['all', ...topics] as const).map((topic) => {
             const selected = topic === filter && !isSearch;
             return (
               <Pressable
@@ -173,14 +132,11 @@ export function FaqScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ selected }}
                 onPress={() => choose(topic)}
-                style={[styles.topicRow, selected && styles.topicSelected]}
-              >
+                style={[styles.topicRow, selected && styles.topicSelected]}>
                 <AppText style={styles.topicText}>
-                  {topic === "all" ? t.faqAllTopics : topicLabel(topic)}
+                  {topic === 'all' ? t.faqAllTopics : topicLabel(topic)}
                 </AppText>
-                {selected ? (
-                  <AppIcon name="checkmark" size={21} color={colors.navy} />
-                ) : null}
+                {selected ? <AppIcon name="checkmark" size={21} color={colors.navy} /> : null}
               </Pressable>
             );
           })}
@@ -190,11 +146,7 @@ export function FaqScreen() {
       <View style={styles.main}>
         <View style={styles.sectionHead}>
           <View style={styles.headingBody}>
-            <AppText
-              accessibilityRole="header"
-              accessibilityLiveRegion="polite"
-              style={styles.heading}
-            >
+            <AppText accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.heading}>
               {heading}
             </AppText>
             <AppText variant="label" style={styles.muted}>
@@ -202,14 +154,8 @@ export function FaqScreen() {
             </AppText>
           </View>
           {entries.length > 0 ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={toggleAll}
-              style={styles.expandAll}
-            >
-              <AppText style={styles.expandText}>
-                {allOpen ? t.faqCloseAll : t.faqOpenAll}
-              </AppText>
+            <Pressable accessibilityRole="button" onPress={toggleAll} style={styles.expandAll}>
+              <AppText style={styles.expandText}>{allOpen ? t.faqCloseAll : t.faqOpenAll}</AppText>
             </Pressable>
           ) : null}
         </View>
@@ -227,14 +173,9 @@ export function FaqScreen() {
                 accessibilityState={{ expanded: open }}
                 accessibilityLabel={item.q}
                 onPress={() => toggle(item.id)}
-                style={styles.question}
-              >
+                style={styles.question}>
                 <AppText style={styles.questionText}>{item.q}</AppText>
-                <AppIcon
-                  name={open ? "chevronUp" : "chevronDown"}
-                  size={20}
-                  color={colors.navy}
-                />
+                <AppIcon name={open ? 'chevronUp' : 'chevronDown'} size={20} color={colors.navy} />
               </Pressable>
               {open ? (
                 <View style={styles.answer}>
@@ -244,19 +185,13 @@ export function FaqScreen() {
                       key={`${source.url}-${index}`}
                       accessibilityRole="link"
                       onPress={() => openLink(source.url)}
-                      style={styles.source}
-                    >
-                      <AppText style={styles.sourceText}>
-                        {source.label}
-                      </AppText>
+                      style={styles.source}>
+                      <AppText style={styles.sourceText}>{source.label}</AppText>
                       <AppIcon name="openArrow" size={17} color={colors.navy} />
                     </Pressable>
                   ))}
-                  {item.origin === "app" ? (
-                    <AppText
-                      variant="caption"
-                      style={[styles.muted, styles.attribution]}
-                    >
+                  {item.origin === 'app' ? (
+                    <AppText variant="caption" style={[styles.muted, styles.attribution]}>
                       {t.faqAppGuide}
                     </AppText>
                   ) : null}
@@ -267,11 +202,7 @@ export function FaqScreen() {
         })}
         <View style={styles.help}>
           <AppText style={styles.helpTitle}>{t.faqMoreHelp}</AppText>
-          <Pressable
-            accessibilityRole="link"
-            onPress={() => openLink(CONTACT_URL)}
-            style={styles.helpLink}
-          >
+          <Pressable accessibilityRole="link" onPress={() => openLink(CONTACT_URL)} style={styles.helpLink}>
             <AppText style={styles.sourceText}>{t.faqContact}</AppText>
             <AppIcon name="openArrow" size={17} color={colors.navy} />
           </Pressable>
@@ -294,8 +225,8 @@ const styles = StyleSheet.create({
   },
   muted: { color: MUTED },
   searchBox: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 10,
     minHeight: 52,
     paddingLeft: 12,
@@ -315,12 +246,12 @@ const styles = StyleSheet.create({
   clear: {
     width: minTouchSize,
     minHeight: minTouchSize,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   tabs: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     paddingHorizontal: 17,
     borderBottomWidth: 1,
     borderBottomColor: LINE,
@@ -330,33 +261,33 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     minWidth: 59,
     minHeight: 48,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingHorizontal: 8,
     paddingVertical: 12,
     borderBottomWidth: 3,
-    borderBottomColor: "transparent",
+    borderBottomColor: 'transparent',
   },
   selectedTab: { borderBottomColor: colors.gold },
   tabText: {
     fontFamily: fonts.medium,
     fontSize: 14,
     color: MUTED,
-    textAlign: "center",
+    textAlign: 'center',
   },
   selectedText: { fontFamily: fonts.bold, color: colors.navyDeep },
-  more: { flexDirection: "row", gap: 5 },
+  more: { flexDirection: 'row', gap: 5 },
   topicMenu: {
     marginHorizontal: 22,
     marginTop: 12,
     borderWidth: 1,
     borderColor: LINE,
     borderRadius: 8,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   topicRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 12,
     minHeight: 48,
     paddingHorizontal: 14,
@@ -368,10 +299,10 @@ const styles = StyleSheet.create({
   topicText: { flex: 1, fontSize: 16, lineHeight: 23, color: colors.navyDeep },
   main: { paddingHorizontal: 22, paddingTop: 19 },
   sectionHead: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: 8,
     marginBottom: 4,
   },
@@ -384,15 +315,15 @@ const styles = StyleSheet.create({
   },
   expandAll: {
     minHeight: minTouchSize,
-    justifyContent: "center",
+    justifyContent: 'center',
     paddingLeft: 5,
   },
   expandText: { fontFamily: fonts.semiBold, fontSize: 13, color: colors.navy },
   item: { borderBottomWidth: 1, borderBottomColor: LINE },
   itemOpen: { borderBottomColor: colors.gold },
   question: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 14,
     minHeight: 64,
     paddingVertical: 14,
@@ -412,8 +343,8 @@ const styles = StyleSheet.create({
   },
   answerText: { fontSize: 15, lineHeight: 24, color: MUTED },
   source: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 9,
     minHeight: minTouchSize,
     paddingTop: 9,
@@ -425,7 +356,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
     color: colors.navy,
-    textDecorationLine: "underline",
+    textDecorationLine: 'underline',
   },
   attribution: { marginTop: 11 },
   empty: { paddingVertical: 16, fontSize: 15, lineHeight: 23, color: MUTED },
@@ -442,8 +373,8 @@ const styles = StyleSheet.create({
     color: colors.navyDeep,
   },
   helpLink: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 9,
     minHeight: minTouchSize,
   },

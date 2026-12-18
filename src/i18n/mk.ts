@@ -71,8 +71,8 @@ export const mk = {
   nominalRateShort: 'Номинална стапка',
   annualNominalRate: 'Годишна номинална стапка',
   initialRate: 'Почетна каматна стапка',
-  totalCostRate: 'Стапка на вкупни трошоци (СКТ)',
-  totalCostRateSort: 'Вкупни трошоци (СКТ)',
+  totalCostRate: 'Стапка на вкупни трошоци (СВТ)',
+  totalCostRateSort: 'Вкупни трошоци (СВТ)',
   maxTerm: 'Максимален рок',
   maxAmount: 'Најголем износ',
   minAmount: 'Минимален износ',
@@ -219,7 +219,7 @@ export const mk = {
   offerDetails: 'Детали за понудата',
   costDifference: 'Разлика поради трошоци',
   costBelowNominal:
-    'Институцијата објавила СКТ пониска од номиналната стапка. Проверете со институцијата.',
+    'Институцијата објавила СВТ пониска од номиналната стапка. Проверете со институцијата.',
   ratePeriods: 'Каматни периоди',
   importantTerms: 'Важни услови',
   analysisNotice: (date: string) =>
@@ -272,7 +272,7 @@ export const mk = {
   perUnits: (units: number, code: string) => `за ${units} ${code}`,
 
   educationIntro:
-    'Објаснувања на поимите од едукативните материјали на Народната банка. Поимите со точкаста линија може да ги допрете на екраните.',
+    'Објаснувања на поимите од едукативните материјали на Народната банка. Поимите означени со ѕвездичка (*) може да ги допрете на екраните.',
   glossaryTerms: 'Поими',
   brochures: 'Брошури на Народната банка',
   allMaterials: 'Сите едукативни материјали',
@@ -427,7 +427,7 @@ export const mk = {
   offersHeading: 'Понуди',
   sortOffers: 'Подреди',
   sortOffersTitle: 'Подреди понуди',
-  sortLowestTotalCost: 'Најниска стапка на вкупни трошоци (СКТ)',
+  sortLowestTotalCost: 'Најниска стапка на вкупни трошоци (СВТ)',
   sortLowestNominal: 'Најниска номинална каматна стапка',
   sortLongestTerm: 'Најдолг максимален рок',
   sortHighestRate: 'Највисока каматна стапка',

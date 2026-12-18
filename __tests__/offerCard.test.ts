@@ -26,19 +26,19 @@ const firstDeposit = (isSight: boolean): Deposit => {
 };
 
 describe('offer card content', () => {
-  it('shows СКТ, nominal rate and maximum amount for loans', () => {
+  it('shows СВТ, nominal rate and maximum amount for loans', () => {
     const loan = firstLoan();
     const raw = loanFixture.data.find(({ loanId }) => loanId === loan.id);
     expect(cardTitle(loan, mk)).toBe(raw?.loanTypeDescription);
     expect(cardFacts(loan, mk).map(({ label }) => label)).toEqual([
-      'Стапка на вкупни трошоци (СКТ)',
+      'Стапка на вкупни трошоци (СВТ)',
       'Номинална каматна стапка',
       'Најголем износ',
     ]);
     expect(cardFacts(loan, mk)[0]?.value).toContain(String(raw?.totalCostRate).replace('.', ','));
   });
 
-  it('shows no СКТ for deposits and names the deposit kind with its currency', () => {
+  it('shows no СВТ for deposits and names the deposit kind with its currency', () => {
     const term = firstDeposit(false);
     const sight = firstDeposit(true);
     expect(cardTitle(term, mk)).toBe(`Орочен депозит · ${term.currency}`);
