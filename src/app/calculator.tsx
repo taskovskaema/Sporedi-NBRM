@@ -39,7 +39,7 @@ export default function CalculatorScreen() {
 }
 
 const styles = themed(() => StyleSheet.create({
-  fill: { flex: 1, backgroundColor: colors.surface },
+  fill: { flex: 1, backgroundColor: colors.page },
   tabs: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   hidden: { display: 'none' },
 }));

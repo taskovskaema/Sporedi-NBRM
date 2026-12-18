@@ -1,7 +1,11 @@
 import { Tabs } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { HeaderBackground } from '@/chrome/HeaderBackground';
+import { HeaderEmblem } from '@/chrome/HeaderEmblem';
+import { ScreenFrame } from '@/chrome/ScreenFrame';
 import { useCompare } from '@/compare/CompareProvider';
+import { HERO_TOP_COLOR } from '@/home/heroLayout';
 import { AppIcon, type IconName } from '@/components/AppIcon';
 import { useTexts, type Texts } from '@/i18n/language';
 import { colors, fonts, themed, spacing } from '@/theme';
@@ -22,13 +26,18 @@ export default function TabLayout() {
 
   return (
     <Tabs
+      screenLayout={({ children, options }) => (
+        <ScreenFrame curve={options.headerShown !== false}>{children}</ScreenFrame>
+      )}
       screenOptions={{
-        headerTitleStyle: { fontFamily: fonts.semiBold, color: colors.text },
-        headerStyle: { backgroundColor: colors.surface },
-        headerTintColor: colors.navy,
+        headerTitleStyle: { fontFamily: fonts.bold, fontSize: 24, color: colors.white },
+        headerStyle: { backgroundColor: HERO_TOP_COLOR },
+        headerBackground: () => <HeaderBackground />,
+        headerRight: () => <HeaderEmblem />,
+        headerTintColor: colors.white,
         headerShadowVisible: false,
         headerTitleAlign: 'left',
-        sceneStyle: { backgroundColor: colors.surface },
+        sceneStyle: { backgroundColor: colors.page },
         tabBarActiveTintColor: colors.navy,
         tabBarInactiveTintColor: colors.text,
         tabBarLabelStyle: styles.label,

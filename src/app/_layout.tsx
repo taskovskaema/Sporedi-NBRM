@@ -15,21 +15,19 @@ import { ComparisonsProvider } from '@/comparisons/ComparisonsProvider';
 import { GlossaryProvider } from '@/glossary/GlossaryProvider';
 import { SavedProvider } from '@/saved/SavedProvider';
 import { restoreAppearance, useThemeVersion } from '@/appearance/appearance';
+import { HeaderBackground } from '@/chrome/HeaderBackground';
+import { ScreenFrame } from '@/chrome/ScreenFrame';
+import { HERO_TOP_COLOR } from '@/home/heroLayout';
 import { Intro } from '@/intro/Intro';
-import { IntroProvider, useIntro } from '@/intro/IntroProvider';
+import { IntroProvider } from '@/intro/IntroProvider';
 import { restoreLanguage, useTexts } from '@/i18n/language';
-import { getScheme, colors, fonts } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 export { ErrorScreen as ErrorBoundary } from '@/components/ErrorScreen';
 
 export const unstable_settings = { anchor: '(tabs)' };
 
 SplashScreen.preventAutoHideAsync();
-
-function AppStatusBar() {
-  const { active } = useIntro();
-  return <StatusBar style={active || getScheme() === 'dark' ? 'light' : 'dark'} />;
-}
 
 export default function RootLayout() {
   const t = useTexts();
@@ -64,7 +62,7 @@ export default function RootLayout() {
   return (
     <ApiProvider onReady={handleCacheReady}>
       <IntroProvider>
-        <AppStatusBar />
+        <StatusBar style="light" />
         <Intro onReady={handleIntroReady}>
           <CompareProvider>
             <SavedProvider>
@@ -73,13 +71,17 @@ export default function RootLayout() {
                   <GlossaryProvider>
                     <Stack
                       key={themeVersion}
+                      screenLayout={({ children, options }) => (
+                        <ScreenFrame curve={options.headerShown !== false}>{children}</ScreenFrame>
+                      )}
                       screenOptions={{
-                        headerTintColor: colors.navy,
-                        headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 17, color: colors.text },
-                        headerStyle: { backgroundColor: colors.surface },
+                        headerTintColor: colors.white,
+                        headerTitleStyle: { fontFamily: fonts.bold, fontSize: 18, color: colors.white },
+                        headerStyle: { backgroundColor: HERO_TOP_COLOR },
+                        headerBackground: () => <HeaderBackground />,
                         headerShadowVisible: false,
                         headerBackButtonDisplayMode: 'minimal',
-                        contentStyle: { backgroundColor: colors.surface },
+                        contentStyle: { backgroundColor: colors.page },
                       }}>
                       <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.home }} />
                       <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer, headerShown: false }} />

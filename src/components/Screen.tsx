@@ -34,6 +34,6 @@ export function Screen({ children, padTop, contentContainerStyle, ...rest }: Scr
 }
 
 const styles = themed(() => StyleSheet.create({
-  fill: { flex: 1, backgroundColor: colors.surface },
+  fill: { flex: 1, backgroundColor: colors.page },
   content: { paddingHorizontal: spacing.lg, gap: spacing.lg },
 }));

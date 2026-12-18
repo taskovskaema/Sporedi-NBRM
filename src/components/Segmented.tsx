@@ -27,7 +27,7 @@ export function Segmented<Key extends string>({ items, value, onChange, onDark =
             ]}>
             <AppText
               variant="label"
-              color={onDark ? (selected ? 'onGold' : 'white') : selected ? 'white' : 'navy'}
+              color={selected ? 'onGold' : onDark ? 'white' : 'navy'}
               style={styles.label}>
               {label}
             </AppText>
@@ -43,8 +43,10 @@ const styles = themed(() => StyleSheet.create({
     flexDirection: 'row',
     gap: spacing.xs,
     padding: spacing.xs,
-    borderRadius: radius.md,
-    backgroundColor: colors.bgLight,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
   },
   groupDark: { backgroundColor: colors.primaryDeep, borderWidth: 1, borderColor: colors.gold },
   button: {
@@ -53,9 +55,9 @@ const styles = themed(() => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.xs,
-    borderRadius: radius.sm,
+    borderRadius: radius.pill,
   },
-  selected: { backgroundColor: colors.primary },
+  selected: { backgroundColor: colors.gold },
   selectedDark: { backgroundColor: colors.gold },
   label: { textAlign: 'center' },
 }));

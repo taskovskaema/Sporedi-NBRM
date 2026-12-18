@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppearanceRow } from '@/appearance/AppearanceRow';
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
 import { educationTool, toolList } from '@/navigation/tools';
+import { colors, radius, themed } from '@/theme';
 
 export default function MoreScreen() {
   const t = useTexts();
@@ -13,7 +14,7 @@ export default function MoreScreen() {
 
   return (
     <Screen>
-      <View>
+      <View style={styles.card}>
         {[
           ...toolList(t),
           { ...educationTool, title: t.education },
@@ -32,3 +33,14 @@ export default function MoreScreen() {
     </Screen>
   );
 }
+
+const styles = themed(() =>
+  StyleSheet.create({
+    card: {
+      overflow: 'hidden',
+      borderRadius: radius.lg,
+      backgroundColor: colors.surface,
+      boxShadow: '0px 4px 14px rgba(1, 36, 82, 0.08)',
+    },
+  }),
+);

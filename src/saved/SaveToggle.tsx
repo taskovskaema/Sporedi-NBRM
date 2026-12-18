@@ -7,9 +7,9 @@ import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 import { useSaved } from './SavedProvider';
 
-type SaveToggleProps = { offer: Offer };
+type SaveToggleProps = { offer: Offer; onDark?: boolean };
 
-export function SaveToggle({ offer }: SaveToggleProps) {
+export function SaveToggle({ offer, onDark = false }: SaveToggleProps) {
   const t = useTexts();
   const { isSaved, toggle } = useSaved();
   const saved = isSaved(offer);
@@ -21,8 +21,12 @@ export function SaveToggle({ offer }: SaveToggleProps) {
       accessibilityLabel={saved ? t.unsaveOffer : t.saveOffer}
       onPress={() => toggle(offer)}
       style={({ pressed }) => [styles.icon, pressed && styles.pressed]}>
-      <View style={[styles.badge, saved && styles.badgeSaved]}>
-        <AppIcon name={saved ? 'heartFilled' : 'heart'} size={24} color={saved ? colors.white : colors.navy} />
+      <View style={[styles.badge, saved && (onDark ? styles.badgeSavedDark : styles.badgeSaved)]}>
+        <AppIcon
+          name={saved ? 'heartFilled' : 'heart'}
+          size={24}
+          color={saved ? (onDark ? colors.onGold : colors.white) : onDark ? colors.white : colors.navy}
+        />
       </View>
     </Pressable>
   );
@@ -44,5 +48,6 @@ const styles = themed(() => StyleSheet.create({
     backgroundColor: 'transparent',
   },
   badgeSaved: { backgroundColor: colors.primary },
+  badgeSavedDark: { backgroundColor: colors.gold },
   pressed: { opacity: 0.55 },
 }));

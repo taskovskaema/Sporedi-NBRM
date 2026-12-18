@@ -19,6 +19,7 @@ const light = {
   onPrimarySoft: '#F0F4FA',
   onGold: '#012452',
   cream: '#F7F1E3',
+  page: '#EDF1F7',
   creamLine: '#DBD5C8',
 };
 
@@ -45,6 +46,7 @@ const dark: Palette = {
   onPrimarySoft: '#F0F4FA',
   onGold: '#012452',
   cream: '#2A2418',
+  page: '#08101D',
   creamLine: '#4A402C',
 };
 

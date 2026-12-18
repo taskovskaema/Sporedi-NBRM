@@ -28,7 +28,7 @@ export function KindTabs({ kind, onChange }: KindTabsProps) {
             accessibilityState={{ selected }}
             onPress={() => onChange(value)}
             style={[styles.tab, selected && styles.selected]}>
-            <AppText variant={selected ? 'bodyStrong' : 'body'} color="navy" muted={!selected}>
+            <AppText variant={selected ? 'bodyStrong' : 'body'} color={selected ? 'onGold' : 'navy'}>
               {label}
             </AppText>
           </Pressable>
@@ -42,8 +42,10 @@ const styles = themed(() => StyleSheet.create({
   tabs: {
     flexDirection: 'row',
     padding: spacing.xs,
-    borderRadius: radius.md,
-    backgroundColor: colors.bgLight,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
   },
   tab: {
     flex: 1,
@@ -51,7 +53,7 @@ const styles = themed(() => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.sm,
-    borderRadius: radius.sm,
+    borderRadius: radius.pill,
   },
-  selected: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  selected: { backgroundColor: colors.gold },
 }));
