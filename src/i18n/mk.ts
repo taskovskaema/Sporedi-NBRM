@@ -647,6 +647,8 @@ export const mk = {
   tutorialStart: 'Започни',
   tutorialMenu: 'Водич низ апликацијата',
   tutorialProgress: (step: number, total: number) => `Чекор ${step} / ${total}`,
+  mapNoKey: 'Картата не е достапна во оваа верзија бидејќи нема Google Maps клуч. Експозитурите и банкоматите се прикажани како листа.',
+  mapFailed: 'Картата не може да се вчита. Експозитурите и банкоматите се прикажани како листа.',
 };
 
 export type Texts = typeof mk;

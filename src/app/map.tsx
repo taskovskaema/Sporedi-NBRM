@@ -7,12 +7,14 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
+import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
 import { assignBanks, emptyPlaceFilters, filterPlaces, listBankNames } from '@/places/directory';
 import { regionAround, sortByDistance } from '@/places/geo';
 import { LocationNotice } from '@/places/LocationNotice';
+import { MapErrorBoundary } from '@/places/MapErrorBoundary';
 import { isMapAvailable } from '@/places/mapAvailability';
 import { PlaceFilterSheet } from '@/places/PlaceFilterSheet';
 import { PlaceRow } from '@/places/PlaceRow';
@@ -33,6 +35,8 @@ export default function MapScreen() {
   const { status, position, locate } = useUserLocation();
   const [filters, setFilters] = useState(emptyPlaceFilters);
   const [filtersVisible, setFiltersVisible] = useState(false);
+  const [mapFailed, setMapFailed] = useState(false);
+  const canShowMap = isMapAvailable && !mapFailed;
   const [showsList, setShowsList] = useState(!isMapAvailable);
   const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
   const [focus, setFocus] = useState<readonly Coordinates[]>([]);
@@ -80,7 +84,7 @@ export default function MapScreen() {
           variant="secondary"
           onPress={() => setFiltersVisible(true)}
         />
-        {isMapAvailable ? (
+        {canShowMap ? (
           <Button
             title={showsList ? t.map : t.list}
             icon={showsList ? 'map' : 'list'}
@@ -98,10 +102,11 @@ export default function MapScreen() {
         </View>
       </View>
       <View style={styles.notice}>
+        {canShowMap ? null : <Notice message={mapFailed ? t.mapFailed : t.mapNoKey} />}
         <LocationNotice status={status} />
       </View>
 
-      {showsList ? (
+      {showsList || !canShowMap ? (
         <FlatList
           style={styles.fill}
           contentContainerStyle={styles.listContent}
@@ -112,13 +117,19 @@ export default function MapScreen() {
         />
       ) : (
         <View style={styles.fill}>
-          <PlacesMap
-            places={visiblePlaces}
-            initialRegion={region}
-            focus={focus}
-            showsUser={status === 'found'}
-            onSelect={setSelectedIds}
-          />
+          <MapErrorBoundary
+            onError={() => {
+              setMapFailed(true);
+              setShowsList(true);
+            }}>
+            <PlacesMap
+              places={visiblePlaces}
+              initialRegion={region}
+              focus={focus}
+              showsUser={status === 'found'}
+              onSelect={setSelectedIds}
+            />
+          </MapErrorBoundary>
           {selected.length > 0 ? (
             <FlatList
               style={styles.selection}
@@ -175,7 +186,7 @@ const styles = themed(() => StyleSheet.create({
     paddingVertical: spacing.sm,
   },
   nearest: { flexGrow: 1 },
-  notice: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
+  notice: { gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.sm },
   listContent: { paddingHorizontal: spacing.lg, paddingBottom: spacing.lg },
   selection: { flexGrow: 0, maxHeight: '50%', paddingTop: spacing.sm },
   attribution: {

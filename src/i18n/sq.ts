@@ -659,4 +659,6 @@ export const sq: Texts = {
   tutorialStart: 'Fillo',
   tutorialMenu: 'Udhëzuesi i aplikacionit',
   tutorialProgress: (step, total) => `Hapi ${step} / ${total}`,
+  mapNoKey: 'Harta nuk është e disponueshme në këtë version sepse nuk ka çelës për Google Maps. Degët dhe bankomatet shfaqen si listë.',
+  mapFailed: 'Harta nuk mund të ngarkohej. Degët dhe bankomatet shfaqen si listë.',
 };

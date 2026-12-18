@@ -646,4 +646,6 @@ export const en: Texts = {
   tutorialStart: 'Start',
   tutorialMenu: 'App guide',
   tutorialProgress: (step, total) => `Step ${step} / ${total}`,
+  mapNoKey: 'The map is not available in this version because there is no Google Maps key. Branches and ATMs are shown as a list.',
+  mapFailed: 'The map could not be loaded. Branches and ATMs are shown as a list.',
 };
