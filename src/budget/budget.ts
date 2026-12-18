@@ -2,48 +2,48 @@ import { borrowCalculatorLink } from '@/calculator/calculatorModel';
 import { DENAR } from '@/format/format';
 import { parseAmount, toAmountText } from '@/format/parseInput';
 
-export type Expense = { id: number; name: string; amount: string };
+export type BudgetCategory = 'fixed' | 'variable' | 'loans' | 'savings';
 
-export type Budget = { income: string; expenses: readonly Expense[] };
+export const budgetCategories: readonly BudgetCategory[] = ['fixed', 'variable', 'loans', 'savings'];
 
-export type BudgetSummary = { totalExpenses: number | null; moneyLeft: number | null };
+export type Budget = { income: string } & Record<BudgetCategory, string>;
+
+export type BudgetSummary = {
+  income: number | null;
+  costs: number | null;
+  savings: number | null;
+  moneyLeft: number | null;
+};
 
 export const BUDGET_CURRENCY = DENAR;
 
-export const emptyBudget: Budget = { income: '', expenses: [] };
+export const emptyBudget: Budget = { income: '', fixed: '', variable: '', loans: '', savings: '' };
 
 const toCents = (value: number): number => Math.round(value * 100);
 
-export function summarizeBudget({ income, expenses }: Budget): BudgetSummary {
-  const amounts = expenses
-    .filter(({ amount }) => amount.trim() !== '')
-    .map(({ amount }) => parseAmount(amount));
-  const totalExpenses = amounts.reduce<number | null>(
-    (total, amount) => (total === null || amount === null ? null : total + amount),
-    0,
-  );
-  const incomeAmount = parseAmount(income);
+const amountOf = (text: string): number | null => (text.trim() === '' ? 0 : parseAmount(text));
+
+export function summarizeBudget(budget: Budget): BudgetSummary {
+  const fixed = amountOf(budget.fixed);
+  const variable = amountOf(budget.variable);
+  const loans = amountOf(budget.loans);
+  const savings = amountOf(budget.savings);
+  const costs = fixed === null || variable === null || loans === null ? null : fixed + variable + loans;
+  const income = parseAmount(budget.income);
   return {
-    totalExpenses,
-    moneyLeft:
-      incomeAmount === null || totalExpenses === null ? null : incomeAmount - totalExpenses,
+    income,
+    costs,
+    savings,
+    moneyLeft: income === null || costs === null || savings === null ? null : income - costs - savings,
   };
 }
 
-export function addExpense(budget: Budget): Budget {
-  const id = Math.max(0, ...budget.expenses.map((expense) => expense.id)) + 1;
-  return { ...budget, expenses: [...budget.expenses, { id, name: '', amount: '' }] };
+export const categoryAmount = (budget: Budget, category: BudgetCategory): number | null =>
+  amountOf(budget[category]);
+
+export function shareOf(part: number, whole: number): number {
+  return whole > 0 ? Math.max(0, part / whole) : 0;
 }
-
-export const changeExpense = (budget: Budget, changed: Expense): Budget => ({
-  ...budget,
-  expenses: budget.expenses.map((expense) => (expense.id === changed.id ? changed : expense)),
-});
-
-export const removeExpense = (budget: Budget, id: number): Budget => ({
-  ...budget,
-  expenses: budget.expenses.filter((expense) => expense.id !== id),
-});
 
 export function parsePayment(input: string, moneyLeft: number): number | null {
   const payment = parseAmount(input);
@@ -55,28 +55,37 @@ export function parsePayment(input: string, moneyLeft: number): number | null {
 export const reverseSearchLink = (payment: number) =>
   borrowCalculatorLink(toAmountText(payment), BUDGET_CURRENCY);
 
-function isExpense(value: unknown): value is Expense {
-  if (typeof value !== 'object' || value === null) {
-    return false;
+const textOf = (value: unknown): string => (typeof value === 'string' ? value : '');
+
+function oldExpensesTotal(expenses: unknown): string {
+  if (!Array.isArray(expenses)) {
+    return '';
   }
-  const expense = value as Partial<Expense>;
-  return (
-    typeof expense.id === 'number' &&
-    typeof expense.name === 'string' &&
-    typeof expense.amount === 'string'
-  );
+  const amounts = expenses
+    .map((expense: unknown) =>
+      typeof expense === 'object' && expense !== null ? textOf((expense as { amount?: unknown }).amount) : '',
+    )
+    .filter((amount) => amount.trim() !== '')
+    .map(parseAmount);
+  if (amounts.length === 0 || amounts.some((amount) => amount === null)) {
+    return '';
+  }
+  return toAmountText(amounts.reduce<number>((total, amount) => total + (amount ?? 0), 0));
 }
 
 export function parseBudget(stored: string | null): Budget {
   try {
     const value: unknown = JSON.parse(stored ?? 'null');
-    if (typeof value !== 'object' || value === null) {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
       return emptyBudget;
     }
-    const { income, expenses } = value as Partial<Record<keyof Budget, unknown>>;
+    const saved = value as Record<string, unknown>;
     return {
-      income: typeof income === 'string' ? income : '',
-      expenses: Array.isArray(expenses) ? expenses.filter(isExpense) : [],
+      income: textOf(saved.income),
+      fixed: 'fixed' in saved ? textOf(saved.fixed) : oldExpensesTotal(saved.expenses),
+      variable: textOf(saved.variable),
+      loans: textOf(saved.loans),
+      savings: textOf(saved.savings),
     };
   } catch {
     return emptyBudget;

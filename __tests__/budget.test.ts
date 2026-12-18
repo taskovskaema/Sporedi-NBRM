@@ -1,77 +1,68 @@
 import {
-  addExpense,
-  changeExpense,
   emptyBudget,
   parseBudget,
   parsePayment,
-  removeExpense,
   reverseSearchLink,
+  shareOf,
   summarizeBudget,
   type Budget,
 } from '@/budget/budget';
 import { parseAmount } from '@/format/parseInput';
 
-const budgetOf = (income: string, ...amounts: string[]): Budget => ({
+const budgetOf = (income: string, fixed = '', variable = '', loans = '', savings = ''): Budget => ({
   income,
-  expenses: amounts.map((amount, index) => ({ id: index + 1, name: '', amount })),
+  fixed,
+  variable,
+  loans,
+  savings,
 });
 
 describe('budget calculation', () => {
-  it('adds the expenses and subtracts them from the income', () => {
-    expect(summarizeBudget(budgetOf('45.000', '12.500,50', '8000', '3 200'))).toEqual({
-      totalExpenses: 23700.5,
-      moneyLeft: 21299.5,
+  it('subtracts costs and planned savings from the income', () => {
+    expect(summarizeBudget(budgetOf('100.000', '22.000', '23.000', '8.000', '10.000'))).toEqual({
+      income: 100000,
+      costs: 53000,
+      savings: 10000,
+      moneyLeft: 37000,
     });
   });
 
-  it('keeps the whole income when there are no expenses', () => {
-    expect(summarizeBudget(budgetOf('45000'))).toEqual({ totalExpenses: 0, moneyLeft: 45000 });
+  it('treats empty categories as zero', () => {
+    expect(summarizeBudget(budgetOf('45000')).moneyLeft).toBe(45000);
   });
 
-  it('skips expenses without an amount', () => {
-    expect(summarizeBudget(budgetOf('1000', '', ' ', '400')).moneyLeft).toBe(600);
-  });
-
-  it('gives a negative result when the expenses are higher', () => {
+  it('gives a negative result when costs are higher', () => {
     expect(summarizeBudget(budgetOf('1000', '1500')).moneyLeft).toBe(-500);
   });
 
   it('does not calculate with missing or invalid amounts', () => {
-    expect(summarizeBudget(emptyBudget)).toEqual({ totalExpenses: 0, moneyLeft: null });
-    expect(summarizeBudget(budgetOf('', '400'))).toEqual({ totalExpenses: 400, moneyLeft: null });
-    expect(summarizeBudget(budgetOf('1000', '400', 'abc'))).toEqual({
-      totalExpenses: null,
-      moneyLeft: null,
-    });
+    expect(summarizeBudget(emptyBudget).moneyLeft).toBeNull();
+    expect(summarizeBudget(budgetOf('1000', 'abc')).moneyLeft).toBeNull();
+    expect(summarizeBudget(budgetOf('1000', '', '', '', 'x')).moneyLeft).toBeNull();
   });
-});
 
-describe('expense list', () => {
-  it('adds, changes and removes expenses without reusing a present id', () => {
-    const two = addExpense(addExpense(emptyBudget));
-    expect(two.expenses.map(({ id }) => id)).toEqual([1, 2]);
-    const changed = changeExpense(two, { id: 2, name: 'Струја', amount: '2000' });
-    expect(changed.expenses[1]).toEqual({ id: 2, name: 'Струја', amount: '2000' });
-    const removed = removeExpense(changed, 1);
-    expect(removed.expenses).toEqual([{ id: 2, name: 'Струја', amount: '2000' }]);
-    expect(addExpense(removed).expenses.map(({ id }) => id)).toEqual([2, 3]);
+  it('gives shares of the income without dividing by zero', () => {
+    expect(shareOf(23000, 100000)).toBeCloseTo(0.23);
+    expect(shareOf(5, 0)).toBe(0);
   });
 });
 
 describe('stored budget', () => {
   it('is restored as it was entered', () => {
-    const budget = budgetOf('45.000', '12.500,50');
+    const budget = budgetOf('45.000', '12.500,50', '3000', '', '1000');
     expect(parseBudget(JSON.stringify(budget))).toEqual(budget);
+  });
+
+  it('moves an older list of expenses into fixed costs', () => {
+    expect(
+      parseBudget('{"income":"45000","expenses":[{"id":1,"name":"","amount":"12.500,50"},{"id":2,"name":"","amount":"500"}]}'),
+    ).toEqual(budgetOf('45000', '13000,50'));
   });
 
   it('survives missing or damaged data', () => {
     for (const stored of [null, '', 'null', '5', '[', '[]', '{}']) {
       expect(parseBudget(stored)).toEqual(emptyBudget);
     }
-    expect(parseBudget('{"income":5,"expenses":[null,{"id":1},{"id":2,"name":"","amount":"7"}]}')).toEqual({
-      income: '',
-      expenses: [{ id: 2, name: '', amount: '7' }],
-    });
   });
 });
 
