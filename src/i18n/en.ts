@@ -4,7 +4,7 @@ export const en: Texts = {
   bankName: 'National Bank of the Republic of North Macedonia',
   language: 'Language',
   languageCode: 'EN',
-  languageNames: { mk: 'Македонски', en: 'English' },
+  languageNames: { mk: 'Македонски', en: 'English', sq: 'Shqip' },
 
   home: 'Home',
   loans: 'Loans',

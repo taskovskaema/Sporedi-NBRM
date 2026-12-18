@@ -7,7 +7,7 @@ import { useLanguage, useTexts } from '@/i18n/language';
 
 type DatePickerOptions = { value: Date; maximumDate: Date; onPick: (date: Date) => void };
 
-const pickerLocales = { mk: 'mk-MK', en: 'en-GB' } as const;
+const pickerLocales = { mk: 'mk-MK', en: 'en-GB', sq: 'sq-AL' } as const;
 
 export function useRateDatePicker({ value, maximumDate, onPick }: DatePickerOptions) {
   const t = useTexts();

@@ -3,12 +3,13 @@ import { useSyncExternalStore } from 'react';
 
 import { en } from './en';
 import { mk, type Texts } from './mk';
+import { sq } from './sq';
 
 export type { Texts } from './mk';
-export type Language = 'mk' | 'en';
+export type Language = 'mk' | 'en' | 'sq';
 
-export const languages: readonly Language[] = ['mk', 'en'];
-export const textsByLanguage: Readonly<Record<Language, Texts>> = { mk, en };
+export const languages: readonly Language[] = ['mk', 'sq', 'en'];
+export const textsByLanguage: Readonly<Record<Language, Texts>> = { mk, en, sq };
 
 const DEFAULT_LANGUAGE: Language = 'mk';
 const STORAGE_KEY = 'sporedi.language.v1';

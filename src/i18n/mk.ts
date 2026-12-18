@@ -2,7 +2,7 @@ export const mk = {
   bankName: 'Народна банка на Република Северна Македонија',
   language: 'Јазик',
   languageCode: 'МК',
-  languageNames: { mk: 'Македонски', en: 'English' },
+  languageNames: { mk: 'Македонски', en: 'English', sq: 'Shqip' },
 
   home: 'Почетна',
   loans: 'Кредити',
