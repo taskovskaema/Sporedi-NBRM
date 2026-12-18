@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlossaryContext } from '@/glossary/glossaryContext';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
@@ -45,8 +45,8 @@ export function FullScreenModal({ visible, title, onClose, children }: FullScree
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.surface },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -62,4 +62,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

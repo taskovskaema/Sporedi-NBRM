@@ -10,7 +10,7 @@ import { NumberField } from '@/components/NumberField';
 import { formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AppliedCard, EntryCard } from './CalculationCard';
 import { depositUnavailableText } from './calculationTexts';
@@ -164,13 +164,13 @@ export function DepositCalculator({ offer }: DepositCalculatorProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   notice: {
     padding: spacing.md,
     borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.gold,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   preview: {
     gap: spacing.xs,
@@ -178,4 +178,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     backgroundColor: colors.bgLight,
   },
-});
+}));

@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { NumberField } from '@/components/NumberField';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type StepperFieldProps = {
   label: string;
@@ -51,7 +51,7 @@ function StepButton({ symbol, label, onPress }: { symbol: string; label: string;
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.xs },
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
   field: { flex: 1 },
@@ -63,8 +63,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.navy,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   pressed: { backgroundColor: colors.bgLight },
   hint: { textAlign: 'center' },
-});
+}));

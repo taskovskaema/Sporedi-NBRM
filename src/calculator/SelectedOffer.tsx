@@ -10,7 +10,7 @@ import { useTexts } from '@/i18n/language';
 import { BankLogo } from '@/offers/BankLogo';
 import { cardTitle } from '@/offers/labels';
 import { useBankDirectory } from '@/offers/useBankDirectory';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type SelectedOfferProps = {
   offer: Offer | null;
@@ -68,7 +68,7 @@ export function SelectedOffer({ offer, onChange, children }: SelectedOfferProps)
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   card: {
     gap: spacing.md,
     padding: spacing.lg,
@@ -82,4 +82,4 @@ const styles = StyleSheet.create({
   change: { minHeight: minTouchSize, justifyContent: 'center', paddingHorizontal: spacing.xs },
   rateRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
   fixed: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-});
+}));

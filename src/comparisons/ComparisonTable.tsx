@@ -6,7 +6,7 @@ import { Notice } from '@/components/Notice';
 import { breakAfterHyphens } from '@/format/format';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { colors, fonts, themed, radius, spacing } from '@/theme';
 
 import { cellText, type ComparisonView } from './comparisons';
 
@@ -77,7 +77,7 @@ export function ComparisonTable({ view }: { view: ComparisonView }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.sm },
   headings: {
     flexDirection: 'row',
@@ -110,4 +110,4 @@ const styles = StyleSheet.create({
   },
   badge: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   cells: { flexDirection: 'row', gap: spacing.sm },
-});
+}));

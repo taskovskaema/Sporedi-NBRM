@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { formatDateTime } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
@@ -27,7 +27,7 @@ export function DataStatus({ updatedAt, isOffline }: DataStatusProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   offline: {
     padding: spacing.md,
@@ -37,4 +37,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bgLight,
   },
   text: { flex: 1 },
-});
+}));

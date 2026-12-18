@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { DataStatus } from '@/components/DataStatus';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 import { SelectButton } from './SelectButton';
 
@@ -44,7 +44,7 @@ export function OffersHeading({ count, sortLabel, onSort, updatedAt, isOffline }
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   section: {
     gap: spacing.sm,
     paddingTop: spacing.md,
@@ -59,4 +59,4 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   title: { flexShrink: 1 },
-});
+}));

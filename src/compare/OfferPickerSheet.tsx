@@ -12,7 +12,7 @@ import { OfferCard } from '@/offers/OfferCard';
 import { useBankDirectory } from '@/offers/useBankDirectory';
 import { savedBankName, savedOfKind } from '@/saved/saved';
 import { useSaved } from '@/saved/SavedProvider';
-import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
+import { colors, themed, minTouchSize, typography, radius, spacing } from '@/theme';
 
 import { countByBank, matchesCategory, type CompareCategory } from './categories';
 import { resolveCompared, type SlotConflict } from './selection';
@@ -203,7 +203,7 @@ function SavedList({ kind, offers, conflictOf, onChoose }: SavedListProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   list: { gap: spacing.sm },
   back: {
     flexDirection: 'row',
@@ -245,4 +245,4 @@ const styles = StyleSheet.create({
   },
   disabled: { opacity: 0.45 },
   pressed: { opacity: 0.7 },
-});
+}));

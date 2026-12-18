@@ -1,7 +1,7 @@
 import { Image, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { bankLogoOf } from './bankLogos';
 
@@ -50,7 +50,7 @@ export function BankLogo({ bankId, fallbackName, size = 'card' }: BankLogoProps)
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   box: {
     width: 76,
     height: 60,
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   round: {
     alignItems: 'center',
@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   image: { width: 64, height: 44 },
   circle: {
@@ -92,4 +92,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bgLight,
   },
   name: { textAlign: 'center' },
-});
+}));

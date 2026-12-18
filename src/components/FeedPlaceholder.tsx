@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { Button } from './Button';
 import { MessageView } from './MessageView';
@@ -37,7 +37,7 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   list: { gap: spacing.md },
   card: {
     gap: spacing.md,
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.bgLight,
   },
-  bar: { height: 14, borderRadius: radius.sm, backgroundColor: colors.white },
+  bar: { height: 14, borderRadius: radius.sm, backgroundColor: colors.surface },
   short: { width: '40%' },
   tall: { height: 32, width: '30%' },
-});
+}));

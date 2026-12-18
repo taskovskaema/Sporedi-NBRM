@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type RateDateFieldProps = {
   chosenDate: string;
@@ -47,7 +47,7 @@ export function RateDateField({ chosenDate, listDate, onPress, onToday }: RateDa
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   pill: {
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.navy,
   },
-  field: { backgroundColor: colors.white },
-  today: { backgroundColor: colors.navy },
+  field: { backgroundColor: colors.surface },
+  today: { backgroundColor: colors.primary },
   pressed: { opacity: 0.7 },
-});
+}));

@@ -4,7 +4,7 @@ import type { Loan } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { formatMonths, formatRate } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing, useLargeText } from '@/theme';
+import { colors, themed, radius, spacing, useLargeText } from '@/theme';
 
 import { findRatePeriods } from './ratePeriods';
 
@@ -57,12 +57,12 @@ export function RatePeriodsBar({ loan }: { loan: Loan }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   section: { gap: spacing.sm },
   bar: { flexDirection: 'row', gap: spacing.xs },
   stackedBar: { gap: spacing.xs },
   segment: { padding: spacing.md, borderRadius: radius.sm, alignItems: 'center' },
   centered: { textAlign: 'center' },
-  fixed: { backgroundColor: colors.navy },
-  later: { borderWidth: 1, borderColor: colors.gold, backgroundColor: colors.white },
-});
+  fixed: { backgroundColor: colors.primary },
+  later: { borderWidth: 1, borderColor: colors.gold, backgroundColor: colors.surface },
+}));

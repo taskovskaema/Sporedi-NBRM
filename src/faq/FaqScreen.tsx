@@ -5,14 +5,12 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useLanguage, useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
-import { colors, fonts, minTouchSize } from '@/theme';
+import { colors, fonts, themed, minTouchSize } from '@/theme';
 
 import { enabledFeatures, faq } from './faqData';
 import { selectFaq, topics, type DisplayTopic, type FaqFilter } from './faqSearch';
 
 const CONTACT_URL = 'https://www.nbrm.mk/kontakt1.nspx';
-const MUTED = '#4A5876';
-const LINE = '#DCE3ED';
 const quickTabs: readonly FaqFilter[] = ['all', 'loans', 'deposits'];
 
 export function FaqScreen() {
@@ -78,7 +76,7 @@ export function FaqScreen() {
           <TextInput
             accessibilityLabel={t.faqSearch}
             placeholder={t.faqSearch}
-            placeholderTextColor={MUTED}
+            placeholderTextColor={colors.muted}
             style={styles.input}
             value={query}
             onChangeText={search}
@@ -212,8 +210,8 @@ export function FaqScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.surface },
   scroll: { paddingBottom: 28 },
   header: { paddingHorizontal: 22, paddingTop: 16, paddingBottom: 16, gap: 8 },
   title: {
@@ -223,7 +221,7 @@ const styles = StyleSheet.create({
     color: colors.navyDeep,
     marginBottom: 12,
   },
-  muted: { color: MUTED },
+  muted: { color: colors.muted },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -254,7 +252,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     paddingHorizontal: 17,
     borderBottomWidth: 1,
-    borderBottomColor: LINE,
+    borderBottomColor: colors.line,
   },
   tab: {
     flexGrow: 1,
@@ -272,7 +270,7 @@ const styles = StyleSheet.create({
   tabText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: MUTED,
+    color: colors.muted,
     textAlign: 'center',
   },
   selectedText: { fontFamily: fonts.bold, color: colors.navyDeep },
@@ -281,7 +279,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 22,
     marginTop: 12,
     borderWidth: 1,
-    borderColor: LINE,
+    borderColor: colors.line,
     borderRadius: 8,
     overflow: 'hidden',
   },
@@ -293,7 +291,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: LINE,
+    borderBottomColor: colors.line,
   },
   topicSelected: { backgroundColor: colors.bgLight },
   topicText: { flex: 1, fontSize: 16, lineHeight: 23, color: colors.navyDeep },
@@ -319,7 +317,7 @@ const styles = StyleSheet.create({
     paddingLeft: 5,
   },
   expandText: { fontFamily: fonts.semiBold, fontSize: 13, color: colors.navy },
-  item: { borderBottomWidth: 1, borderBottomColor: LINE },
+  item: { borderBottomWidth: 1, borderBottomColor: colors.line },
   itemOpen: { borderBottomColor: colors.gold },
   question: {
     flexDirection: 'row',
@@ -341,7 +339,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: colors.bgLight,
   },
-  answerText: { fontSize: 15, lineHeight: 24, color: MUTED },
+  answerText: { fontSize: 15, lineHeight: 24, color: colors.muted },
   source: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -359,7 +357,7 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   attribution: { marginTop: 11 },
-  empty: { paddingVertical: 16, fontSize: 15, lineHeight: 23, color: MUTED },
+  empty: { paddingVertical: 16, fontSize: 15, lineHeight: 23, color: colors.muted },
   help: {
     marginTop: 28,
     paddingLeft: 13,
@@ -378,4 +376,4 @@ const styles = StyleSheet.create({
     gap: 9,
     minHeight: minTouchSize,
   },
-});
+}));

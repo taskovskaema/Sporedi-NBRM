@@ -607,4 +607,6 @@ export const sq: Texts = {
     economy: 'Inflacioni dhe normat e interesit',
     app: 'Përdorimi i aplikacionit',
   },
+  appearance: 'Pamja',
+  appearanceModes: { system: 'Si pajisja', light: 'E çelët', dark: 'E errët' },
 };

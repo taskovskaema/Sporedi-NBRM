@@ -595,4 +595,6 @@ export const en: Texts = {
     economy: 'Inflation and interest rates',
     app: 'Using the app',
   },
+  appearance: 'Appearance',
+  appearanceModes: { system: 'Same as device', light: 'Light', dark: 'Dark' },
 };

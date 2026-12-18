@@ -5,7 +5,7 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { formatMoney } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, fonts, minTouchSize, radius, spacing } from '@/theme';
+import { colors, fonts, themed, minTouchSize, radius, spacing } from '@/theme';
 
 import { calculatePrices, effectiveYears, MAX_PRICE_AMOUNT, type EconomySnapshot } from './economyData';
 
@@ -170,7 +170,7 @@ export function InflationCalculator({ snapshot, input, onChange }: InflationCalc
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   body: { gap: spacing.md, padding: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border },
   amountRow: {
     flexDirection: 'row',
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     width: minTouchSize,
     height: minTouchSize,
     borderRadius: radius.sm,
-    backgroundColor: colors.navy,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -227,4 +227,4 @@ const styles = StyleSheet.create({
   resultLabel: { flex: 1 },
   resultValue: { alignItems: 'flex-end', flexShrink: 1 },
   bold: { fontFamily: fonts.bold },
-});
+}));

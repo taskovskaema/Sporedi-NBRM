@@ -12,7 +12,7 @@ import { NumberField } from '@/components/NumberField';
 import { formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { parseAmount, parseMonths } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AppliedCard, EntryCard } from './CalculationCard';
 import { calculationErrorTexts } from './calculationTexts';
@@ -226,14 +226,14 @@ export function OfferCalculator({ offer }: OfferCalculatorProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   years: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   indicative: {
     padding: spacing.md,
     borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: colors.gold,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   preview: {
     gap: spacing.xs,
@@ -241,4 +241,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     backgroundColor: colors.bgLight,
   },
-});
+}));

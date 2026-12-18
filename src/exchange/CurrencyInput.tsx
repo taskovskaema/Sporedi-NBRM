@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
-import { colors, fonts, minTouchSize, radius, spacing } from '@/theme';
+import { colors, fonts, themed, minTouchSize, radius, spacing } from '@/theme';
 
 import { CurrencyFlag } from './CurrencyFlag';
 
@@ -52,7 +52,7 @@ export function CurrencyInput(props: CurrencyInputProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.xs },
   pill: {
     flexDirection: 'row',
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.navy,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     overflow: 'hidden',
   },
   focused: { borderColor: colors.gold, borderWidth: 2 },
@@ -89,4 +89,4 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   note: { paddingHorizontal: spacing.lg },
-});
+}));

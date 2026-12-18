@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { Offer } from '@/api/types';
 import { AppIcon } from '@/components/AppIcon';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 import { useSaved } from './SavedProvider';
 
@@ -28,7 +28,7 @@ export function SaveToggle({ offer }: SaveToggleProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   icon: {
     width: minTouchSize,
     height: minTouchSize,
@@ -43,6 +43,6 @@ const styles = StyleSheet.create({
     borderRadius: (minTouchSize - spacing.sm) / 2,
     backgroundColor: 'transparent',
   },
-  badgeSaved: { backgroundColor: colors.navy },
+  badgeSaved: { backgroundColor: colors.primary },
   pressed: { opacity: 0.55 },
-});
+}));

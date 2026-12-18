@@ -5,7 +5,7 @@ import { AppText } from '@/components/AppText';
 import { Term } from '@/glossary/Term';
 import { breakAfterHyphens } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { colors, fonts, themed, radius, spacing } from '@/theme';
 
 import { differs, type CompareRow } from './compareRows';
 
@@ -112,7 +112,7 @@ export function CompareRowList({ rows, names, onlyDifferences }: CompareRowListP
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   headline: {
     gap: spacing.sm,
     padding: spacing.lg,
@@ -138,4 +138,4 @@ const styles = StyleSheet.create({
     borderLeftWidth: StyleSheet.hairlineWidth,
     borderLeftColor: colors.goldOlive,
   },
-});
+}));

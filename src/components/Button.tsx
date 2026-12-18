@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 import { AppIcon, type IconName } from './AppIcon';
 import { AppText } from './AppText';
@@ -47,7 +47,7 @@ export function Button({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -60,8 +60,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.navy,
   },
-  primary: { backgroundColor: colors.navy },
-  secondary: { backgroundColor: colors.white },
+  primary: { backgroundColor: colors.primary, borderColor: colors.primary },
+  secondary: { backgroundColor: colors.surface },
   dimmed: { opacity: 0.6 },
   title: { flexShrink: 1, textAlign: 'center' },
-});
+}));

@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useCompare } from '@/compare/CompareProvider';
 import { AppIcon, type IconName } from '@/components/AppIcon';
 import { useTexts, type Texts } from '@/i18n/language';
-import { colors, fonts, spacing } from '@/theme';
+import { colors, fonts, themed, spacing } from '@/theme';
 
 type TabDefinition = { name: string; title: string; icon: IconName };
 
@@ -24,9 +24,11 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerTitleStyle: { fontFamily: fonts.semiBold, color: colors.text },
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.navy,
         headerShadowVisible: false,
         headerTitleAlign: 'left',
-        sceneStyle: { backgroundColor: colors.white },
+        sceneStyle: { backgroundColor: colors.surface },
         tabBarActiveTintColor: colors.navy,
         tabBarInactiveTintColor: colors.text,
         tabBarLabelStyle: styles.label,
@@ -55,11 +57,11 @@ export default function TabLayout() {
   );
 }
 
-const styles = StyleSheet.create({
-  bar: { backgroundColor: colors.white, borderTopColor: colors.border },
+const styles = themed(() => StyleSheet.create({
+  bar: { backgroundColor: colors.surface, borderTopColor: colors.border },
   label: { fontFamily: fonts.medium, fontSize: 11 },
-  badge: { backgroundColor: colors.gold, color: colors.navyDeep, fontFamily: fonts.semiBold },
+  badge: { backgroundColor: colors.gold, color: colors.primaryDeep, fontFamily: fonts.semiBold },
   iconBox: { alignItems: 'center' },
   indicator: { position: 'absolute', top: -spacing.sm, width: spacing.xxl, height: spacing.xs / 2 },
   indicatorActive: { backgroundColor: colors.gold },
-});
+}));

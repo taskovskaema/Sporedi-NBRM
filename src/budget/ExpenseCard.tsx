@@ -6,7 +6,7 @@ import { InputField } from '@/components/InputField';
 import { NumberField } from '@/components/NumberField';
 import { parseAmount } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 import { BUDGET_CURRENCY, type Expense } from './budget';
 
@@ -56,7 +56,7 @@ export function ExpenseCard({ expense, position, onChange, onRemove }: ExpenseCa
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   card: {
     gap: spacing.md,
     padding: spacing.lg,
@@ -73,4 +73,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

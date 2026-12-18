@@ -17,7 +17,7 @@ import { Segmented } from '@/components/Segmented';
 import { useEconomyRates } from '@/economy/useEconomyRates';
 import { formatDateTime, formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, fonts, minTouchSize, radius, spacing } from '@/theme';
+import { colors, fonts, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type Tab = 'inflation' | 'rates';
 type Period = 'quarters' | 'years' | 'forecast';
@@ -306,9 +306,9 @@ export default function EconomicIndicatorsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.bgLight },
-  hero: { gap: spacing.lg, padding: spacing.lg, backgroundColor: colors.navyDeep },
+  hero: { gap: spacing.lg, padding: spacing.lg, backgroundColor: colors.primaryDeep },
   heroBody: { gap: spacing.xs },
   heroLabel: { color: '#DCE5F0' },
   heroRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' },
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   forecastCard: {
     gap: spacing.sm,
@@ -334,18 +334,18 @@ const styles = StyleSheet.create({
     borderLeftColor: colors.gold,
     borderTopRightRadius: radius.md,
     borderBottomRightRadius: radius.md,
-    backgroundColor: '#F7F1E3',
+    backgroundColor: colors.cream,
   },
   forecastGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   forecastCell: { width: '50%', gap: spacing.xs, paddingHorizontal: spacing.sm, paddingVertical: spacing.sm },
-  forecastDivider: { borderLeftWidth: 1, borderLeftColor: '#DBD5C8' },
+  forecastDivider: { borderLeftWidth: 1, borderLeftColor: colors.creamLine },
   forecastNumber: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 30, color: colors.navyDeep },
   linkCard: {
     overflow: 'hidden',
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   link: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, minHeight: 70 },
   iconBox: {
@@ -378,4 +378,4 @@ const styles = StyleSheet.create({
   baseRateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' },
   baseRateTitle: { flexShrink: 1 },
   baseRateValue: { fontFamily: fonts.bold, fontSize: 24, lineHeight: 32, color: colors.navyDeep },
-});
+}));

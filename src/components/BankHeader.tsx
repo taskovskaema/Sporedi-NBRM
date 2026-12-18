@@ -3,7 +3,7 @@ import { Image, StyleSheet, View, type TextLayoutEvent } from 'react-native';
 
 import { useTexts } from '@/i18n/language';
 import { LanguageSelector } from '@/i18n/LanguageSelector';
-import { colors, fonts, minTouchSize, spacing } from '@/theme';
+import { colors, fonts, themed, minTouchSize, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -52,7 +52,7 @@ export function BankHeader() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   header: {
     minHeight: minTouchSize,
     flexDirection: 'row',
@@ -65,4 +65,4 @@ const styles = StyleSheet.create({
   emblem: { width: EMBLEM_WIDTH, height: LOGO_HEIGHT, overflow: 'hidden' },
   logo: { width: LOGO_HEIGHT * LOGO_ASPECT_RATIO, height: LOGO_HEIGHT },
   name: { flex: 1, fontFamily: fonts.semiBold },
-});
+}));

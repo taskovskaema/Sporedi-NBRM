@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { Term } from '@/glossary/Term';
-import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
+import { colors, themed, minTouchSize, typography, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
@@ -78,7 +78,7 @@ export function InputField({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   field: { gap: spacing.xs },
   inputRow: {
     flexDirection: 'row',
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.navy,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   active: { borderColor: colors.gold, borderWidth: 2 },
   clear: {
@@ -107,4 +107,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     color: colors.text,
   },
-});
+}));

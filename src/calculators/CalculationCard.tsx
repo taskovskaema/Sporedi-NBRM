@@ -5,7 +5,7 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
 import { TermInfo } from '@/offers/details/TermInfo';
-import { colors, minTouchSize, radius, spacing, useLargeText } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing, useLargeText } from '@/theme';
 
 type EntryCardProps = { title: string; hint: string; onPress?: () => void };
 
@@ -98,7 +98,7 @@ export function AppliedCard({ label, value, columns, onInfo, onEdit, onClear, ch
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   card: {
     gap: spacing.sm,
     padding: spacing.lg,
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.md,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   value: { flexShrink: 1 },
   columns: { flexDirection: 'row', gap: spacing.lg },
@@ -138,4 +138,4 @@ const styles = StyleSheet.create({
   edit: { flexShrink: 1 },
   actionText: { flexShrink: 1 },
   pressed: { opacity: 0.6 },
-});
+}));

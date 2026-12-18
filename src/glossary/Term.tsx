@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 import { AppText, type AppTextProps } from '@/components/AppText';
 import { breakAfterHyphens } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, themed } from '@/theme';
 
 import { GlossaryContext } from './glossaryContext';
 import { findTerm } from './terms';
@@ -39,6 +39,6 @@ export function Term({ children, style, ...rest }: TermProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   mark: { color: colors.navy, fontFamily: fonts.bold },
-});
+}));

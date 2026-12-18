@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 export type PickerOption<Key> = { key: Key; label: string };
 
@@ -54,7 +54,7 @@ export function PickerSheet<Key>({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
   },
   pressed: { backgroundColor: colors.bgLight },
   label: { flex: 1 },
-});
+}));

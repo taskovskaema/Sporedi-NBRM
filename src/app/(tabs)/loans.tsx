@@ -34,7 +34,7 @@ import { SelectButton } from '@/offers/list/SelectButton';
 import { useDebouncedValue } from '@/offers/list/useDebouncedValue';
 import { OfferList } from '@/offers/OfferList';
 import { useSaved } from '@/saved/SavedProvider';
-import { colors, radius, spacing, useLargeText } from '@/theme';
+import { colors, themed, radius, spacing, useLargeText } from '@/theme';
 
 const STACK_WIDTH = 360;
 
@@ -330,7 +330,7 @@ export default function LoansScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   header: { gap: spacing.md, paddingBottom: spacing.sm },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   fields: { flexDirection: 'row', gap: spacing.md },
@@ -349,4 +349,4 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: spacing.sm,
   },
-});
+}));

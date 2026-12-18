@@ -4,12 +4,10 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useLanguage, useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
-import { colors, fonts, minTouchSize } from '@/theme';
+import { colors, fonts, themed, minTouchSize } from '@/theme';
 
 import { terms, termsMeta, type TermsSource } from './termsContent';
 
-const MUTED = '#4A5876';
-const LINE = '#DCE3ED';
 
 function SourceLink({ source }: { source: TermsSource }) {
   return (
@@ -62,17 +60,17 @@ export function TermsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.surface },
   scroll: { paddingBottom: 26 },
   header: {
     paddingHorizontal: 22,
     paddingTop: 17,
     paddingBottom: 18,
     borderBottomWidth: 1,
-    borderBottomColor: LINE,
+    borderBottomColor: colors.line,
   },
-  eyebrow: { fontSize: 13, color: MUTED, marginBottom: 8 },
+  eyebrow: { fontSize: 13, color: colors.muted, marginBottom: 8 },
   title: {
     fontFamily: fonts.bold,
     fontSize: 27,
@@ -80,7 +78,7 @@ const styles = StyleSheet.create({
     color: colors.navyDeep,
     marginBottom: 8,
   },
-  meta: { fontSize: 13, lineHeight: 19, color: MUTED },
+  meta: { fontSize: 13, lineHeight: 19, color: colors.muted },
   main: { paddingHorizontal: 22, paddingTop: 20 },
   notice: {
     flexDirection: 'row',
@@ -102,7 +100,7 @@ const styles = StyleSheet.create({
   section: {
     paddingVertical: 20,
     borderBottomWidth: 1,
-    borderBottomColor: LINE,
+    borderBottomColor: colors.line,
   },
   heading: {
     fontFamily: fonts.bold,
@@ -111,7 +109,7 @@ const styles = StyleSheet.create({
     color: colors.navyDeep,
     marginBottom: 10,
   },
-  body: { fontSize: 15, lineHeight: 24, color: MUTED },
+  body: { fontSize: 15, lineHeight: 24, color: colors.muted },
   nextParagraph: { marginTop: 10 },
   link: {
     flexDirection: 'row',
@@ -129,4 +127,4 @@ const styles = StyleSheet.create({
     color: colors.navy,
     textDecorationLine: 'underline',
   },
-});
+}));

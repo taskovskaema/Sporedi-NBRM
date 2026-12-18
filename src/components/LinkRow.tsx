@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 import { AppIcon, type IconName } from './AppIcon';
 import { AppText } from './AppText';
@@ -23,7 +23,7 @@ export function LinkRow({ title, icon, onPress }: LinkRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -35,4 +35,4 @@ const styles = StyleSheet.create({
   },
   pressed: { backgroundColor: colors.bgLight },
   title: { flex: 1 },
-});
+}));

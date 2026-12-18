@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type CurrencySwitchProps = {
   options: readonly string[];
@@ -37,7 +37,7 @@ export function CurrencySwitch({ options, value, onChange }: CurrencySwitchProps
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -60,5 +60,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: spacing.md,
   },
-  selected: { backgroundColor: colors.navy },
-});
+  selected: { backgroundColor: colors.primary },
+}));

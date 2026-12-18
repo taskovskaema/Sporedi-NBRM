@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { DetailRow } from '@/components/DetailRow';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 type ResultCardProps = {
   label: string;
@@ -39,12 +39,12 @@ export function ResultCard({ label, value, rows, note }: ResultCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.sm },
   hero: {
     gap: spacing.xs,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    backgroundColor: colors.navyDeep,
+    backgroundColor: colors.primaryDeep,
   },
-});
+}));

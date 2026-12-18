@@ -6,7 +6,7 @@ import { Button } from '@/components/Button';
 import { formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 import { directionsUrl } from './directions';
 import { placeTitle, type BankPlace } from './directory';
@@ -42,7 +42,7 @@ export function PlaceRow({ place, origin }: PlaceRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -52,4 +52,4 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.goldOlive,
   },
   body: { flex: 1, gap: spacing.xs },
-});
+}));

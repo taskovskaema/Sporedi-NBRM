@@ -596,6 +596,8 @@ export const mk = {
     economy: 'Инфлација и каматни стапки',
     app: 'Користење на апликацијата',
   },
+  appearance: 'Изглед',
+  appearanceModes: { system: 'Според уредот', light: 'Светол', dark: 'Темен' },
 };
 
 export type Texts = typeof mk;

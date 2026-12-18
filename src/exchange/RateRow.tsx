@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing, useLargeText } from '@/theme';
+import { colors, themed, spacing, useLargeText } from '@/theme';
 
 import { CurrencyFlag } from './CurrencyFlag';
 import type { ExchangeRate } from './types';
@@ -58,7 +58,7 @@ export function RateTableHeader() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -75,4 +75,4 @@ const styles = StyleSheet.create({
   names: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   value: { alignItems: 'flex-end' },
   wideValue: { flexBasis: '100%' },
-});
+}));

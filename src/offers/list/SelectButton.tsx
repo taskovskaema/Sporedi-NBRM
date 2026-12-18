@@ -2,7 +2,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { AppIcon, type IconName } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type SelectButtonProps = {
   label: string;
@@ -36,7 +36,7 @@ export function SelectButton({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -47,10 +47,10 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.navy,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   grow: { flexGrow: 1, flexBasis: 180 },
   growLabel: { flex: 1 },
   label: { flexShrink: 1 },
   pressed: { backgroundColor: colors.bgLight },
-});
+}));

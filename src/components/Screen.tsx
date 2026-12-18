@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 const HEADER_HEIGHT = 56;
 
@@ -33,7 +33,7 @@ export function Screen({ children, padTop, contentContainerStyle, ...rest }: Scr
   );
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  fill: { flex: 1, backgroundColor: colors.surface },
   content: { paddingHorizontal: spacing.lg, gap: spacing.lg },
-});
+}));

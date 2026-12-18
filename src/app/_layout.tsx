@@ -14,8 +14,9 @@ import { CompareProvider } from '@/compare/CompareProvider';
 import { ComparisonsProvider } from '@/comparisons/ComparisonsProvider';
 import { GlossaryProvider } from '@/glossary/GlossaryProvider';
 import { SavedProvider } from '@/saved/SavedProvider';
+import { restoreAppearance, useThemeVersion } from '@/appearance/appearance';
 import { restoreLanguage, useTexts } from '@/i18n/language';
-import { colors, fonts } from '@/theme';
+import { getScheme, colors, fonts } from '@/theme';
 
 export { ErrorScreen as ErrorBoundary } from '@/components/ErrorScreen';
 
@@ -34,10 +35,11 @@ export default function RootLayout() {
   const [cacheReady, setCacheReady] = useState(false);
   const [languageReady, setLanguageReady] = useState(false);
   const handleCacheReady = useCallback(() => setCacheReady(true), []);
+  const themeVersion = useThemeVersion();
   const fontsReady = fontsLoaded || fontError !== null;
 
   useEffect(() => {
-    restoreLanguage().finally(() => setLanguageReady(true));
+    Promise.all([restoreLanguage(), restoreAppearance()]).finally(() => setLanguageReady(true));
   }, []);
 
   useEffect(() => {
@@ -52,20 +54,21 @@ export default function RootLayout() {
 
   return (
     <ApiProvider onReady={handleCacheReady}>
-      <StatusBar style="dark" />
+      <StatusBar style={getScheme() === 'dark' ? 'light' : 'dark'} />
       <CompareProvider>
         <SavedProvider>
           <ComparisonsProvider>
             <OfferCalculationsProvider>
               <GlossaryProvider>
                 <Stack
+                  key={themeVersion}
                   screenOptions={{
                     headerTintColor: colors.navy,
                     headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 17, color: colors.text },
-                    headerStyle: { backgroundColor: colors.white },
+                    headerStyle: { backgroundColor: colors.surface },
                     headerShadowVisible: false,
                     headerBackButtonDisplayMode: 'minimal',
-                    contentStyle: { backgroundColor: colors.white },
+                    contentStyle: { backgroundColor: colors.surface },
                   }}>
                   <Stack.Screen name="(tabs)" options={{ headerShown: false, title: t.home }} />
                   <Stack.Screen name="loan/[id]" options={{ title: t.loanOffer, headerShown: false }} />

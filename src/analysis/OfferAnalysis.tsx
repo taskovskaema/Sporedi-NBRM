@@ -14,7 +14,7 @@ import {
 } from '@/format/format';
 import { useTexts } from '@/i18n/language';
 import { depositTerm, offerTitle } from '@/offers/labels';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AnalysisRow } from './AnalysisRow';
 import { analyzeOffer, costDifference } from './analyzeOffer';
@@ -116,12 +116,12 @@ export function OfferAnalysis({ offer }: { offer: Offer }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   hero: {
     gap: spacing.xs,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    backgroundColor: colors.navyDeep,
+    backgroundColor: colors.primaryDeep,
   },
   section: { gap: spacing.sm },
-});
+}));

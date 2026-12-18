@@ -6,7 +6,7 @@ import { AppText } from '@/components/AppText';
 import { formatNumber } from '@/format/format';
 import { parseAmount } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 import { convert, DENAR, denarRate } from './convert';
 import { CurrencyInput } from './CurrencyInput';
@@ -110,7 +110,7 @@ export function Converter({ rates }: { rates: readonly ExchangeRate[] }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.sm },
   swapRow: { alignItems: 'center' },
   swap: {
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
     borderRadius: SWAP_SIZE / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.navy,
+    backgroundColor: colors.primary,
   },
   pressed: { opacity: 0.7 },
-});
+}));

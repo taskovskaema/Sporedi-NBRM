@@ -24,7 +24,6 @@ const LEFT = 9;
 const TOP = 13;
 const BOTTOM = HEIGHT - 28;
 const AXIS_WIDTH = 38;
-const MUTED = '#4A5876';
 
 function niceTicks(values: readonly number[]): number[] {
   const low = Math.min(0, ...values);
@@ -97,7 +96,7 @@ export function LineChart({ points, caption, variant, legend, digits = 2 }: Line
               y={TOP}
               width={right - x(Math.max(0, firstForecast - 1))}
               height={BOTTOM - TOP}
-              fill="#F7F1E3"
+              fill={colors.cream}
             />
           ) : null}
           {variant === 'area' && count > 1 ? (
@@ -106,7 +105,7 @@ export function LineChart({ points, caption, variant, legend, digits = 2 }: Line
           {ticks.map((tick) => (
             <Fragment key={tick}>
               <Line x1={LEFT} x2={right} y1={y(tick)} y2={y(tick)} stroke={colors.border} strokeWidth={1} />
-              <SvgText x={right + 6} y={y(tick) + 4} fontSize={11} fontFamily={fonts.regular} fill={MUTED}>
+              <SvgText x={right + 6} y={y(tick) + 4} fontSize={11} fontFamily={fonts.regular} fill={colors.muted}>
                 {`${formatNumber(tick, t, Number.isInteger(tick) ? 0 : 1)}%`}
               </SvgText>
             </Fragment>
@@ -137,7 +136,7 @@ export function LineChart({ points, caption, variant, legend, digits = 2 }: Line
                   cx={x(position)}
                   cy={y(item.value)}
                   r={3.7}
-                  fill={item.forecast ? '#F7F1E3' : colors.navy}
+                  fill={item.forecast ? colors.cream : colors.navy}
                   stroke={item.forecast ? '#987438' : colors.navy}
                   strokeWidth={1.5}
                 />
@@ -156,7 +155,7 @@ export function LineChart({ points, caption, variant, legend, digits = 2 }: Line
               textAnchor={position === 0 ? 'start' : position === count - 1 ? 'end' : 'middle'}
               fontSize={11}
               fontFamily={fonts.regular}
-              fill={MUTED}>
+              fill={colors.muted}>
               {points[position]?.short ?? ''}
             </SvgText>
           ))}
@@ -183,7 +182,7 @@ export function LineChart({ points, caption, variant, legend, digits = 2 }: Line
       {legend ? (
         <View style={styles.legend}>
           <View style={styles.legendItem}>
-            <View style={[styles.legendLine, { backgroundColor: colors.navy }]} />
+            <View style={[styles.legendLine, { backgroundColor: colors.primary }]} />
             <AppText variant="caption" muted>
               {legend[0]}
             </AppText>

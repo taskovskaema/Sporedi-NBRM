@@ -20,7 +20,7 @@ import { PlacesMap } from '@/places/PlacesMap';
 import type { Coordinates } from '@/places/types';
 import { usePlaces } from '@/places/usePlaces';
 import { useUserLocation } from '@/places/useUserLocation';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 const NEAREST_COUNT = 5;
 const ATTRIBUTION_URL = 'https://www.openstreetmap.org/copyright';
@@ -164,8 +164,8 @@ export default function MapScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.surface },
   fill: { flex: 1 },
   controls: {
     flexDirection: 'row',
@@ -184,4 +184,4 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.gold,
   },
-});
+}));

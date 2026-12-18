@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlossaryContext } from '@/glossary/glossaryContext';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
@@ -58,7 +58,7 @@ export function BottomSheet({ visible, title, onClose, children, footer }: Botto
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { flex: 1, justifyContent: 'flex-end' },
   backdrop: {
     position: 'absolute',
@@ -66,12 +66,12 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: colors.navyDeep,
+    backgroundColor: colors.primaryDeep,
     opacity: 0.5,
   },
   sheet: {
     maxHeight: '88%',
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: radius.lg,
     borderTopRightRadius: radius.lg,
   },
@@ -100,4 +100,4 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.gold,
   },
-});
+}));

@@ -12,7 +12,7 @@ import { MessageView } from '@/components/MessageView';
 import { Screen } from '@/components/Screen';
 import { breakAfterHyphens } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 const NAME_LIMIT = 80;
 
@@ -107,15 +107,15 @@ export default function SavedComparisonsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   card: {
     gap: spacing.sm,
     padding: spacing.md,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   offers: { gap: 2 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-});
+}));

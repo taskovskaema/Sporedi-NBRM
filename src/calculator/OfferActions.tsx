@@ -6,7 +6,7 @@ import { useCompare } from '@/compare/CompareProvider';
 import { Button } from '@/components/Button';
 import { useTexts } from '@/i18n/language';
 import { useSaved } from '@/saved/SavedProvider';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 export function OfferActions({ offer }: { offer: Offer }) {
   const t = useTexts();
@@ -40,7 +40,7 @@ export function OfferActions({ offer }: { offer: Offer }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   footer: {
     flexDirection: 'row',
     gap: spacing.md,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   action: { flex: 1 },
-});
+}));

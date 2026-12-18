@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colors, fonts } from '@/theme';
+import { colors, fonts, themed } from '@/theme';
 
 import { flagOf } from './flags';
 
@@ -23,7 +23,7 @@ export function CurrencyFlag({ code }: { code: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   circle: {
     width: SIZE,
     height: SIZE,
@@ -35,4 +35,4 @@ const styles = StyleSheet.create({
   neutral: { backgroundColor: colors.bgLight, borderWidth: 1, borderColor: colors.border },
   flag: { fontSize: 22, lineHeight: SIZE },
   code: { fontFamily: fonts.semiBold, fontSize: 8, color: colors.navy },
-});
+}));

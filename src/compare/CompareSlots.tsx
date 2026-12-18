@@ -9,7 +9,7 @@ import { useTexts } from '@/i18n/language';
 import { BankLogo } from '@/offers/BankLogo';
 import { cardTitle } from '@/offers/labels';
 import { useBankDirectory } from '@/offers/useBankDirectory';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 export type SlotView =
   | { state: 'empty' }
@@ -146,7 +146,7 @@ function Slot({ slot, position, stacked, onPick, onRemove }: SlotProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: spacing.md },
   column: { gap: spacing.xs, paddingVertical: spacing.md },
   versus: { height: CIRCLE, justifyContent: 'center', paddingHorizontal: spacing.xs },
@@ -187,4 +187,4 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.7 },
   centered: { textAlign: 'center' },
-});
+}));

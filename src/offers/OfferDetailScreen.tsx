@@ -6,7 +6,7 @@ import { MessageView } from '@/components/MessageView';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
-import { colors } from '@/theme';
+import { colors, themed } from '@/theme';
 
 import { DetailsTopBar } from './details/DetailsTopBar';
 import { OfferDetails } from './details/OfferDetails';
@@ -36,6 +36,6 @@ export function OfferDetailScreen({ id, kind, feed }: OfferDetailScreenProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: colors.white },
-});
+const styles = themed(() => StyleSheet.create({
+  fill: { flex: 1, backgroundColor: colors.surface },
+}));

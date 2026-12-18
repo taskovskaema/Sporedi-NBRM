@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 type CollapsibleProps = { title: string; children: ReactNode };
 
@@ -27,7 +27,7 @@ export function Collapsible({ title, children }: CollapsibleProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.goldOlive },
   header: {
     flexDirection: 'row',
@@ -38,4 +38,4 @@ const styles = StyleSheet.create({
   title: { flex: 1 },
   body: { gap: spacing.md, paddingBottom: spacing.lg },
   pressed: { opacity: 0.6 },
-});
+}));

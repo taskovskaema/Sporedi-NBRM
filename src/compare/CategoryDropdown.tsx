@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 import { sameCategory, type CompareCategory } from './categories';
 
@@ -81,7 +81,7 @@ export function CategoryDropdown(props: CategoryDropdownProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.xs },
   trigger: {
     flexDirection: 'row',
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   option: {
     flexDirection: 'row',
@@ -123,4 +123,4 @@ const styles = StyleSheet.create({
     marginVertical: spacing.xs,
     backgroundColor: colors.border,
   },
-});
+}));

@@ -6,7 +6,7 @@ import type { Offer } from '@/api/types';
 import { FullScreenModal } from '@/components/FullScreenModal';
 import { MessageView } from '@/components/MessageView';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing, typography } from '@/theme';
+import { colors, themed, minTouchSize, typography, radius, spacing } from '@/theme';
 
 import { OfferCard } from './OfferCard';
 import { searchOffers } from './searchOffers';
@@ -59,7 +59,7 @@ export function OfferPicker<Item extends Offer>(props: OfferPickerProps<Item>) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   searchBox: { padding: spacing.lg, paddingBottom: 0 },
   search: {
     ...typography.body,
@@ -72,4 +72,4 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   list: { padding: spacing.lg, gap: spacing.md },
-});
+}));

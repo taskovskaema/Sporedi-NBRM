@@ -4,7 +4,7 @@ import MapView, { Marker } from 'react-native-maps';
 
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius } from '@/theme';
+import { colors, themed, minTouchSize, radius } from '@/theme';
 
 import { placeTitle, type BankPlace } from './directory';
 import { clusterPlaces, regionAround, type PlaceCluster, type Region } from './geo';
@@ -98,7 +98,7 @@ export function PlacesMap(props: PlacesMapProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   map: { flex: 1 },
   touchArea: {
     width: minTouchSize,
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 2,
     borderColor: colors.gold,
-    backgroundColor: colors.navy,
+    backgroundColor: colors.primary,
   },
   single: {
     width: 22,
@@ -124,5 +124,5 @@ const styles = StyleSheet.create({
     borderColor: colors.white,
   },
   atm: { backgroundColor: colors.gold },
-  bank: { backgroundColor: colors.navy },
-});
+  bank: { backgroundColor: colors.primary },
+}));

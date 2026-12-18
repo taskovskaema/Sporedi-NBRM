@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing, useLargeText } from '@/theme';
+import { colors, themed, spacing, useLargeText } from '@/theme';
 
 type InfoRowProps = { label: string; value: string; quotes?: readonly string[]; divider?: boolean };
 
@@ -29,7 +29,7 @@ export function InfoRow({ label, value, quotes = [], divider = true }: InfoRowPr
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { gap: spacing.xs, paddingVertical: spacing.md },
   divider: {
     borderBottomWidth: StyleSheet.hairlineWidth,
@@ -40,4 +40,4 @@ const styles = StyleSheet.create({
   label: { flex: 1 },
   value: { flex: 1, textAlign: 'right' },
   quote: { textAlign: 'right' },
-});
+}));

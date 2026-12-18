@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { Term } from '@/glossary/Term';
-import { colors, spacing, useLargeText } from '@/theme';
+import { colors, themed, spacing, useLargeText } from '@/theme';
 
 type DetailRowProps = { label: string; value: string; strong?: boolean };
 
@@ -19,7 +19,7 @@ export function DetailRow({ label, value, strong = false }: DetailRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'baseline',
@@ -32,4 +32,4 @@ const styles = StyleSheet.create({
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   label: { flex: 1 },
   value: { flex: 1, textAlign: 'right' },
-});
+}));

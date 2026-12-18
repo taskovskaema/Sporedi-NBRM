@@ -8,7 +8,7 @@ import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { SourceNote } from '@/components/SourceNote';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 import { OfferCard } from './OfferCard';
 
@@ -95,8 +95,8 @@ export function OfferList<Item extends Offer>(props: OfferListProps<Item>) {
   );
 }
 
-const styles = StyleSheet.create({
-  list: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  list: { flex: 1, backgroundColor: colors.surface },
   content: { padding: spacing.lg, gap: spacing.md },
   footer: { gap: spacing.md },
-});
+}));

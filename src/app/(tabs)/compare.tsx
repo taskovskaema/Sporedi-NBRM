@@ -43,7 +43,7 @@ import { useTexts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
 import { savedBankName, savedOfKind } from '@/saved/saved';
 import { useSaved } from '@/saved/SavedProvider';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 const isLoan = (offer: Offer): offer is Loan => offer.kind === 'loan';
 const isDeposit = (offer: Offer): offer is Deposit => offer.kind === 'deposit';
@@ -353,9 +353,9 @@ function Results(props: ResultsProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   empty: { alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xl },
   emptyIcon: { padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.bgLight },
   centered: { textAlign: 'center', maxWidth: 280 },
-});
+}));

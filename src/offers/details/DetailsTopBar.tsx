@@ -7,7 +7,7 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
 import { SaveToggle } from '@/saved/SaveToggle';
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 type DetailsTopBarProps = {
   kind: Offer['kind'];
@@ -55,13 +55,13 @@ export function DetailsTopBar({ kind, offer, onShare }: DetailsTopBarProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   bar: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: spacing.sm,
     paddingBottom: spacing.xs,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.goldOlive,
   },
@@ -75,4 +75,4 @@ const styles = StyleSheet.create({
   backText: { flexShrink: 1 },
   icon: { width: minTouchSize, height: minTouchSize, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.6 },
-});
+}));

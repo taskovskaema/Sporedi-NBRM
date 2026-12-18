@@ -8,7 +8,7 @@ import { breakAfterHyphens } from '@/format/format';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
 import { SaveToggle } from '@/saved/SaveToggle';
-import { colors, fonts, radius, spacing } from '@/theme';
+import { colors, fonts, themed, radius, spacing } from '@/theme';
 
 import { BankLogo } from './BankLogo';
 import { cardFacts, cardFooter, cardTitle } from './labels';
@@ -150,13 +150,13 @@ export function OfferCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   card: {
     overflow: 'hidden',
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   content: {
     paddingHorizontal: spacing.md,
@@ -213,4 +213,4 @@ const styles = StyleSheet.create({
   },
   dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: colors.text },
   footerText: { flexShrink: 1 },
-});
+}));

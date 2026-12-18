@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 export type ActiveFilter = { key: string; label: string; onRemove: () => void };
 
@@ -38,7 +38,7 @@ export function FilterChips({ filters, onClearAll }: FilterChipsProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   wrap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   chip: {
     flexDirection: 'row',
@@ -56,4 +56,4 @@ const styles = StyleSheet.create({
   chipText: { flexShrink: 1 },
   clear: { minHeight: minTouchSize - 4, justifyContent: 'center', paddingHorizontal: spacing.xs },
   link: { textDecorationLine: 'underline' },
-});
+}));

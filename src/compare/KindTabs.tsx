@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { Offer } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type KindTabsProps = {
   kind: Offer['kind'];
@@ -38,7 +38,7 @@ export function KindTabs({ kind, onChange }: KindTabsProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   tabs: {
     flexDirection: 'row',
     padding: spacing.xs,
@@ -53,5 +53,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius: radius.sm,
   },
-  selected: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border },
-});
+  selected: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+}));

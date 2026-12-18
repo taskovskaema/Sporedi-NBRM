@@ -7,7 +7,7 @@ import { LoanTab } from '@/calculator/LoanTab';
 import { readTab, type CalculatorParams, type CalculatorTab } from '@/calculator/calculatorModel';
 import { Segmented } from '@/components/Segmented';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 export default function CalculatorScreen() {
   const t = useTexts();
@@ -38,8 +38,8 @@ export default function CalculatorScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  fill: { flex: 1, backgroundColor: colors.surface },
   tabs: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   hidden: { display: 'none' },
-});
+}));

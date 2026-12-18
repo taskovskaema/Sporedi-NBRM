@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { BottomSheet } from '@/components/BottomSheet';
 import { useTexts } from '@/i18n/language';
-import { colors, minTouchSize, spacing } from '@/theme';
+import { colors, themed, minTouchSize, spacing } from '@/theme';
 
 import { CurrencyFlag } from './CurrencyFlag';
 import type { ExchangeRate } from './types';
@@ -45,7 +45,7 @@ export function CurrencySheet(props: CurrencySheetProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -59,4 +59,4 @@ const styles = StyleSheet.create({
   selected: { backgroundColor: colors.bgLight },
   code: { minWidth: 48 },
   name: { flexShrink: 1 },
-});
+}));

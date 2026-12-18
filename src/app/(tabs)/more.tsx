@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 
+import { AppearanceRow } from '@/appearance/AppearanceRow';
 import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
@@ -26,6 +27,7 @@ export default function MoreScreen() {
             onPress={() => router.push(tool.href)}
           />
         ))}
+        <AppearanceRow />
       </View>
     </Screen>
   );

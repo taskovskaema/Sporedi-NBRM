@@ -4,7 +4,7 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { Term } from '@/glossary/Term';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing } from '@/theme';
+import { colors, themed, spacing } from '@/theme';
 
 import type { AnalysisItem } from './analyzeOffer';
 import { Quote } from './Quote';
@@ -43,7 +43,7 @@ export function AnalysisRow({ item }: { item: AnalysisItem }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: spacing.md,
@@ -53,4 +53,4 @@ const styles = StyleSheet.create({
   },
   body: { flex: 1, gap: spacing.sm },
   quotes: { gap: spacing.sm },
-});
+}));

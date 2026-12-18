@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -27,7 +27,7 @@ export function Chip({ label, selected, onPress, accessibilityLabel }: ChipProps
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   chip: {
     maxWidth: '100%',
     minHeight: 40,
@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.navy,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
-  selected: { backgroundColor: colors.navy },
-});
+  selected: { backgroundColor: colors.primary },
+}));

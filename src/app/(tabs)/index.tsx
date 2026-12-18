@@ -8,7 +8,7 @@ import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
 import { educationTool, toolList } from '@/navigation/tools';
-import { colors, radius, spacing, useLargeText } from '@/theme';
+import { colors, themed, radius, spacing, useLargeText } from '@/theme';
 
 export default function HomeScreen() {
   const t = useTexts();
@@ -68,11 +68,11 @@ export default function HomeScreen() {
           <AppIcon name="openArrow" size={20} color={colors.white} />
         </View>
         <View style={styles.versus}>
-          <AppIcon name="bank" size={60} color={colors.bgLight} />
+          <AppIcon name="bank" size={60} color={colors.onPrimarySoft} />
           <AppText variant="bodyStrong" color="gold">
             {t.versus}
           </AppText>
-          <AppIcon name="bank" size={60} color={colors.bgLight} />
+          <AppIcon name="bank" size={60} color={colors.onPrimarySoft} />
         </View>
       </Pressable>
 
@@ -114,7 +114,7 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: { flexDirection: 'row', gap: spacing.md },
   overviewCard: {
     flex: 1,
@@ -125,12 +125,12 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   loanCard: { backgroundColor: colors.bgLight },
-  depositCard: { backgroundColor: colors.white, borderColor: colors.goldOlive },
+  depositCard: { backgroundColor: colors.surface, borderColor: colors.goldOlive },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   cardTitle: { flex: 1 },
   illustration: { alignItems: 'center', paddingVertical: spacing.sm },
   featuredCard: {
-    backgroundColor: colors.navyDeep,
+    backgroundColor: colors.primaryDeep,
     borderRadius: radius.md,
     padding: spacing.lg,
     gap: spacing.md,
@@ -162,4 +162,4 @@ const styles = StyleSheet.create({
   },
   toolFooter: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   pressed: { opacity: 0.8 },
-});
+}));

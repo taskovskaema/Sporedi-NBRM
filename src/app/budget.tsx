@@ -23,7 +23,7 @@ import { parseAmount } from '@/format/parseInput';
 import { brochures } from '@/glossary/terms';
 import { useTexts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 const BUDGET_PAGE = 32;
 
@@ -148,11 +148,11 @@ export default function BudgetScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   result: {
     gap: spacing.xs,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    backgroundColor: colors.navyDeep,
+    backgroundColor: colors.primaryDeep,
   },
-});
+}));

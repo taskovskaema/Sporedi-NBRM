@@ -6,7 +6,7 @@ import { FullScreenModal } from '@/components/FullScreenModal';
 import type { AmortizationRow } from '@/finance/loan';
 import { formatNumber } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { colors, spacing, useLargeText } from '@/theme';
+import { colors, themed, spacing, useLargeText } from '@/theme';
 
 type AmortizationTableProps = {
   visible: boolean;
@@ -66,7 +66,7 @@ export function AmortizationTable({ visible, rows, onClose }: AmortizationTableP
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   row: {
     flexDirection: 'row',
     gap: spacing.sm,
@@ -84,4 +84,4 @@ const styles = StyleSheet.create({
   head: { backgroundColor: colors.bgLight },
   month: { width: 44 },
   cell: { flex: 1, textAlign: 'right' },
-});
+}));

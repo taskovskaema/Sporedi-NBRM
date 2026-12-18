@@ -30,6 +30,7 @@ const symbols = {
   offline: { ios: 'wifi.slash', android: 'wifi_off', web: 'wifi_off' },
   updated: { ios: 'checkmark.circle', android: 'update', web: 'update' },
   language: { ios: 'globe', android: 'language', web: 'language' },
+  appearance: { ios: 'circle.lefthalf.filled', android: 'contrast', web: 'contrast' },
   chevronDown: { ios: 'chevron.down', android: 'keyboard_arrow_down', web: 'keyboard_arrow_down' },
   close: { ios: 'xmark', android: 'close', web: 'close' },
   filter: { ios: 'line.3.horizontal.decrease', android: 'tune', web: 'tune' },

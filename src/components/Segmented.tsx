@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { colors, minTouchSize, radius, spacing } from '@/theme';
+import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type SegmentedProps<Key extends string> = {
   items: readonly { key: Key; label: string }[];
@@ -27,7 +27,7 @@ export function Segmented<Key extends string>({ items, value, onChange, onDark =
             ]}>
             <AppText
               variant="label"
-              color={onDark ? (selected ? 'navyDeep' : 'white') : selected ? 'white' : 'navy'}
+              color={onDark ? (selected ? 'onGold' : 'white') : selected ? 'white' : 'navy'}
               style={styles.label}>
               {label}
             </AppText>
@@ -38,7 +38,7 @@ export function Segmented<Key extends string>({ items, value, onChange, onDark =
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   group: {
     flexDirection: 'row',
     gap: spacing.xs,
@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.bgLight,
   },
-  groupDark: { backgroundColor: colors.navyDeep, borderWidth: 1, borderColor: colors.gold },
+  groupDark: { backgroundColor: colors.primaryDeep, borderWidth: 1, borderColor: colors.gold },
   button: {
     flex: 1,
     minHeight: minTouchSize - 4,
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xs,
     borderRadius: radius.sm,
   },
-  selected: { backgroundColor: colors.navy },
+  selected: { backgroundColor: colors.primary },
   selectedDark: { backgroundColor: colors.gold },
   label: { textAlign: 'center' },
-});
+}));

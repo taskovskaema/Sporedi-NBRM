@@ -18,7 +18,7 @@ import { SourceNote } from '@/components/SourceNote';
 import { breakAfterHyphens, formatDataDate, formatMonths, formatOfferAmount, formatRate } from '@/format/format';
 import { useTexts, type Texts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
-import { colors, fonts, minTouchSize, radius, spacing, useLargeText } from '@/theme';
+import { colors, fonts, themed, minTouchSize, radius, spacing, useLargeText } from '@/theme';
 
 import { BankLogo } from '../BankLogo';
 import { depositTerm, offerTitle } from '../labels';
@@ -219,8 +219,8 @@ export function OfferDetails({ offer, status }: OfferDetailsProps) {
   );
 }
 
-const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: colors.white },
+const styles = themed(() => StyleSheet.create({
+  fill: { flex: 1, backgroundColor: colors.surface },
   content: { paddingBottom: spacing.xl },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   headerText: { flex: 1, gap: spacing.xs },
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.goldOlive,
   },
@@ -264,4 +264,4 @@ const styles = StyleSheet.create({
   },
   linkText: { flexShrink: 1, textAlign: 'center' },
   pressed: { opacity: 0.6 },
-});
+}));

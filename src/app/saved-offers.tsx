@@ -32,7 +32,7 @@ import {
   type SavedSortKey,
 } from '@/saved/savedList';
 import { useSaved } from '@/saved/SavedProvider';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 const sortOptions = (t: Texts): readonly { key: SavedSortKey; label: string }[] => [
   { key: 'savedAt', label: t.dateSaved },
@@ -211,7 +211,7 @@ function GoneCard({ row, onRemove }: { row: SavedRow; onRemove: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   content: { gap: spacing.md },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   grow: { flexGrow: 1 },
@@ -223,4 +223,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.bgLight,
   },
-});
+}));

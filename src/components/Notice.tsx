@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useTexts } from '@/i18n/language';
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AppIcon } from './AppIcon';
 import { AppText } from './AppText';
@@ -27,7 +27,7 @@ export function Notice({ message, quotes = [], children }: NoticeProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: {
     flexDirection: 'row',
     gap: spacing.sm,
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.gold,
-    backgroundColor: colors.white,
+    backgroundColor: colors.surface,
   },
   body: { flex: 1, gap: spacing.xs },
-});
+}));

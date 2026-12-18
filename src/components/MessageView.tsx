@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { colors, themed, radius, spacing } from '@/theme';
 
 import { AppIcon, type IconName } from './AppIcon';
 import { AppText } from './AppText';
@@ -25,8 +25,8 @@ export function MessageView({ icon, title, message }: MessageViewProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => StyleSheet.create({
   container: { alignItems: 'center', gap: spacing.md, padding: spacing.xl },
   icon: { padding: spacing.lg, borderRadius: radius.lg, backgroundColor: colors.bgLight },
   centered: { textAlign: 'center' },
-});
+}));
