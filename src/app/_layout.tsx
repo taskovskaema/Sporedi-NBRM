@@ -29,7 +29,7 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 SplashScreen.preventAutoHideAsync();
 
-const FLAT_HEADER_ROUTES = new Set(['economic-indicators']);
+const FLAT_HEADER_ROUTES = new Set(['economic-indicators', 'budget', 'calculator']);
 
 export default function RootLayout() {
   const t = useTexts();

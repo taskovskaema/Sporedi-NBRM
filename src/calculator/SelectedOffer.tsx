@@ -10,7 +10,7 @@ import { useTexts } from '@/i18n/language';
 import { BankLogo } from '@/offers/BankLogo';
 import { cardTitle } from '@/offers/labels';
 import { useBankDirectory } from '@/offers/useBankDirectory';
-import { colors, themed, minTouchSize, radius, spacing } from '@/theme';
+import { colors, fonts, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type SelectedOfferProps = {
   offer: Offer | null;
@@ -30,7 +30,7 @@ export function SelectedOffer({ offer, onChange, children }: SelectedOfferProps)
           <BankLogo bankId={bank?.id} fallbackName={bank?.shortName ?? offer.bankName ?? t.noData} size="row" />
         ) : null}
         <View style={styles.text}>
-          <AppText variant="label" color="navy">
+          <AppText variant="bodyStrong" color="navyDeep">
             {offer ? (offer.bankName ?? t.noData) : t.ownRateTitle}
           </AppText>
           <AppText variant="caption" muted>
@@ -41,26 +41,27 @@ export function SelectedOffer({ offer, onChange, children }: SelectedOfferProps)
           accessibilityRole="button"
           accessibilityLabel={offer ? t.changeOffer : t.chooseOffer}
           onPress={onChange}
-          style={styles.change}>
-          <AppText variant="label" color="link">
+          style={({ pressed }) => [styles.change, pressed && styles.pressed]}>
+          <AppText variant="label" color="navy" style={styles.bold}>
             {offer ? t.changeShort : t.chooseOffer}
           </AppText>
         </Pressable>
       </View>
       {offer ? (
         <View style={styles.rateRow}>
-          <AppText variant="title" color="navy">
-            {formatRate(offer.nominalRate, t)}
-          </AppText>
-          <AppText variant="caption" muted style={styles.text}>
-            {offer.rateType ?? t.noData}
+          <AppText variant="bodyStrong" color="navyDeep">
+            {t.interestLabel(formatRate(offer.nominalRate, t))}
           </AppText>
           {offer.rateType === publishedRateTypes.fixed ? (
             <View style={styles.fixed}>
               <AppIcon name="fixedRate" size={16} color={colors.text} />
               <AppText variant="caption">{t.rateDoesNotChange}</AppText>
             </View>
-          ) : null}
+          ) : (
+            <AppText variant="caption" muted style={styles.text}>
+              {offer.rateType ?? t.noData}
+            </AppText>
+          )}
         </View>
       ) : null}
       {children}
@@ -73,13 +74,29 @@ const styles = themed(() => StyleSheet.create({
     gap: spacing.md,
     padding: spacing.lg,
     borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.bgLight,
+    backgroundColor: colors.surface,
+    boxShadow: '0px 4px 14px rgba(1, 36, 82, 0.08)',
   },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   text: { flex: 1 },
-  change: { minHeight: minTouchSize, justifyContent: 'center', paddingHorizontal: spacing.xs },
-  rateRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
+  change: {
+    minHeight: minTouchSize - 4,
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: colors.navy,
+  },
+  pressed: { opacity: 0.7 },
+  bold: { fontFamily: fonts.bold },
+  rateRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: spacing.md,
+    paddingTop: spacing.md,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.line,
+  },
   fixed: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 }));

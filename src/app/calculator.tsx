@@ -6,6 +6,7 @@ import { DepositTab } from '@/calculator/DepositTab';
 import { LoanTab } from '@/calculator/LoanTab';
 import { readTab, type CalculatorParams, type CalculatorTab } from '@/calculator/calculatorModel';
 import { Segmented } from '@/components/Segmented';
+import { HERO_TOP_COLOR } from '@/home/heroLayout';
 import { useTexts } from '@/i18n/language';
 import { colors, themed, spacing } from '@/theme';
 
@@ -20,6 +21,7 @@ export default function CalculatorScreen() {
     <View style={styles.fill}>
       <View style={styles.tabs}>
         <Segmented
+          onDark
           items={[
             { key: 'loan', label: t.loanTab },
             { key: 'deposit', label: t.depositTab },
@@ -40,6 +42,6 @@ export default function CalculatorScreen() {
 
 const styles = themed(() => StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.page },
-  tabs: { paddingHorizontal: spacing.lg, paddingTop: spacing.md },
+  tabs: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs, backgroundColor: HERO_TOP_COLOR },
   hidden: { display: 'none' },
 }));

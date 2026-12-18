@@ -16,7 +16,7 @@ import { NumberField } from '@/components/NumberField';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { amortizationSchedule } from '@/finance/loan';
-import { DENAR, formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
+import { DENAR, formatMoney, formatMonths, formatNumber, formatOfferAmount } from '@/format/format';
 import { parseAmount, parseMonths, parseRate, toAmountText } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
@@ -38,7 +38,8 @@ import {
   type LoanMode,
 } from './calculatorModel';
 import { OfferActions } from './OfferActions';
-import { ResultCard } from './ResultCard';
+import { CalcHero } from './CalcHero';
+import { ApproximateNote, CalcIntro, unitOf } from './CalcIntro';
 import { SelectedOffer } from './SelectedOffer';
 import { StepperField } from './StepperField';
 
@@ -104,7 +105,7 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
 
   const monthsField = (
     <StepperField
-      label={t.repaymentTermMonths}
+      label={t.monthsQuestion}
       value={monthsText}
       onChange={setMonthsText}
       onStep={(direction) => setMonthsText(stepMonths(months, MONTH_STEP, direction, MAX_MONTHS))}
@@ -123,6 +124,41 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
   return (
     <View style={styles.fill}>
       <Screen contentContainerStyle={styles.content}>
+        {mode === 'payment' ? (
+          !hasRate ? (
+            <CalcHero state="empty" title={t.chooseOffer} onChoose={() => setPickerVisible(true)} />
+          ) : check.status === 'ready' ? (
+            <CalcHero
+              state="result"
+              label={t.youPayMonthly}
+              value={formatNumber(check.summary.monthlyPayment, t, 0)}
+              unit={unitOf(currency, t)}
+              rows={[
+                { label: t.youRepayTotal, value: formatMoney(check.summary.totalPaid, currency, t, 0) },
+                { label: t.ofWhichInterest, value: formatMoney(check.summary.totalInterest, currency, t, 0) },
+              ]}
+            />
+          ) : (
+            <CalcHero state="pending" label={t.youPayMonthly} message={t.enterAmountAndMonths} />
+          )
+        ) : !hasRate ? (
+          <CalcHero state="empty" title={t.chooseOffer} onChoose={() => setPickerVisible(true)} />
+        ) : borrow?.status === 'ready' ? (
+          <CalcHero
+            state="result"
+            label={t.youCanBorrow}
+            value={formatNumber(borrow.principal, t, 0)}
+            unit={unitOf(currency, t)}
+            rows={[
+              { label: t.youPayMonthly, value: formatMoney(payment, currency, t, 0) },
+              { label: t.repaymentTerm, value: formatMonths(months, t) },
+            ]}
+            note={borrow.isCapped ? t.cappedAmount : undefined}
+          />
+        ) : (
+          <CalcHero state="pending" label={t.youCanBorrow} message={t.enterPaymentAndMonths} />
+        )}
+        {!hasRate ? <CalcIntro message={t.calcEmptyLoan} /> : null}
         {feed.isPending ? <LoadingSkeleton /> : null}
         {!feed.isPending && !loans ? <LoadError onRetry={feed.refetch} /> : null}
         <OfflineNotice feed={feed} />
@@ -151,7 +187,7 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
         {mode === 'payment' ? (
           <>
             <StepperField
-              label={t.loanAmount}
+              label={t.loanAmountQuestion}
               value={amountText}
               onChange={setAmountText}
               onStep={(direction) => setAmountText(stepAmount(amount, stepFor(currency, 10000, 500), direction))}
@@ -166,22 +202,9 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
             {monthsField}
             {offer && offer.nominalRate === null ? <Notice message={t.rateMissing} /> : null}
             {check.status === 'ready' ? (
-              <ResultCard
-                label={t.youPayMonthly}
-                value={formatMoney(check.summary.monthlyPayment, currency, t)}
-                rows={[
-                  { label: t.youRepayTotal, value: formatMoney(check.summary.totalPaid, currency, t) },
-                  { label: t.ofWhichInterest, value: formatMoney(check.summary.totalInterest, currency, t) },
-                ]}
-              />
-            ) : null}
-            {check.status === 'ready' ? (
               <Button title={t.showRepaymentPlan} variant="secondary" onPress={() => setPlanVisible(true)} />
             ) : null}
-            {!hasRate ? <AppText muted>{t.enterRateFirst}</AppText> : null}
-            {hasRate && check.status !== 'ready' && check.status !== 'invalid' ? (
-              <AppText muted>{t.enterAmountAndMonths}</AppText>
-            ) : null}
+            <ApproximateNote message={t.approximateCalculation} />
             {notices.map(({ message, quotes }) => (
               <Notice key={message} message={message} quotes={quotes} />
             ))}
@@ -198,22 +221,10 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
               suffix={currency ?? undefined}
             />
             {monthsField}
-            {borrow?.status === 'ready' ? (
-              <ResultCard
-                label={t.youCanBorrow}
-                value={formatMoney(borrow.principal, currency, t)}
-                rows={[
-                  { label: t.youPayMonthly, value: formatMoney(payment, currency, t) },
-                  { label: t.repaymentTerm, value: formatMonths(months, t) },
-                ]}
-                note={borrow.isCapped ? t.cappedAmount : undefined}
-              />
-            ) : null}
             {borrow && borrow.status !== 'ready' ? (
               <Notice message={borrowMessage(borrow, offer, t) ?? t.rateMissing} />
             ) : null}
-            {!borrowReady ? <AppText muted>{t.enterPaymentAndMonths}</AppText> : null}
-            {borrowReady && !hasRate ? <AppText muted>{t.enterRateFirst}</AppText> : null}
+            <ApproximateNote message={t.approximateCalculation} />
             {offer ? notices.map(({ message, quotes }) => (
               <Notice key={message} message={message} quotes={quotes} />
             )) : null}

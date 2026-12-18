@@ -15,7 +15,7 @@ import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
-import { DENAR, formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
+import { DENAR, formatMoney, formatMonths, formatNumber, formatOfferAmount } from '@/format/format';
 import { parseAmount, parseMonths, parseRate } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
@@ -38,7 +38,8 @@ import {
   type DepositTarget,
 } from './calculatorModel';
 import { OfferActions } from './OfferActions';
-import { ResultCard } from './ResultCard';
+import { CalcHero } from './CalcHero';
+import { ApproximateNote, CalcIntro, unitOf } from './CalcIntro';
 import { SelectedOffer } from './SelectedOffer';
 import { StepperField } from './StepperField';
 
@@ -110,6 +111,7 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
     : isReady && rate !== null
       ? depositOutcome(rate, months, target)
       : null;
+  const hasRate = offer !== null || rate !== null;
   const manualZero = !offer && isReady && rate === 0 && mode === 'invest';
   const matches = isReady && deposits ? matchingDeposits(deposits, currency, months, target) : null;
 
@@ -123,6 +125,38 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
   return (
     <View style={styles.fill}>
       <Screen contentContainerStyle={styles.content}>
+        {!hasRate ? (
+          <CalcHero state="empty" title={t.chooseOffer} onChoose={() => setPickerVisible(true)} />
+        ) : outcome && mode === 'earn' ? (
+          <CalcHero
+            state="result"
+            label={t.youWillEarn}
+            value={formatNumber(outcome.summary.interest, t, 0)}
+            unit={unitOf(currency, t)}
+            rows={[
+              { label: t.youDeposit, value: formatMoney(outcome.principal, currency, t, 0) },
+              { label: t.youWillHave, value: formatMoney(outcome.summary.payout, currency, t, 0) },
+            ]}
+          />
+        ) : outcome && mode === 'invest' ? (
+          <CalcHero
+            state="result"
+            label={t.youNeedToDeposit}
+            value={formatNumber(outcome.principal, t, 0)}
+            unit={unitOf(currency, t)}
+            rows={[
+              { label: t.youWillEarn, value: formatMoney(outcome.summary.interest, currency, t, 0) },
+              { label: t.youWillHave, value: formatMoney(outcome.summary.payout, currency, t, 0) },
+            ]}
+          />
+        ) : (
+          <CalcHero
+            state="pending"
+            label={mode === 'earn' ? t.youWillEarn : t.youNeedToDeposit}
+            message={mode === 'earn' ? t.enterAmountAndMonths : t.enterInterestAndMonths}
+          />
+        )}
+        {!hasRate ? <CalcIntro message={t.calcEmptyDeposit} /> : null}
         {feed.isPending ? <LoadingSkeleton /> : null}
         {!feed.isPending && !deposits ? <LoadError onRetry={feed.refetch} /> : null}
         <OfflineNotice feed={feed} />
@@ -150,7 +184,7 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
 
         {mode === 'earn' ? (
           <StepperField
-            label={t.depositAmount}
+            label={t.depositAmountQuestion}
             value={amountText}
             onChange={setAmountText}
             onStep={(direction) => setAmountText(stepAmount(amount, stepFor(currency, 10000, 500), direction))}
@@ -170,7 +204,7 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
           />
         )}
         <StepperField
-          label={t.termMonthsLabel}
+          label={t.depositTermQuestion}
           value={effectiveMonthsText}
           onChange={setMonthsText}
           onStep={(direction) => setMonthsText(stepMonths(months, MONTH_STEP, direction, MAX_MONTHS))}
@@ -181,25 +215,6 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
           integer
         />
 
-        {outcome && mode === 'earn' ? (
-          <ResultCard
-            label={t.youWillEarn}
-            value={formatMoney(outcome.summary.interest, currency, t)}
-            rows={[{ label: t.youWillHave, value: formatMoney(outcome.summary.payout, currency, t) }]}
-            note={t.grossNotice}
-          />
-        ) : null}
-        {outcome && mode === 'invest' ? (
-          <ResultCard
-            label={t.youNeedToDeposit}
-            value={formatMoney(outcome.principal, currency, t)}
-            rows={[
-              { label: t.youWillEarn, value: formatMoney(outcome.summary.interest, currency, t) },
-              { label: t.youWillHave, value: formatMoney(outcome.summary.payout, currency, t) },
-            ]}
-            note={t.grossNotice}
-          />
-        ) : null}
         {offer && offerReason && !isReady ? (
           <Notice
             message={depositUnavailableText(offerReason, t)}
@@ -208,10 +223,7 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
         ) : null}
         {problem ? <Notice message={problem.message} quotes={problem.quotes} /> : null}
         {manualZero ? <Notice message={t.zeroRateNoInterest} /> : null}
-        {!isReady ? (
-          <AppText muted>{mode === 'earn' ? t.enterAmountAndMonths : t.enterInterestAndMonths}</AppText>
-        ) : null}
-        {isReady && !offer && rate === null ? <AppText muted>{t.enterRateFirst}</AppText> : null}
+        <ApproximateNote message={t.grossNotice} />
 
         {matches ? (
           <View style={styles.list}>

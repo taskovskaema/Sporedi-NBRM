@@ -1,5 +1,6 @@
 import {
   emptyBudget,
+  existingLoans,
   parseBudget,
   parsePayment,
   reverseSearchLink,
@@ -11,10 +12,12 @@ import { parseAmount } from '@/format/parseInput';
 
 const budgetOf = (income: string, fixed = '', variable = '', loans = '', savings = ''): Budget => ({
   income,
+  costs: '',
+  savings,
+  byCategory: true,
   fixed,
   variable,
   loans,
-  savings,
 });
 
 describe('budget calculation', () => {
@@ -25,6 +28,13 @@ describe('budget calculation', () => {
       savings: 10000,
       moneyLeft: 37000,
     });
+  });
+
+  it('uses the single total when costs are not split by category', () => {
+    const total: Budget = { ...budgetOf('100000', '1', '1', '1', '5000'), byCategory: false, costs: '40.000' };
+    expect(summarizeBudget(total)).toEqual({ income: 100000, costs: 40000, savings: 5000, moneyLeft: 55000 });
+    expect(existingLoans(total)).toBe(0);
+    expect(existingLoans(budgetOf('100000', '', '', '8000'))).toBe(8000);
   });
 
   it('treats empty categories as zero', () => {
@@ -57,6 +67,7 @@ describe('stored budget', () => {
     expect(
       parseBudget('{"income":"45000","expenses":[{"id":1,"name":"","amount":"12.500,50"},{"id":2,"name":"","amount":"500"}]}'),
     ).toEqual(budgetOf('45000', '13000,50'));
+    expect(parseBudget('{"income":"45000","costs":"20000","savings":"","fixed":"","variable":"","loans":""}').byCategory).toBe(false);
   });
 
   it('survives missing or damaged data', () => {

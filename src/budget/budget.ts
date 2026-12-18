@@ -2,11 +2,11 @@ import { borrowCalculatorLink } from '@/calculator/calculatorModel';
 import { DENAR } from '@/format/format';
 import { parseAmount, toAmountText } from '@/format/parseInput';
 
-export type BudgetCategory = 'fixed' | 'variable' | 'loans' | 'savings';
+export type BudgetCategory = 'fixed' | 'variable' | 'loans';
 
-export const budgetCategories: readonly BudgetCategory[] = ['fixed', 'variable', 'loans', 'savings'];
+export const budgetCategories: readonly BudgetCategory[] = ['fixed', 'variable', 'loans'];
 
-export type Budget = { income: string } & Record<BudgetCategory, string>;
+export type Budget = { income: string; costs: string; savings: string; byCategory: boolean } & Record<BudgetCategory, string>;
 
 export type BudgetSummary = {
   income: number | null;
@@ -17,7 +17,15 @@ export type BudgetSummary = {
 
 export const BUDGET_CURRENCY = DENAR;
 
-export const emptyBudget: Budget = { income: '', fixed: '', variable: '', loans: '', savings: '' };
+export const emptyBudget: Budget = {
+  income: '',
+  costs: '',
+  savings: '',
+  byCategory: false,
+  fixed: '',
+  variable: '',
+  loans: '',
+};
 
 const toCents = (value: number): number => Math.round(value * 100);
 
@@ -28,7 +36,8 @@ export function summarizeBudget(budget: Budget): BudgetSummary {
   const variable = amountOf(budget.variable);
   const loans = amountOf(budget.loans);
   const savings = amountOf(budget.savings);
-  const costs = fixed === null || variable === null || loans === null ? null : fixed + variable + loans;
+  const categoryCosts = fixed === null || variable === null || loans === null ? null : fixed + variable + loans;
+  const costs = budget.byCategory ? categoryCosts : amountOf(budget.costs);
   const income = parseAmount(budget.income);
   return {
     income,
@@ -40,6 +49,8 @@ export function summarizeBudget(budget: Budget): BudgetSummary {
 
 export const categoryAmount = (budget: Budget, category: BudgetCategory): number | null =>
   amountOf(budget[category]);
+
+export const existingLoans = (budget: Budget): number => (budget.byCategory ? (amountOf(budget.loans) ?? 0) : 0);
 
 export function shareOf(part: number, whole: number): number {
   return whole > 0 ? Math.max(0, part / whole) : 0;
@@ -80,12 +91,18 @@ export function parseBudget(stored: string | null): Budget {
       return emptyBudget;
     }
     const saved = value as Record<string, unknown>;
+    const fixed = 'fixed' in saved ? textOf(saved.fixed) : oldExpensesTotal(saved.expenses);
+    const variable = textOf(saved.variable);
+    const loans = textOf(saved.loans);
     return {
       income: textOf(saved.income),
-      fixed: 'fixed' in saved ? textOf(saved.fixed) : oldExpensesTotal(saved.expenses),
-      variable: textOf(saved.variable),
-      loans: textOf(saved.loans),
+      costs: textOf(saved.costs),
       savings: textOf(saved.savings),
+      byCategory:
+        typeof saved.byCategory === 'boolean' ? saved.byCategory : [fixed, variable, loans].some((text) => text !== ''),
+      fixed,
+      variable,
+      loans,
     };
   } catch {
     return emptyBudget;
