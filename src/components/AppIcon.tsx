@@ -56,6 +56,8 @@ const symbols = {
   heart: { ios: 'heart', android: 'favorite_border', web: 'favorite_border' },
   heartFilled: { ios: 'heart.fill', android: 'favorite', web: 'favorite' },
   chevronLeft: { ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' },
+  restart: { ios: 'arrow.counterclockwise', android: 'restart_alt', web: 'restart_alt' },
+  guide: { ios: 'questionmark.circle', android: 'help', web: 'help' },
   back: { ios: 'chevron.backward', android: 'arrow_back', web: 'arrow_back' },
   checkmark: { ios: 'checkmark', android: 'check', web: 'check' },
   share: { ios: 'square.and.arrow.up', android: 'share', web: 'share' },

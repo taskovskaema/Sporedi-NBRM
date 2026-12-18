@@ -6,11 +6,13 @@ import { LinkRow } from '@/components/LinkRow';
 import { Screen } from '@/components/Screen';
 import { useTexts } from '@/i18n/language';
 import { educationTool, toolList } from '@/navigation/tools';
+import { useTutorial } from '@/tutorial/TutorialProvider';
 import { colors, radius, themed } from '@/theme';
 
 export default function MoreScreen() {
   const t = useTexts();
   const router = useRouter();
+  const tutorial = useTutorial();
 
   return (
     <Screen>
@@ -28,6 +30,7 @@ export default function MoreScreen() {
             onPress={() => router.push(tool.href)}
           />
         ))}
+        <LinkRow title={t.tutorialMenu} icon="guide" onPress={tutorial.open} />
         <AppearanceRow />
       </View>
     </Screen>
