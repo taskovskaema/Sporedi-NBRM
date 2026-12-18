@@ -37,7 +37,6 @@ import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
 import { Screen } from '@/components/Screen';
-import { SourceNote } from '@/components/SourceNote';
 import { parseAmount, parseMonths } from '@/format/parseInput';
 import { useTexts } from '@/i18n/language';
 import { nameChoices } from '@/offers/filterChoices';
@@ -236,7 +235,6 @@ export default function CompareScreen() {
           {selection.length > 0 ? (
             <Button title={t.clearComparison} variant="secondary" onPress={clear} />
           ) : null}
-          <SourceNote />
         </>
       ) : feed.isPending ? (
         <LoadingSkeleton />

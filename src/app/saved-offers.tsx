@@ -11,7 +11,6 @@ import { DataStatus } from '@/components/DataStatus';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { Screen } from '@/components/Screen';
-import { SourceNote } from '@/components/SourceNote';
 import { useTexts, type Texts } from '@/i18n/language';
 import { FilterSheet } from '@/offers/FilterSheet';
 import { OfferCard } from '@/offers/OfferCard';
@@ -136,7 +135,6 @@ export default function SavedOffersScreen() {
             );
           })
         )}
-        <SourceNote />
       </>
     );
   };

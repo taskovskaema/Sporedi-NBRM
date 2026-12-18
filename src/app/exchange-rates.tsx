@@ -14,10 +14,7 @@ import { RateRow, RateTableHeader } from '@/exchange/RateRow';
 import { useExchangeRates } from '@/exchange/useExchangeRates';
 import { formatDataDate } from '@/format/format';
 import { useTexts } from '@/i18n/language';
-import { openLink } from '@/navigation/openLink';
 import { spacing } from '@/theme';
-
-const SOURCE_URL = 'https://www.nbrm.mk/kursna_lista.nspx';
 
 export default function ExchangeRatesScreen() {
   const t = useTexts();
@@ -78,13 +75,6 @@ export default function ExchangeRatesScreen() {
               <RateRow key={rate.code} rate={rate} listDate={listDate ?? ''} />
             ))}
           </View>
-          <AppText
-            variant="caption"
-            color="link"
-            accessibilityRole="link"
-            onPress={() => openLink(SOURCE_URL)}>
-            {t.sourceRates}
-          </AppText>
         </>
       ) : null}
     </Screen>

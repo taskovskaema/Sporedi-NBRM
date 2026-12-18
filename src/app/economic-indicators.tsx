@@ -10,7 +10,7 @@ import {
   quarterOf,
   SNAPSHOT,
 } from '@/economy/economyData';
-import { isoDate, monthLabel, percent } from '@/economy/economyFormat';
+import { monthLabel, percent } from '@/economy/economyFormat';
 import { InflationCalculator, type InflationInput } from '@/economy/InflationCalculator';
 import { LineChart, type ChartPoint } from '@/economy/LineChart';
 import { Segmented } from '@/components/Segmented';
@@ -49,8 +49,6 @@ export default function EconomicIndicatorsScreen() {
   const loanOf = (point: { newLoan: number; totalLoan: number }) => (rateMode === 'new' ? point.newLoan : point.totalLoan);
   const depositOf = (point: { newDeposit: number; totalDeposit: number }) =>
     rateMode === 'new' ? point.newDeposit : point.totalDeposit;
-  const checkedOn = isoDate(SNAPSHOT.checkedOn);
-  const projectionMonth = monthLabel(SNAPSHOT.projectionsPublished, t);
 
   const quarterPoints: ChartPoint[] = quarterly.map(({ month, rate }) => ({
     label: t.quarterLabel(quarterOf(month), month.slice(0, 4)),
@@ -146,11 +144,11 @@ export default function EconomicIndicatorsScreen() {
                 legend={period === 'forecast' ? [t.actualValue, t.projectionsPeriod] : undefined}
                 digits={1}
               />
-              <AppText variant="caption" muted>
-                {period === 'forecast'
-                  ? `${t.sourceAsOf(t.projectionsSourceName(projectionMonth), checkedOn)}. ${t.projectionsNote}`
-                  : t.sourceAsOf(t.inflationSourceName, checkedOn)}
-              </AppText>
+              {period === 'forecast' ? (
+                <AppText variant="caption" muted>
+                  {t.projectionsNote}
+                </AppText>
+              ) : null}
             </View>
 
             {projections.length > 0 ? (
@@ -170,9 +168,6 @@ export default function EconomicIndicatorsScreen() {
                 </View>
                 <AppText variant="caption" muted>
                   {t.projectionsNote}
-                </AppText>
-                <AppText variant="caption" muted>
-                  {t.sourceAsOf(t.projectionsSourceName(projectionMonth), checkedOn)}
                 </AppText>
               </View>
             ) : null}
@@ -243,7 +238,7 @@ export default function EconomicIndicatorsScreen() {
                 {t.weightedRatesNote}
               </AppText>
               <AppText variant="caption" muted>
-                {`${t.sourceAsOf(t.nbstatSourceName, ratesAsOf)}. ${ratesNote}`}
+                {ratesNote}
               </AppText>
               <Pressable
                 accessibilityRole="button"
@@ -294,9 +289,6 @@ export default function EconomicIndicatorsScreen() {
               </View>
               <AppText variant="caption" muted>
                 {t.baseRateNote}
-              </AppText>
-              <AppText variant="caption" muted>
-                {t.sourceAsOf(t.baseRateSourceName, checkedOn)}
               </AppText>
             </View>
           </>

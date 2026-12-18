@@ -136,6 +136,5 @@ describe('labels', () => {
     expect(en.quarterLabel(3, '2026')).toBe('Q3 · 2026');
     expect(isoDate('2026-12-18')).toBe('18.12.2026');
     expect(percent(4.25, mk)).toBe('4,25 %');
-    expect(mk.sourceAsOf(mk.baseRateSourceName, '18.12.2026')).toBe('Извор: НБРМ, nbrm.mk, состојба на 18.12.2026');
   });
 });

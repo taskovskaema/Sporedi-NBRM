@@ -6,7 +6,6 @@ import type { Offer } from '@/api/types';
 import { Button } from '@/components/Button';
 import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
-import { SourceNote } from '@/components/SourceNote';
 import { useTexts } from '@/i18n/language';
 import { colors, themed, spacing } from '@/theme';
 
@@ -82,7 +81,6 @@ export function OfferList<Item extends Offer>(props: OfferListProps<Item>) {
         offers.length > 0 ? (
           <View style={styles.footer}>
             {footer}
-            <SourceNote />
           </View>
         ) : undefined
       }

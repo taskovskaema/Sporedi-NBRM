@@ -23,9 +23,6 @@ export function AnalysisRow({ item }: { item: AnalysisItem }) {
         {field ? (
           <View>
             <AppText>{field.value}</AppText>
-            <AppText variant="caption" muted>
-              {t.sourceField(field.name)}
-            </AppText>
           </View>
         ) : null}
         {quotes.length > 0 ? (
@@ -33,9 +30,6 @@ export function AnalysisRow({ item }: { item: AnalysisItem }) {
             {quotes.map((quote, index) => (
               <Quote key={`${index}-${quote}`} text={quote} />
             ))}
-            <AppText variant="caption" muted>
-              {t.sourceQuote}
-            </AppText>
           </View>
         ) : null}
       </View>

@@ -14,7 +14,6 @@ import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
-import { SourceNote } from '@/components/SourceNote';
 import { breakAfterHyphens, formatDataDate, formatMonths, formatOfferAmount, formatRate } from '@/format/format';
 import { useTexts, type Texts } from '@/i18n/language';
 import { openLink } from '@/navigation/openLink';
@@ -183,7 +182,6 @@ export function OfferDetails({ offer, status }: OfferDetailsProps) {
             {t.updatedOn(formatDataDate(offer.timestamp, t))}
           </AppText>
         </View>
-        <SourceNote />
       </Screen>
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.sm }]}>

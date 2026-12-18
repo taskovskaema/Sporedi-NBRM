@@ -4,7 +4,6 @@ import { publishedRateTypes } from '@/api/rateTypes';
 import type { Offer } from '@/api/types';
 import { AppText } from '@/components/AppText';
 import { DetailRow } from '@/components/DetailRow';
-import { SourceNote } from '@/components/SourceNote';
 import {
   formatDataDate,
   formatMonths,
@@ -111,7 +110,6 @@ export function OfferAnalysis({ offer }: { offer: Offer }) {
       <AppText variant="caption" muted>
         {t.analysisNotice(formatDataDate(offer.timestamp, t))}
       </AppText>
-      <SourceNote />
     </>
   );
 }

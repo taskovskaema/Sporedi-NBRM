@@ -55,8 +55,6 @@ export const en: Texts = {
   offline: 'No connection to the server. Saved data is shown.',
   lastUpdated: (time) => `Last updated: ${time}`,
   linkFailed: 'The link could not be opened',
-  sourceComparison: 'Source: National Bank, sporedi.nbrm.mk',
-  sourceRates: 'Source: National Bank, www.nbrm.mk',
   sourceEducation: 'Source: National Bank, financial education',
 
   amount: 'Amount',
@@ -210,7 +208,7 @@ export const en: Texts = {
   openInCalculator: 'Open in calculator',
 
   analysisIntro:
-    'Choose a published offer to see its conditions in one place, each with its source.',
+    'Choose a published offer to see its conditions in one place.',
   offerKind: 'Offer type',
   loan: 'Loan',
   deposit: 'Deposit',
@@ -233,8 +231,6 @@ export const en: Texts = {
   interestPayout: 'Interest payout',
   earlyWithdrawal: 'Early withdrawal',
   extraPayments: 'Additional payments',
-  sourceField: (field) => `Source: field “${field}”`,
-  sourceQuote: 'Source: quote from “Additional information”',
   showLess: 'Show less',
   showFullText: 'Show the full text',
   rateTypeIs: (rateType) => `Interest rate type: ${rateType}`,
@@ -244,8 +240,7 @@ export const en: Texts = {
   fixedRate: 'Fixed',
   otherFixedRate: 'Another fixed rate',
   variableRate: 'Variable',
-  maxTermWithSource: (term) =>
-    `Maximum term: ${term}. Source: quote from “Additional information”.`,
+  maxTermWithSource: (term) => `Maximum term: ${term}`,
   quotesLanguage: 'The quotes are in Macedonian, as published by the National Bank.',
 
   converter: 'Converter',
@@ -503,11 +498,6 @@ export const en: Texts = {
     "Weighted average interest rates of the banks, from NBStat. They are not the rates of individual offers.",
   baseRate: 'Base interest rate',
   baseRateNote: "The National Bank's CB bills rate. It is not the interest rate of a bank offer.",
-  sourceAsOf: (source, date) => `Source: ${source}, as of ${date}`,
-  inflationSourceName: 'NBRM, Basic economic indicators',
-  projectionsSourceName: (month) => `NBRM, Macroeconomic projections, ${month}`,
-  baseRateSourceName: 'NBRM, nbrm.mk',
-  nbstatSourceName: 'NBRM, NBStat',
   ratesLiveNote: (time) => `Loaded from NBStat: ${time}`,
   ratesSnapshotNote: 'Saved published data. NBStat is not available at the moment.',
   chooseChartPoint: 'Choose a period on the chart',

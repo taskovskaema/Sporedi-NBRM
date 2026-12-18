@@ -16,7 +16,6 @@ import { NumberField } from '@/components/NumberField';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
-import { SourceNote } from '@/components/SourceNote';
 import { amortizationSchedule } from '@/finance/loan';
 import { DENAR, formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { parseAmount, parseMonths, parseRate, toAmountText } from '@/format/parseInput';
@@ -257,7 +256,6 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
             ) : null}
           </>
         )}
-        {offer || (search && search.matches.length > 0) ? <SourceNote /> : null}
       </Screen>
       {offer ? <OfferActions offer={offer} /> : null}
       <AmortizationTable

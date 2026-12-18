@@ -55,8 +55,6 @@ export const sq: Texts = {
   offline: 'Nuk ka lidhje me serverin. Shfaqen të dhënat e ruajtura.',
   lastUpdated: (time) => `Përditësuar së fundi: ${time}`,
   linkFailed: 'Lidhja nuk mund të hapej',
-  sourceComparison: 'Burimi: Banka Popullore, sporedi.nbrm.mk',
-  sourceRates: 'Burimi: Banka Popullore, www.nbrm.mk',
   sourceEducation: 'Burimi: Banka Popullore, edukim financiar',
 
   amount: 'Shuma',
@@ -211,7 +209,7 @@ export const sq: Texts = {
   openInCalculator: 'Hape në kalkulator',
 
   analysisIntro:
-    'Zgjidh një ofertë të publikuar për t’i parë kushtet e saj në një vend, secilin me burimin e vet.',
+    'Zgjidh një ofertë të publikuar për t’i parë kushtet e saj në një vend.',
   offerKind: 'Lloji i ofertës',
   loan: 'Kredi',
   deposit: 'Depozitë',
@@ -234,8 +232,6 @@ export const sq: Texts = {
   interestPayout: 'Pagesa e interesit',
   earlyWithdrawal: 'Tërheqja e parakohshme',
   extraPayments: 'Pagesa shtesë',
-  sourceField: (field) => `Burimi: fusha „${field}“`,
-  sourceQuote: 'Burimi: citat nga „Informata shtesë“',
   showLess: 'Shfaq më pak',
   showFullText: 'Shfaq tekstin e plotë',
   rateTypeIs: (rateType) => `Lloji i normës së interesit: ${rateType}`,
@@ -245,7 +241,7 @@ export const sq: Texts = {
   fixedRate: 'Fikse',
   otherFixedRate: 'Normë tjetër fikse',
   variableRate: 'E ndryshueshme',
-  maxTermWithSource: (term) => `Afati maksimal: ${term}. Burimi: citat nga „Informata shtesë“.`,
+  maxTermWithSource: (term) => `Afati maksimal: ${term}`,
   quotesLanguage: 'Citatet janë në maqedonisht, siç i publikon Banka Popullore.',
 
   converter: 'Konvertuesi',
@@ -505,11 +501,6 @@ export const sq: Texts = {
   baseRate: 'Norma bazë e interesit',
   baseRateNote:
     'Norma e bonove të BP-së e Bankës Popullore. Nuk është norma e interesit e ndonjë oferte bankare.',
-  sourceAsOf: (source, date) => `Burimi: ${source}, më ${date}`,
-  inflationSourceName: 'BPRMV, Treguesit bazë ekonomikë',
-  projectionsSourceName: (month) => `BPRMV, Projeksionet makroekonomike, ${month}`,
-  baseRateSourceName: 'BPRMV, nbrm.mk',
-  nbstatSourceName: 'BPRMV, NBStat',
   ratesLiveNote: (time) => `Ngarkuar nga NBStat: ${time}`,
   ratesSnapshotNote: 'Të dhëna të publikuara të ruajtura. NBStat nuk është i disponueshëm për momentin.',
   chooseChartPoint: 'Zgjidh periudhën në grafik',

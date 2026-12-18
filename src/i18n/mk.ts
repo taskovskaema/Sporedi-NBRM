@@ -55,8 +55,6 @@ export const mk = {
   offline: 'Нема врска со серверот. Прикажани се зачуваните податоци.',
   lastUpdated: (time: string) => `Последно ажурирано: ${time}`,
   linkFailed: 'Линкот не може да се отвори',
-  sourceComparison: 'Извор: Народна банка, sporedi.nbrm.mk',
-  sourceRates: 'Извор: Народна банка, www.nbrm.mk',
   sourceEducation: 'Извор: Народна банка, финансиска едукација',
 
   amount: 'Износ',
@@ -211,7 +209,7 @@ export const mk = {
   openInCalculator: 'Отвори во калкулатор',
 
   analysisIntro:
-    'Изберете објавена понуда за да ги видите нејзините услови на едно место, секој со својот извор.',
+    'Изберете објавена понуда за да ги видите нејзините услови на едно место.',
   offerKind: 'Вид на понуда',
   loan: 'Кредит',
   deposit: 'Депозит',
@@ -234,8 +232,6 @@ export const mk = {
   interestPayout: 'Исплата на камата',
   earlyWithdrawal: 'Предвремено повлекување',
   extraPayments: 'Дополнителни уплати',
-  sourceField: (field: string) => `Извор: поле „${field}“`,
-  sourceQuote: 'Извор: цитат од „Додатни информации“',
   showLess: 'Прикажи помалку',
   showFullText: 'Прикажи го целиот текст',
   rateTypeIs: (rateType: string) => `Тип на каматна стапка: ${rateType}`,
@@ -245,8 +241,7 @@ export const mk = {
   fixedRate: 'Фиксна',
   otherFixedRate: 'Друга фиксна стапка',
   variableRate: 'Променлива',
-  maxTermWithSource: (term: string) =>
-    `Максимален рок: ${term}. Извор: цитат од „Додатни информации“.`,
+  maxTermWithSource: (term: string) => `Максимален рок: ${term}`,
   quotesLanguage: null as string | null,
 
   converter: 'Конвертор',
@@ -504,11 +499,6 @@ export const mk = {
     'Пондерирани просечни каматни стапки на банките, според НБСтат. Не се каматни стапки на поединечни понуди.',
   baseRate: 'Основна каматна стапка',
   baseRateNote: 'Каматната стапка на благајничките записи на Народната банка. Не е каматна стапка на банкарска понуда.',
-  sourceAsOf: (source: string, date: string) => `Извор: ${source}, состојба на ${date}`,
-  inflationSourceName: 'НБРМ, Основни економски показатели',
-  projectionsSourceName: (month: string) => `НБРМ, Макроекономски проекции, ${month}`,
-  baseRateSourceName: 'НБРМ, nbrm.mk',
-  nbstatSourceName: 'НБРМ, НБСтат',
   ratesLiveNote: (time: string) => `Вчитано од НБСтат: ${time}`,
   ratesSnapshotNote: 'Зачувани објавени податоци. НБСтат моментално не е достапен.',
   chooseChartPoint: 'Избери период на графикот',

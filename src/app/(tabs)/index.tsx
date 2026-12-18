@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { BankHeader } from '@/components/BankHeader';
+import { ComparisonIcon } from '@/home/ComparisonIcon';
 import { HeroBackground } from '@/home/HeroBackground';
 import { useHomeTexts } from '@/home/homeTexts';
 import { useTexts } from '@/i18n/language';
@@ -71,9 +72,12 @@ export default function HomeScreen() {
           <View style={styles.padded}>
             <BankHeader />
             <View style={{ height: Math.min(width * 0.4, height * 0.17) }} />
-            <AppText color="white" accessibilityRole="header" style={styles.headline}>
-              {home.headline}
-            </AppText>
+            <View style={styles.headlineRow}>
+              <ComparisonIcon />
+              <AppText color="white" accessibilityRole="header" style={styles.headline}>
+                {home.headline}
+              </AppText>
+            </View>
             <AppText color="white" style={styles.intro}>
               {home.intro}
             </AppText>
@@ -150,7 +154,8 @@ const styles = themed(() =>
     statusStrip: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: HERO_TOP_COLOR },
     hero: { ...StyleSheet.absoluteFill, bottom: CARD_DROP },
     padded: { paddingHorizontal: spacing.lg },
-    headline: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 37 },
+    headlineRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+    headline: { flex: 1, fontFamily: fonts.semiBold, fontSize: 20, lineHeight: 27 },
     intro: { fontFamily: fonts.medium, marginTop: spacing.xs },
     mainCards: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
     mainCard: {

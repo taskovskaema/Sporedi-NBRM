@@ -16,7 +16,6 @@ import { LoadError, LoadingSkeleton } from '@/components/FeedPlaceholder';
 import { MessageView } from '@/components/MessageView';
 import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
-import { SourceNote } from '@/components/SourceNote';
 import { useTexts } from '@/i18n/language';
 import { useSaved } from '@/saved/SavedProvider';
 
@@ -75,7 +74,6 @@ export default function SavedComparisonScreen() {
           />
           {savedAllMessage ? <Notice message={savedAllMessage} /> : null}
           <Button title={t.exportComparison} icon="share" onPress={() => setExporting(true)} />
-          <SourceNote />
           <ExportSheet
             visible={exporting}
             table={() => buildExportTable(view, comparison.name, t)}
