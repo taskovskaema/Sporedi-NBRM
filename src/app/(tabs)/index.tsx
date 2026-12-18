@@ -64,7 +64,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.screen}>
       {focused ? <StatusBar style="light" /> : null}
-      <ScrollView contentContainerStyle={{ paddingBottom: spacing.xl }}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: spacing.xl }}>
         <View onLayout={measureHero} style={{ paddingTop: insets.top + spacing.sm }}>
           <View style={styles.hero}>
             <HeroBackground />
