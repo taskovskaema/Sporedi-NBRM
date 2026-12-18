@@ -4,7 +4,7 @@ const ORNAMENT_LEFT = -0.12;
 const ORNAMENT_TOP = 48;
 const ORNAMENT_RATIO = 700 / 1080;
 
-export const HERO_TOP_COLOR = '#012452';
+export const HERO_TOP_COLOR = '#00234D';
 export const HERO_BOTTOM_COLOR = '#012F6B';
 
 export function heroCurve(width: number): { depth: number; radius: number } {
