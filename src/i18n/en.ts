@@ -642,7 +642,6 @@ export const en: Texts = {
   tutorialBack: 'Previous',
   tutorialSkip: 'Skip',
   tutorialFinish: 'Finish',
-  tutorialRestart: 'Start again',
   tutorialStart: 'Start',
   tutorialMenu: 'App guide',
   tutorialProgress: (step, total) => `Step ${step} / ${total}`,

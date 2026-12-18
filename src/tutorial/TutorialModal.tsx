@@ -81,14 +81,6 @@ export function TutorialModal({ visible, onClose }: TutorialModalProps) {
               </AppText>
             </Pressable>
           </View>
-          {isLast ? (
-            <Pressable accessibilityRole="button" onPress={() => setIndex(0)} style={styles.restart}>
-              <AppIcon name="restart" size={18} color={colors.white} />
-              <AppText variant="label" color="white">
-                {t.tutorialRestart}
-              </AppText>
-            </Pressable>
-          ) : null}
         </View>
       </View>
     </Modal>
@@ -147,12 +139,5 @@ const styles = themed(() =>
     primary: { backgroundColor: colors.gold },
     secondary: { borderWidth: 1.5, borderColor: '#DCE5F0' },
     pressed: { opacity: 0.75 },
-    restart: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: spacing.sm,
-      minHeight: minTouchSize,
-    },
   }),
 );

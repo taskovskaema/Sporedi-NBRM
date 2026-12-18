@@ -26,15 +26,13 @@ export function TutorialProvider({ children }: { children: ReactNode }) {
       .then((seen) => {
         if (seen === null) {
           setVisible(true);
+          AsyncStorage.setItem(STORAGE_KEY, 'seen').catch(() => undefined);
         }
       })
       .catch(() => undefined);
   }, [active]);
 
-  const close = useCallback(() => {
-    setVisible(false);
-    AsyncStorage.setItem(STORAGE_KEY, 'seen').catch(() => undefined);
-  }, []);
+  const close = useCallback(() => setVisible(false), []);
   const value = useMemo(
     () => ({
       open: () => {

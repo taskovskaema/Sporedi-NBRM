@@ -655,7 +655,6 @@ export const sq: Texts = {
   tutorialBack: 'Mbrapa',
   tutorialSkip: 'Kapërce',
   tutorialFinish: 'Përfundo',
-  tutorialRestart: 'Fillo përsëri',
   tutorialStart: 'Fillo',
   tutorialMenu: 'Udhëzuesi i aplikacionit',
   tutorialProgress: (step, total) => `Hapi ${step} / ${total}`,

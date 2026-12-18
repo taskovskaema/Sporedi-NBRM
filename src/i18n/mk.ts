@@ -643,7 +643,6 @@ export const mk = {
   tutorialBack: 'Назад',
   tutorialSkip: 'Прескокни',
   tutorialFinish: 'Заврши',
-  tutorialRestart: 'Почни одново',
   tutorialStart: 'Започни',
   tutorialMenu: 'Водич низ апликацијата',
   tutorialProgress: (step: number, total: number) => `Чекор ${step} / ${total}`,
