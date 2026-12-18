@@ -138,3 +138,20 @@ describe('labels', () => {
     expect(percent(4.25, mk)).toBe('4,25 %');
   });
 });
+
+describe('inflation calculator defaults', () => {
+  it('starts with 1.000 denars from the current year to the last projected year', () => {
+    const { defaultInflationInput } = jest.requireActual<typeof import('@/economy/economyData')>(
+      '@/economy/economyData',
+    );
+    const snapshot = {
+      annual: [{ year: 2025, rate: 4.1, kind: 'actual' as const }],
+      projections: [
+        { year: 2026, rate: 3.6, kind: 'forecast' as const },
+        { year: 2027, rate: 3.4, kind: 'forecast' as const },
+        { year: 2028, rate: 2.2, kind: 'forecast' as const },
+      ],
+    };
+    expect(defaultInflationInput(snapshot, new Date('2026-12-18'))).toEqual({ amount: '1000', from: 2026, to: 2028 });
+  });
+});

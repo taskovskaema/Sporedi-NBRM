@@ -32,7 +32,7 @@ export const sq: Texts = {
   denar: 'MKD',
   months: (count) => `${count} muaj`,
   monthsUnit: 'muaj',
-  percentagePoints: 'p.p.',
+  percentagePoints: 'pikë përqindjeje',
   kilometres: 'km',
   quoted: (text) => `„${text}“`,
 
@@ -454,7 +454,7 @@ export const sq: Texts = {
   inflationTab: 'Inflacioni',
   interestRatesTab: 'Normat e interesit',
   annualInflation: 'Inflacioni vjetor',
-  quarterDelta: (points) => `${points} p.p. krahasuar me tremujorin e kaluar`,
+  quarterDelta: (points) => `${points} pikë përqindjeje krahasuar me tremujorin e kaluar`,
   quarterLabel: (quarter, year) => `TM${quarter} · ${year}`,
   quarterShort: (quarter) => `TM${quarter}`,
   inflationTrend: 'Ecuria e inflacionit',
@@ -466,7 +466,7 @@ export const sq: Texts = {
   actualValue: 'Faktike',
   projectionValue: 'Projeksion',
   yearLabel: (year) => `${year}`,
-  projectionsTitle: 'Projeksionet për vitet në vijim',
+  projectionsTitle: 'Pritjet për vitet në vijim',
   projectionsNote:
     'Projeksionet e Bankës Popullore (skenari bazë), mesatarja vjetore. Këto janë projeksione, jo garanci, dhe mund të ndryshojnë.',
   inflationCalculator: 'Kalkulatori i inflacionit',
@@ -600,4 +600,9 @@ export const sq: Texts = {
   },
   appearance: 'Pamja',
   appearanceModes: { system: 'Si pajisja', light: 'E çelët', dark: 'E errët' },
+  previousValue: (value, change) => `Më parë: ${value} · ${change} pikë përqindjeje`,
+  inflationLowerNote: 'Një normë më e ulët pozitive e inflacionit do të thotë rritje më e ngadaltë e çmimeve, jo ulje e çmimeve.',
+  ratesLowerNote:
+    'Një normë më e ulët interesi e kredisë mund të thotë kosto më e ulët interesi, ndërsa një normë më e ulët e depozitës të ardhura më të ulëta nga interesi.',
+  inflationOfYear: (rate) => `Inflacioni ${rate}`,
 };

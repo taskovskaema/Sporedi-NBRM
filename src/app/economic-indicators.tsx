@@ -9,14 +9,16 @@ import {
   monthDistance,
   quarterOf,
   SNAPSHOT,
+  defaultInflationInput,
 } from '@/economy/economyData';
 import { monthLabel, percent } from '@/economy/economyFormat';
 import { InflationCalculator, type InflationInput } from '@/economy/InflationCalculator';
 import { LineChart, type ChartPoint } from '@/economy/LineChart';
 import { Segmented } from '@/components/Segmented';
+import { HERO_TOP_COLOR } from '@/home/heroLayout';
 import { useEconomyRates } from '@/economy/useEconomyRates';
 import { formatDateTime, formatNumber } from '@/format/format';
-import { useTexts } from '@/i18n/language';
+import { useTexts, type Texts } from '@/i18n/language';
 import { colors, fonts, themed, minTouchSize, radius, spacing } from '@/theme';
 
 type Tab = 'inflation' | 'rates';
@@ -25,6 +27,11 @@ type RateMode = 'new' | 'total';
 type RateSpan = '12' | '60';
 
 const ANNUAL_YEARS = 5;
+
+function signed(value: number, t: Texts, digits: number): string {
+  const text = formatNumber(Math.abs(value), t, digits);
+  return value > 0 ? `+${text}` : value < 0 ? `−${text}` : text;
+}
 
 export default function EconomicIndicatorsScreen() {
   const t = useTexts();
@@ -35,7 +42,7 @@ export default function EconomicIndicatorsScreen() {
   const [rateSpan, setRateSpan] = useState<RateSpan>('12');
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [tableOpen, setTableOpen] = useState(false);
-  const [calculator, setCalculator] = useState<InflationInput>({ amount: '1000', from: 2026, to: 2029 });
+  const [calculator, setCalculator] = useState<InflationInput>(() => defaultInflationInput(SNAPSHOT));
 
   const quarterly = [...SNAPSHOT.quarterly].sort((first, second) => first.month.localeCompare(second.month));
   const annual = [...SNAPSHOT.annual].sort((first, second) => first.year - second.year);
@@ -46,6 +53,7 @@ export default function EconomicIndicatorsScreen() {
   const prior = quarterly[quarterly.length - 2];
   const delta = latest && prior && monthDistance(prior.month, latest.month) === 3 ? latest.rate - prior.rate : null;
   const latestRate = rates[rates.length - 1];
+  const priorRate = rates[rates.length - 2];
   const loanOf = (point: { newLoan: number; totalLoan: number }) => (rateMode === 'new' ? point.newLoan : point.totalLoan);
   const depositOf = (point: { newDeposit: number; totalDeposit: number }) =>
     rateMode === 'new' ? point.newDeposit : point.totalDeposit;
@@ -87,9 +95,9 @@ export default function EconomicIndicatorsScreen() {
             </AppText>
             <View style={styles.heroRow}>
               <AppText style={styles.heroNumber}>{latest ? percent(latest.rate, t, 1) : t.noData}</AppText>
-              {delta === null ? null : (
+              {delta === null || !prior ? null : (
                 <AppText variant="caption" style={[styles.heroLabel, styles.heroDelta]}>
-                  {t.quarterDelta(`${delta < 0 ? '↘ −' : delta > 0 ? '↗ +' : ''}${formatNumber(Math.abs(delta), t, 1)}`)}
+                  {t.previousValue(percent(prior.rate, t, 1), signed(delta, t, 1))}
                 </AppText>
               )}
             </View>
@@ -108,12 +116,25 @@ export default function EconomicIndicatorsScreen() {
                   {t.loans}
                 </AppText>
                 <AppText style={styles.heroRateNumber}>{latestRate ? percent(loanOf(latestRate), t) : t.noData}</AppText>
+                {latestRate && priorRate ? (
+                  <AppText variant="caption" style={styles.heroLabel}>
+                    {t.previousValue(percent(loanOf(priorRate), t), signed(loanOf(latestRate) - loanOf(priorRate), t, 2))}
+                  </AppText>
+                ) : null}
               </View>
               <View style={[styles.heroRateCell, styles.heroDivider]}>
                 <AppText variant="label" style={styles.heroLabel}>
                   {t.deposits}
                 </AppText>
                 <AppText style={styles.heroRateNumber}>{latestRate ? percent(depositOf(latestRate), t) : t.noData}</AppText>
+                {latestRate && priorRate ? (
+                  <AppText variant="caption" style={styles.heroLabel}>
+                    {t.previousValue(
+                      percent(depositOf(priorRate), t),
+                      signed(depositOf(latestRate) - depositOf(priorRate), t, 2),
+                    )}
+                  </AppText>
+                ) : null}
               </View>
             </View>
           </View>
@@ -149,6 +170,9 @@ export default function EconomicIndicatorsScreen() {
                   {t.projectionsNote}
                 </AppText>
               ) : null}
+              <AppText variant="caption" muted>
+                {t.inflationLowerNote}
+              </AppText>
             </View>
 
             {projections.length > 0 ? (
@@ -235,6 +259,9 @@ export default function EconomicIndicatorsScreen() {
                 legend={[t.loans, t.deposits]}
               />
               <AppText variant="caption" muted>
+                {t.ratesLowerNote}
+              </AppText>
+              <AppText variant="caption" muted>
                 {t.weightedRatesNote}
               </AppText>
               <AppText variant="caption" muted>
@@ -300,7 +327,7 @@ export default function EconomicIndicatorsScreen() {
 
 const styles = themed(() => StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.bgLight },
-  hero: { gap: spacing.lg, padding: spacing.lg, backgroundColor: colors.primaryDeep },
+  hero: { gap: spacing.lg, padding: spacing.lg, backgroundColor: HERO_TOP_COLOR },
   heroBody: { gap: spacing.xs },
   heroLabel: { color: '#DCE5F0' },
   heroRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' },

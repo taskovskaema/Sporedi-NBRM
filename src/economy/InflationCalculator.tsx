@@ -4,15 +4,17 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { AppIcon } from '@/components/AppIcon';
 import { AppText } from '@/components/AppText';
 import { formatMoney } from '@/format/format';
+import { percent } from './economyFormat';
 import { useTexts } from '@/i18n/language';
 import { colors, fonts, themed, minTouchSize, radius, spacing } from '@/theme';
 
-import { calculatePrices, effectiveYears, MAX_PRICE_AMOUNT, type EconomySnapshot } from './economyData';
+import { calculatePrices, effectiveYears, MAX_PRICE_AMOUNT, type EconomySnapshot, type InflationInput } from './economyData';
 
 const STEP = 100;
 const DENAR = 'МКД';
 
-export type InflationInput = { amount: string; from: number; to: number };
+export type { InflationInput } from './economyData';
+
 
 type InflationCalculatorProps = {
   snapshot: Pick<EconomySnapshot, 'annual' | 'projections'>;
@@ -144,7 +146,9 @@ export function InflationCalculator({ snapshot, input, onChange }: InflationCalc
                   {String(row.year)}
                 </AppText>
                 <AppText variant="caption" muted>
-                  {row.kind === 'base' ? t.baseAmount : row.kind === 'forecast' ? t.projectionValue : t.actualRate}
+                  {row.kind === 'base'
+                    ? t.baseAmount
+                    : `${row.kind === 'forecast' ? t.projectionValue : t.actualRate} · ${t.inflationOfYear(percent(row.rate ?? 0, t, 1))}`}
                 </AppText>
               </View>
               <View style={styles.resultValue}>

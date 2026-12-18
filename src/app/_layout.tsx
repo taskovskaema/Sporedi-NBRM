@@ -29,6 +29,8 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 SplashScreen.preventAutoHideAsync();
 
+const FLAT_HEADER_ROUTES = new Set(['economic-indicators']);
+
 export default function RootLayout() {
   const t = useTexts();
   const [fontsLoaded, fontError] = useFonts({
@@ -71,8 +73,10 @@ export default function RootLayout() {
                   <GlossaryProvider>
                     <Stack
                       key={themeVersion}
-                      screenLayout={({ children, options }) => (
-                        <ScreenFrame curve={options.headerShown !== false}>{children}</ScreenFrame>
+                      screenLayout={({ children, options, route }) => (
+                        <ScreenFrame curve={options.headerShown !== false && !FLAT_HEADER_ROUTES.has(route.name)}>
+                          {children}
+                        </ScreenFrame>
                       )}
                       screenOptions={{
                         headerTintColor: colors.white,

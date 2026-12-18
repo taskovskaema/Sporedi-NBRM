@@ -137,7 +137,13 @@ export function currentProjections(snapshot: Pick<EconomySnapshot, 'annual' | 'p
   return effectiveYears(snapshot).filter(({ kind, year }) => kind === 'forecast' && year > lastActual);
 }
 
-export type PriceRow = { year: number; amount: number; change: number; kind: 'base' | 'actual' | 'forecast' };
+export type PriceRow = {
+  year: number;
+  amount: number;
+  change: number;
+  kind: 'base' | 'actual' | 'forecast';
+  rate?: number;
+};
 
 export const MAX_PRICE_AMOUNT = 1e9;
 
@@ -169,7 +175,20 @@ export function calculatePrices(
       return null;
     }
     value *= 1 + point.rate / 100;
-    rows.push({ year, amount: value, change: value - amount, kind: point.kind });
+    rows.push({ year, amount: value, change: value - amount, kind: point.kind, rate: point.rate });
   }
   return rows;
+}
+
+export type InflationInput = { amount: string; from: number; to: number };
+
+export function defaultInflationInput(
+  snapshot: Pick<EconomySnapshot, 'annual' | 'projections'>,
+  today: Date = new Date(),
+): InflationInput {
+  const years = effectiveYears(snapshot).map(({ year }) => year);
+  const last = years[years.length - 1] ?? today.getFullYear();
+  const current = today.getFullYear();
+  const from = years.includes(current) && current < last ? current : (years[years.length - 2] ?? current);
+  return { amount: '1000', from, to: last };
 }

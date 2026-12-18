@@ -32,7 +32,7 @@ export const en: Texts = {
   denar: 'MKD',
   months: (count) => `${count} ${count === 1 ? 'month' : 'months'}`,
   monthsUnit: 'months',
-  percentagePoints: 'p.p.',
+  percentagePoints: 'percentage points',
   kilometres: 'km',
   quoted: (text) => `“${text}”`,
 
@@ -452,7 +452,7 @@ export const en: Texts = {
   inflationTab: 'Inflation',
   interestRatesTab: 'Interest rates',
   annualInflation: 'Annual inflation',
-  quarterDelta: (points) => `${points} p.p. compared with the previous quarter`,
+  quarterDelta: (points) => `${points} percentage points compared with the previous quarter`,
   quarterLabel: (quarter, year) => `Q${quarter} · ${year}`,
   quarterShort: (quarter) => `Q${quarter}`,
   inflationTrend: 'Inflation trend',
@@ -464,7 +464,7 @@ export const en: Texts = {
   actualValue: 'Actual',
   projectionValue: 'Projection',
   yearLabel: (year) => `${year}`,
-  projectionsTitle: 'Projections for the coming years',
+  projectionsTitle: 'Expectations for the coming years',
   projectionsNote:
     'National Bank projections (baseline scenario), annual average. These are projections, not guarantees, and they may change.',
   inflationCalculator: 'Inflation calculator',
@@ -587,4 +587,9 @@ export const en: Texts = {
   },
   appearance: 'Appearance',
   appearanceModes: { system: 'Same as device', light: 'Light', dark: 'Dark' },
+  previousValue: (value, change) => `Previously: ${value} · ${change} percentage points`,
+  inflationLowerNote: 'A lower positive inflation rate means prices are rising more slowly, not that prices are falling.',
+  ratesLowerNote:
+    'A lower loan interest rate can mean lower interest costs, and a lower deposit interest rate lower interest income.',
+  inflationOfYear: (rate) => `Inflation ${rate}`,
 };

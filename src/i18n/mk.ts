@@ -31,7 +31,7 @@ export const mk = {
   months: (count: number) =>
     `${count} ${count % 10 === 1 && count % 100 !== 11 ? 'месец' : 'месеци'}`,
   monthsUnit: 'месеци',
-  percentagePoints: 'п.п.',
+  percentagePoints: 'процентни поени',
   kilometres: 'км',
   quoted: (text: string) => `„${text}“`,
 
@@ -453,7 +453,7 @@ export const mk = {
   inflationTab: 'Инфлација',
   interestRatesTab: 'Каматни стапки',
   annualInflation: 'Годишна инфлација',
-  quarterDelta: (points: string) => `${points} п.п. во однос на претходниот квартал`,
+  quarterDelta: (points: string) => `${points} процентни поени во однос на претходниот квартал`,
   quarterLabel: (quarter: number, year: string) => `Кв. ${quarter} · ${year}`,
   quarterShort: (quarter: number) => `Кв. ${quarter}`,
   inflationTrend: 'Движење на инфлацијата',
@@ -465,7 +465,7 @@ export const mk = {
   actualValue: 'Остварена',
   projectionValue: 'Проекција',
   yearLabel: (year: number) => `${year} година`,
-  projectionsTitle: 'Проекции за наредните години',
+  projectionsTitle: 'Очекувања за наредните години',
   projectionsNote:
     'Проекции на Народната банка (основно сценарио), годишен просек. Ова се проекции, а не гаранции, и може да се променат.',
   inflationCalculator: 'Калкулатор на инфлација',
@@ -588,6 +588,11 @@ export const mk = {
   },
   appearance: 'Изглед',
   appearanceModes: { system: 'Според уредот', light: 'Светол', dark: 'Темен' },
+  previousValue: (value: string, change: string) => `Претходно: ${value} · ${change} процентни поени`,
+  inflationLowerNote: 'Пониска позитивна стапка на инфлација означува побавен раст на цените, а не намалување на цените.',
+  ratesLowerNote:
+    'Пониска каматна стапка на кредит може да значи помал трошок за камата, а пониска каматна стапка на депозит — помал приход од камата.',
+  inflationOfYear: (rate: string) => `Инфлација ${rate}`,
 };
 
 export type Texts = typeof mk;
