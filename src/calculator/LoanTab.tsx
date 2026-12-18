@@ -15,7 +15,6 @@ import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
-import { Segmented } from '@/components/Segmented';
 import { amortizationSchedule } from '@/finance/loan';
 import { DENAR, formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { parseAmount, parseMonths, parseRate, toAmountText } from '@/format/parseInput';
@@ -124,14 +123,6 @@ export function LoanTab({ params }: { params: CalculatorParams }) {
   return (
     <View style={styles.fill}>
       <Screen contentContainerStyle={styles.content}>
-        <Segmented
-          items={[
-            { key: 'payment', label: t.howMuchWillIPay },
-            { key: 'borrow', label: t.howMuchCanIBorrow },
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
         {feed.isPending ? <LoadingSkeleton /> : null}
         {!feed.isPending && !loans ? <LoadError onRetry={feed.refetch} /> : null}
         <OfflineNotice feed={feed} />

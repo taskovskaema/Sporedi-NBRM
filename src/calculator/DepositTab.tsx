@@ -15,7 +15,6 @@ import { Notice } from '@/components/Notice';
 import { NumberField } from '@/components/NumberField';
 import { OfflineNotice } from '@/components/OfflineNotice';
 import { Screen } from '@/components/Screen';
-import { Segmented } from '@/components/Segmented';
 import { DENAR, formatMoney, formatMonths, formatOfferAmount } from '@/format/format';
 import { parseAmount, parseMonths, parseRate } from '@/format/parseInput';
 import { useTexts, type Texts } from '@/i18n/language';
@@ -77,7 +76,7 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
   const feed = useDeposits();
   const { data: deposits } = feed;
   const { data: currencies = [] } = useCurrencies();
-  const [mode, setMode] = useState<DepositMode>(readDepositMode(params.mode));
+  const [mode] = useState<DepositMode>(readDepositMode(params.mode));
   const [offerId, setOfferId] = useState(params.offerId ?? null);
   const [amountText, setAmountText] = useState(params.amount ?? '');
   const [interestText, setInterestText] = useState('');
@@ -124,14 +123,6 @@ export function DepositTab({ params }: { params: CalculatorParams }) {
   return (
     <View style={styles.fill}>
       <Screen contentContainerStyle={styles.content}>
-        <Segmented
-          items={[
-            { key: 'earn', label: t.howMuchWillIEarn },
-            { key: 'invest', label: t.howMuchToDeposit },
-          ]}
-          value={mode}
-          onChange={setMode}
-        />
         {feed.isPending ? <LoadingSkeleton /> : null}
         {!feed.isPending && !deposits ? <LoadError onRetry={feed.refetch} /> : null}
         <OfflineNotice feed={feed} />
