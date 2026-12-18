@@ -80,6 +80,8 @@ export default function RootLayout() {
                   <Stack.Screen name="saved-comparisons" options={{ title: t.savedComparisons }} />
                   <Stack.Screen name="saved-comparison/[id]" options={{ title: t.savedComparisons }} />
                   <Stack.Screen name="education" options={{ title: t.education }} />
+                  <Stack.Screen name="faq" options={{ title: t.helpTitle }} />
+                  <Stack.Screen name="terms" options={{ title: t.termsTitle }} />
                 </Stack>
               </GlossaryProvider>
             </OfferCalculationsProvider>

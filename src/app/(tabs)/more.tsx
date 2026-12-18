@@ -13,7 +13,12 @@ export default function MoreScreen() {
   return (
     <Screen>
       <View>
-        {[...toolList(t), { ...educationTool, title: t.education }].map((tool) => (
+        {[
+          ...toolList(t),
+          { ...educationTool, title: t.education },
+          { title: t.faqTitle, icon: 'info' as const, href: '/faq' as const },
+          { title: t.termsTitle, icon: 'analysis' as const, href: '/terms' as const },
+        ].map((tool) => (
           <LinkRow
             key={tool.title}
             title={tool.title}
